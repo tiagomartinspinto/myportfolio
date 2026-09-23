@@ -63,6 +63,8 @@ operational handoff.
 - `#project=<slug>` deep links and Back/Forward participate meaningfully in project state.
 - Explicit Close/Escape restore appropriate state and focus.
 - The image lightbox remains a separate, genuinely modal interaction.
+- Project-detail media is contained, never cropped, in a stable frame capped at 56vh
+  (16:10; 4:3 at ≤760px); only grid thumbnails crop.
 - Current grayscale/colour lens treatment remains.
 
 See `PROJECT_DIRECTION.md` for the full durable rationale.
