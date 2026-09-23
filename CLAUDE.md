@@ -27,9 +27,11 @@ architectural changes. It records the portfolio's durable identity and principle
 ## Visual identity
 
 Preserve the current restrained, dark, monospace/mono-accent aesthetic (see `styles.css`
-and `background.js`). Don't introduce new colors, themes, animations, or layout patterns
-without being asked. If a change could visibly alter the site's look or motion, call that
-out before making it.
+and `background.js`). Before substantial visual or UI changes, read both
+`PROJECT_DIRECTION.md` (why) and `DESIGN.md` (tokens, type roles, layout, components,
+media handling, guardrails, and a checklist for UI changes). Don't introduce new colors,
+themes, animations, or layout patterns without being asked. If a change could visibly
+alter the site's look or motion, call that out before making it.
 
 ## Accessibility & motion
 

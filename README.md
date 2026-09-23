@@ -29,13 +29,15 @@ data/site.js
 assets/favicon.ico
 assets/projects/[project-slug]/
 PROJECT_DIRECTION.md
+DESIGN.md
 PROJECT_STATUS.md
 ```
 
 `PROJECT_DIRECTION.md` records the portfolio's durable identity and decision-making
 principles. Read it before substantial content, design, interaction, or architectural
-changes. `PROJECT_STATUS.md` is the shorter operational handoff for current state and
-follow-up work.
+changes. `DESIGN.md` records how that identity is expressed visually: tokens, typography,
+layout, components, media treatment, motion, and guardrails. `PROJECT_STATUS.md` is the
+shorter operational handoff for current state and follow-up work.
 
 ## Working On The Site
 
