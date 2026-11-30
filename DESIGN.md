@@ -75,9 +75,9 @@ reads at a glance.
   when they are relevant — hovered, focused, matched by a lens, or selected. Colour is
   therefore information, and the work's own colour is never competing with UI colour.
 - **Computational atmosphere, not a theme.** A sparse particle-and-line field drifts
-  behind everything at very low opacity, with a faint radial lift at the top of the page.
-  It suggests a sketch running in the background; it never carries content and should be
-  easy to ignore.
+  briefly, then rests, behind everything at very low opacity, with a faint radial lift
+  at the top of the page. It suggests a sketch running in the background; it never
+  carries content and should be easy to ignore.
 - **Negative space is structural, not generous.** Space separates groups; it is not used
   to make things feel "premium". Sections are close together; the page is short.
 
@@ -281,13 +281,13 @@ lightbox. Everything else is flat and opaque.
 
 | Kind | What | Values |
 |---|---|---|
-| Atmospheric | background particle field; canvas fade-in | speed ≤0.12px/frame, 42 particles (28 ≤760); 800ms fade |
+| Atmospheric | background particle field; canvas fade-in | drifts for 4.8s, then holds still; speed ≤0.12px/frame, 42 particles (28 ≤760); 800ms fade |
 | Entry / reveal | shell rises 6px and fades in (intro +80ms, lenses +120ms, footer +420ms); cards rise 8px, staggered; detail rises 4px | 420ms; 42ms stagger + 180ms; 180ms |
 | State | grayscale→colour; border/inset; title and category colour; enlarge hint | 360ms; 180ms; 180ms; 160ms |
 | Waiting | loading `::` blink | 1.4s, `steps(2)` |
 
-All motion uses `ease`, travels ≤8px, and runs once (except the atmosphere and the
-loading blink). Under `prefers-reduced-motion` the background is drawn once, statically,
+All motion uses `ease`, travels ≤8px, and runs once (except the loading
+blink). Under `prefers-reduced-motion` the background is drawn once, statically,
 at 55% opacity; entry animations, transitions, and smooth scrolling are removed, and
 states switch instantly — so every state must be legible without its transition.
 

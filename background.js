@@ -6,6 +6,8 @@ const PARTICLE_SPEED = 0.12;
 const PARTICLE_OPACITY = 0.22;
 const LINE_OPACITY = 0.055;
 const RESIZE_DEBOUNCE_MS = 150;
+// Kept under 5s so the motion ends on its own and needs no pause control.
+const MOTION_DURATION_MS = 4800;
 
 const canvas = document.querySelector("#processing-background");
 const context = canvas?.getContext("2d");
@@ -16,6 +18,7 @@ let width = 0;
 let height = 0;
 let pixelRatio = 1;
 let animationFrame = null;
+let motionEndsAt = null;
 
 const randomBetween = (min, max) => min + Math.random() * (max - min);
 
@@ -106,7 +109,15 @@ const stopAnimation = () => {
   }
 };
 
+const motionHasEnded = () => motionEndsAt !== null && window.performance.now() >= motionEndsAt;
+
 const tick = () => {
+  if (motionHasEnded()) {
+    // The last drawn frame stays on the canvas.
+    animationFrame = null;
+    return;
+  }
+
   draw();
   animationFrame = window.requestAnimationFrame(tick);
 };
@@ -114,17 +125,25 @@ const tick = () => {
 const startAnimation = () => {
   stopAnimation();
 
-  if (document.hidden || reducedMotionQuery.matches) {
+  if (document.hidden || reducedMotionQuery.matches || motionHasEnded()) {
     draw({ move: false });
     return;
   }
 
+  // The time window opens the first time the field can actually be seen moving.
+  motionEndsAt ??= window.performance.now() + MOTION_DURATION_MS;
   tick();
 };
 
 const rebuild = () => {
+  const previousWidth = width;
   resizeCanvas();
-  buildParticles();
+
+  // Height-only resizes (mobile browser toolbars) keep the resting field in place.
+  if (width !== previousWidth) {
+    buildParticles();
+  }
+
   startAnimation();
 };
 
