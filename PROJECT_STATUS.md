@@ -66,6 +66,8 @@ operational handoff.
 - Project-detail media is contained, never cropped, in a stable frame capped at 56vh
   (16:10; 4:3 at ≤760px); only grid thumbnails crop.
 - Current grayscale/colour lens treatment remains.
+- The background field moves for 4.8s after first becoming visible, then holds still, so
+  it needs no pause control.
 
 See `PROJECT_DIRECTION.md` for the full durable rationale.
 
