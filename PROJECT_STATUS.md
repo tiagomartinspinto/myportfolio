@@ -17,6 +17,9 @@ operational handoff.
   links live in `data/site.js`. Media lives under `assets/projects/[slug]/`. Layout,
   rendering, and behavior stay code-only in `index.html`, `styles.css`, `script.js`,
   `background.js`.
+- **Search metadata.** `index.html` carries static JSON-LD (`WebSite` and `Person`)
+  that repeats the description, roles, location, and profile links from `data/site.js`;
+  update both together. `robots.txt` and `sitemap.xml` (home page only) sit at the root.
 - **Deep-link format.** `#project=<slug>` opens a project directly; ordinary page anchors
   (e.g. `#top`) are left untouched by the project-hash logic.
 - **Inline project-detail model.** A single `#project-inline` region (in
