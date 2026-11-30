@@ -1,8 +1,8 @@
 export const SITE = {
-  title: "Tiago Martins Pinto - Art, Technology, Education",
-  description: "Portfolio of Tiago Martins Pinto, artist, teacher, researcher, and creative technologist.",
-  ogTitle: "Tiago Martins Pinto - Art, Technology, Education",
-  ogDescription: "Artist, teacher, researcher, and creative technologist.",
+  title: "Tiago Martins Pinto",
+  description: "I make art, teach, and do research with code and materials. Based in Helsinki, Finland, working at Aalto.",
+  ogTitle: "Tiago Martins Pinto",
+  ogDescription: "I make art, teach, and do research with code and materials. Based in Helsinki, Finland, working at Aalto.",
   socialImage: "assets/projects/eating-together/eating-together-01.jpeg",
   socialImageAlt: "Eating Together workshop table with participants gathered around collective activity",
   canonicalUrl: "https://www.tiagomartinspinto.com/",
