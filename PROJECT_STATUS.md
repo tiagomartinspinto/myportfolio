@@ -114,7 +114,9 @@ class-rename / deep-link-focus / breakpoint cleanup pass:
 ## Recent Implementation State
 
 The relational-archive redesign (inline project detail, relational lenses, deep-link/
-history model, and the responsive-grid/breakpoint adjustment) is deployed to production
-at commit `4e2e24b5268bac6dd05f7782cc22317e11b65f0c`. Local and remote `main` are
-synchronized. Production verification at tiagomartinspinto.com found no known blocking
-or follow-up defects.
+history model, and the responsive-grid/breakpoint adjustment) was deployed at commit
+`4e2e24b`; production verification then found no known blocking or follow-up defects.
+
+The latest deployment is `2b29822`, which adds `DESIGN.md` and fixes project-detail
+media containment. On 2026-11-30, local and remote `main` were synchronized and the live
+HTML, CSS, scripts, and data files matched the repository (no browser retest).
