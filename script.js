@@ -331,6 +331,7 @@ const createMediaFigureContent = (item, projectTitle) => {
     // Allow inline playback on iOS Safari instead of forcing fullscreen.
     video.playsInline = true;
     video.src = source;
+    video.setAttribute("aria-label", media.caption || `${projectTitle} video`);
     if (media.thumbnail) {
       video.poster = media.thumbnail;
     }
