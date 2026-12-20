@@ -19,3 +19,17 @@ data/site.backup.js
 
 # Playwright MCP browser-test artifacts
 .playwright-mcp/
+
+# Private and internal working material: keep it outside this public repository.
+# These patterns only stop accidental commits; they are not a privacy control.
+CLAUDE.local.md
+.claude/
+private/
+consent/
+screenshots/
+*.bundle
+*.zip
+*.bak
+*.pem
+*.key
+credentials*.json

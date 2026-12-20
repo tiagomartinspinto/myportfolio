@@ -3,33 +3,29 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tiago Martins Pinto</title>
-    <meta
-      name="description"
-      content="I make art, teach, and do research with code and materials. Based in Helsinki, Finland, working at Aalto."
-    >
-    <meta name="theme-color" content="#0a0a0a">
+    <!-- build:head-meta -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-cDvchlFK7hbtGzd5LYYvxDD+KQGLn4JckKACOz1i0Rs='; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <title>Tiago Martins Pinto | Creative Technologies, Art &amp; Research</title>
+    <meta name="description" content="Portfolio of Tiago Martins Pinto, based in Helsinki. Projects in creative technologies, art, research and teaching, including work at Aalto University.">
     <meta property="og:title" content="Tiago Martins Pinto">
-    <meta
-      property="og:description"
-      content="I make art, teach, and do research with code and materials. Based in Helsinki, Finland, working at Aalto."
-    >
+    <meta property="og:description" content="Portfolio of Tiago Martins Pinto, based in Helsinki. Projects in creative technologies, art, research and teaching, including work at Aalto University.">
     <meta property="og:site_name" content="Tiago Martins Pinto">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.tiagomartinspinto.com/">
+    <meta property="og:locale" content="en_GB">
     <meta property="og:image" content="https://www.tiagomartinspinto.com/assets/social/generative-grid.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="627">
     <meta property="og:image:alt" content="Generative Grid, a course sketch by Tiago Martins Pinto: rotated concentric squares in shades of violet on a dark background">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Tiago Martins Pinto">
-    <meta
-      name="twitter:description"
-      content="I make art, teach, and do research with code and materials. Based in Helsinki, Finland, working at Aalto."
-    >
+    <meta name="twitter:description" content="Portfolio of Tiago Martins Pinto, based in Helsinki. Projects in creative technologies, art, research and teaching, including work at Aalto University.">
     <meta name="twitter:image" content="https://www.tiagomartinspinto.com/assets/social/generative-grid.jpg">
     <meta name="twitter:image:alt" content="Generative Grid, a course sketch by Tiago Martins Pinto: rotated concentric squares in shades of violet on a dark background">
     <link rel="canonical" href="https://www.tiagomartinspinto.com/">
+    <!-- /build:head-meta -->
+    <meta name="theme-color" content="#0a0a0a">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -39,7 +35,9 @@
             "@id": "https://www.tiagomartinspinto.com/#website",
             "url": "https://www.tiagomartinspinto.com/",
             "name": "Tiago Martins Pinto",
-            "about": { "@id": "https://www.tiagomartinspinto.com/#person" }
+            "inLanguage": "en",
+            "about": { "@id": "https://www.tiagomartinspinto.com/#person" },
+            "publisher": { "@id": "https://www.tiagomartinspinto.com/#person" }
           },
           {
             "@type": "Person",
@@ -65,7 +63,13 @@
     <link rel="preload" href="assets/fonts/jetbrains-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <noscript>
-      <style>#work { display: none; }</style>
+      <style>
+        .is-building .site-header, .is-building .site-intro, .is-building .site-notes,
+        .is-building .site-footer { opacity: 1; transform: none; }
+        .is-building .project-grid > .project-card:not(.is-entering) { visibility: visible; }
+        .filters, .project-loading, .load-more-projects { display: none; }
+        .project-card__button::after { content: none; }
+      </style>
     </noscript>
     <script type="module" src="background.js"></script>
     <script type="module" src="script.js"></script>
@@ -83,25 +87,162 @@
     </header>
 
     <main class="site-main" id="top">
-      <noscript>
-        <div class="section">
-          <p>I make art, teach, and do research with code and materials. Based in Helsinki, Finland, working at Aalto.</p>
-          <ul class="footer-links" aria-label="Links">
-            <li><a href="https://github.com/tiagomartinspinto">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/ptiagomp/">LinkedIn</a></li>
-            <li><a href="https://orcid.org/0000-0002-0731-8420">ORCID</a></li>
-          </ul>
-        </div>
-      </noscript>
       <p class="site-intro section" id="site-intro" hidden></p>
       <section class="section section--work" id="work">
         <h2 class="visually-hidden">Projects</h2>
         <div class="filters" id="project-filters" role="group" aria-label="Project lenses"></div>
         <p class="visually-hidden" id="project-status" role="status" aria-live="polite"></p>
-        <div class="project-loading" id="project-loading" role="status" aria-live="polite" aria-label="Loading projects">
+        <div class="project-loading" id="project-loading" role="status" aria-live="polite" aria-label="Loading projects" hidden>
           ::
         </div>
-        <div class="project-grid" id="project-grid"></div>
+        <div class="project-grid" id="project-grid">
+          <!-- build:project-rows -->
+    <article class="project-card" data-project-slug="arts-ai-playground">
+            <a class="project-card__button" href="projects/arts-ai-playground/" aria-labelledby="project-title-arts-ai-playground project-meta-arts-ai-playground">
+              <div class="project-card__body">
+                <h3 id="project-title-arts-ai-playground">ARTS AI Playground</h3>
+                <p id="project-meta-arts-ai-playground" class="project-card__meta"><span class="project-card__year">2025-present</span><span class="project-card__categories"><span class="project-card__meta-category" data-category="technology">Technology</span><span class="project-card__meta-category" data-category="research">Research</span><span class="project-card__meta-category" data-category="learning">Learning</span></span></p>
+              </div>
+            </a>
+          </article>
+          <article class="project-card" data-project-slug="programming-for-visual-artists">
+            <a class="project-card__button" href="projects/programming-for-visual-artists/" aria-labelledby="project-title-programming-for-visual-artists project-meta-programming-for-visual-artists">
+              <div class="project-card__body">
+                <h3 id="project-title-programming-for-visual-artists">Programming for Visual Artists</h3>
+                <p id="project-meta-programming-for-visual-artists" class="project-card__meta"><span class="project-card__year">2025-present</span><span class="project-card__categories"><span class="project-card__meta-category" data-category="learning">Learning</span><span class="project-card__meta-category" data-category="technology">Technology</span></span></p>
+              </div>
+            </a>
+          </article>
+          <article class="project-card" data-project-slug="this-n-that">
+            <a class="project-card__button" href="projects/this-n-that/" aria-labelledby="project-title-this-n-that project-meta-this-n-that">
+              <div class="project-card__body">
+                <h3 id="project-title-this-n-that">THIS ’N’ THAT</h3>
+                <p id="project-meta-this-n-that" class="project-card__meta"><span class="project-card__year">2025-2026</span><span class="project-card__categories"><span class="project-card__meta-category" data-category="exhibitions">Exhibitions &amp; Performance</span><span class="project-card__meta-category" data-category="moving image">Moving Image</span></span></p>
+              </div>
+            </a>
+          </article>
+          <article class="project-card" data-project-slug="kuperkeikka">
+            <a class="project-card__button" href="projects/kuperkeikka/" aria-labelledby="project-title-kuperkeikka project-meta-kuperkeikka">
+              <div class="project-card__body">
+                <h3 id="project-title-kuperkeikka">Kuperkeikka</h3>
+                <p id="project-meta-kuperkeikka" class="project-card__meta"><span class="project-card__year">2024-2026</span><span class="project-card__categories"><span class="project-card__meta-category" data-category="learning">Learning</span><span class="project-card__meta-category" data-category="community">Community</span></span></p>
+              </div>
+            </a>
+          </article>
+          <article class="project-card" data-project-slug="cooler-planet-2024">
+            <a class="project-card__button" href="projects/cooler-planet-2024/" aria-labelledby="project-title-cooler-planet-2024 project-meta-cooler-planet-2024">
+              <div class="project-card__body">
+                <h3 id="project-title-cooler-planet-2024">FinnCERES</h3>
+                <p id="project-meta-cooler-planet-2024" class="project-card__meta"><span class="project-card__year">2024-2026</span><span class="project-card__categories"><span class="project-card__meta-category" data-category="exhibitions">Exhibitions &amp; Performance</span><span class="project-card__meta-category" data-category="research">Research</span></span></p>
+              </div>
+            </a>
+          </article>
+          <article class="project-card" data-project-slug="sattuma-com">
+            <a class="project-card__button" href="projects/sattuma-com/" aria-labelledby="project-title-sattuma-com project-meta-sattuma-com">
+              <div class="project-card__body">
+                <h3 id="project-title-sattuma-com">Sattuma</h3>
+                <p id="project-meta-sattuma-com" class="project-card__meta"><span class="project-card__year">2023-2024, 2026</span><span class="project-card__categories"><span class="project-card__meta-category" data-category="learning">Learning</span><span class="project-card__meta-category" data-category="technology">Technology</span></span></p>
+              </div>
+            </a>
+          </article>
+          <article class="project-card" data-project-slug="carried-by-invisible-bodies">
+            <a class="project-card__button" href="projects/carried-by-invisible-bodies/" aria-labelledby="project-title-carried-by-invisible-bodies project-meta-carried-by-invisible-bodies">
+              <div class="project-card__body">
+                <h3 id="project-title-carried-by-invisible-bodies">Carried by Invisible Bodies</h3>
+                <p id="project-meta-carried-by-invisible-bodies" class="project-card__meta"><span class="project-card__year">2022</span><span class="project-card__categories"><span class="project-card__meta-category" data-category="exhibitions">Exhibitions &amp; Performance</span><span class="project-card__meta-category" data-category="moving image">Moving Image</span></span></p>
+              </div>
+            </a>
+          </article>
+          <article class="project-card" data-project-slug="tyohuoneella-swap">
+            <a class="project-card__button" href="projects/tyohuoneella-swap/" aria-labelledby="project-title-tyohuoneella-swap project-meta-tyohuoneella-swap">
+              <div class="project-card__body">
+                <h3 id="project-title-tyohuoneella-swap">SWAP / Työhuoneella</h3>
+                <p id="project-meta-tyohuoneella-swap" class="project-card__meta"><span class="project-card__year">2020-2022</span><span class="project-card__categories"><span class="project-card__meta-category" data-category="exhibitions">Exhibitions &amp; Performance</span><span class="project-card__meta-category" data-category="moving image">Moving Image</span></span></p>
+              </div>
+            </a>
+          </article>
+          <article class="project-card" data-project-slug="from-the-dead-air-orgy">
+            <a class="project-card__button" href="projects/from-the-dead-air-orgy/" aria-labelledby="project-title-from-the-dead-air-orgy project-meta-from-the-dead-air-orgy">
+              <div class="project-card__body">
+                <h3 id="project-title-from-the-dead-air-orgy">From the Dead Air Orgy</h3>
+                <p id="project-meta-from-the-dead-air-orgy" class="project-card__meta"><span class="project-card__year">2021</span><span class="project-card__categories"><span class="project-card__meta-category" data-category="exhibitions">Exhibitions &amp; Performance</span><span class="project-card__meta-category" data-category="moving image">Moving Image</span><span class="project-card__meta-category" data-category="technology">Technology</span></span></p>
+              </div>
+            </a>
+          </article>
+          <article class="project-card" data-project-slug="chladni-plate-assembly">
+            <a class="project-card__button" href="projects/chladni-plate-assembly/" aria-labelledby="project-title-chladni-plate-assembly project-meta-chladni-plate-assembly">
+              <div class="project-card__body">
+                <h3 id="project-title-chladni-plate-assembly">Chladni Particle Assembly</h3>
+                <p id="project-meta-chladni-plate-assembly" class="project-card__meta"><span class="project-card__year">2020-2021</span><span class="project-card__categories"><span class="project-card__meta-category" data-category="research">Research</span><span class="project-card__meta-category" data-category="moving image">Moving Image</span></span></p>
+              </div>
+            </a>
+          </article>
+          <article class="project-card" data-project-slug="body-interrupted">
+            <a class="project-card__button" href="projects/body-interrupted/" aria-labelledby="project-title-body-interrupted project-meta-body-interrupted">
+              <div class="project-card__body">
+                <h3 id="project-title-body-interrupted">Body Interrupted</h3>
+                <p id="project-meta-body-interrupted" class="project-card__meta"><span class="project-card__year">2019</span><span class="project-card__categories"><span class="project-card__meta-category" data-category="exhibitions">Exhibitions &amp; Performance</span></span></p>
+              </div>
+            </a>
+          </article>
+          <article class="project-card" data-project-slug="off-the-lab">
+            <a class="project-card__button" href="projects/off-the-lab/" aria-labelledby="project-title-off-the-lab project-meta-off-the-lab">
+              <div class="project-card__body">
+                <h3 id="project-title-off-the-lab">Off the Lab</h3>
+                <p id="project-meta-off-the-lab" class="project-card__meta"><span class="project-card__year">2019</span><span class="project-card__categories"><span class="project-card__meta-category" data-category="exhibitions">Exhibitions &amp; Performance</span></span></p>
+              </div>
+            </a>
+          </article>
+          <article class="project-card" data-project-slug="eating-together">
+            <a class="project-card__button" href="projects/eating-together/" aria-labelledby="project-title-eating-together project-meta-eating-together">
+              <div class="project-card__body">
+                <h3 id="project-title-eating-together">Eating Together</h3>
+                <p id="project-meta-eating-together" class="project-card__meta"><span class="project-card__year">2019</span><span class="project-card__categories"><span class="project-card__meta-category" data-category="research">Research</span><span class="project-card__meta-category" data-category="exhibitions">Exhibitions &amp; Performance</span></span></p>
+              </div>
+            </a>
+          </article>
+          <article class="project-card" data-project-slug="flying-duets">
+            <a class="project-card__button" href="projects/flying-duets/" aria-labelledby="project-title-flying-duets project-meta-flying-duets">
+              <div class="project-card__body">
+                <h3 id="project-title-flying-duets">Flying Duets</h3>
+                <p id="project-meta-flying-duets" class="project-card__meta"><span class="project-card__year">2017</span><span class="project-card__categories"><span class="project-card__meta-category" data-category="community">Community</span><span class="project-card__meta-category" data-category="exhibitions">Exhibitions &amp; Performance</span><span class="project-card__meta-category" data-category="moving image">Moving Image</span></span></p>
+              </div>
+            </a>
+          </article>
+          <article class="project-card" data-project-slug="bqg">
+            <a class="project-card__button" href="projects/bqg/" aria-labelledby="project-title-bqg project-meta-bqg">
+              <div class="project-card__body">
+                <h3 id="project-title-bqg">BQG</h3>
+                <p id="project-meta-bqg" class="project-card__meta"><span class="project-card__year">2014-2015</span><span class="project-card__categories"><span class="project-card__meta-category" data-category="learning">Learning</span><span class="project-card__meta-category" data-category="community">Community</span></span></p>
+              </div>
+            </a>
+          </article>
+          <article class="project-card" data-project-slug="sagrada-familia">
+            <a class="project-card__button" href="projects/sagrada-familia/" aria-labelledby="project-title-sagrada-familia project-meta-sagrada-familia">
+              <div class="project-card__body">
+                <h3 id="project-title-sagrada-familia">Sagrada Família</h3>
+                <p id="project-meta-sagrada-familia" class="project-card__meta"><span class="project-card__year">2015</span><span class="project-card__categories"><span class="project-card__meta-category" data-category="community">Community</span></span></p>
+              </div>
+            </a>
+          </article>
+          <article class="project-card" data-project-slug="viagem-de-volta">
+            <a class="project-card__button" href="projects/viagem-de-volta/" aria-labelledby="project-title-viagem-de-volta project-meta-viagem-de-volta">
+              <div class="project-card__body">
+                <h3 id="project-title-viagem-de-volta">Viagem de Volta</h3>
+                <p id="project-meta-viagem-de-volta" class="project-card__meta"><span class="project-card__year">2012</span><span class="project-card__categories"><span class="project-card__meta-category" data-category="exhibitions">Exhibitions &amp; Performance</span><span class="project-card__meta-category" data-category="technology">Technology</span></span></p>
+              </div>
+            </a>
+          </article>
+          <article class="project-card" data-project-slug="prossigo">
+            <a class="project-card__button" href="projects/prossigo/" aria-labelledby="project-title-prossigo project-meta-prossigo">
+              <div class="project-card__body">
+                <h3 id="project-title-prossigo">Prossigo</h3>
+                <p id="project-meta-prossigo" class="project-card__meta"><span class="project-card__year">2012</span><span class="project-card__categories"><span class="project-card__meta-category" data-category="exhibitions">Exhibitions &amp; Performance</span><span class="project-card__meta-category" data-category="moving image">Moving Image</span><span class="project-card__meta-category" data-category="technology">Technology</span></span></p>
+              </div>
+            </a>
+          </article>
+    <!-- /build:project-rows -->
+        </div>
         <section class="project-inline" id="project-inline" aria-labelledby="project-inline-title" hidden>
           <button class="project-inline__close" id="project-inline-close" type="button" aria-label="Close project details">
             ×
@@ -139,29 +280,47 @@
         </button>
       </section>
 
-      <section class="section site-notes" id="notes" aria-labelledby="site-notes-title" hidden>
+      <!-- build:notes -->
+    <section class="section site-notes" id="notes" aria-labelledby="site-notes-title">
         <h2 id="site-notes-title">Recent and upcoming</h2>
-        <ul class="site-notes__list" id="site-notes-list"></ul>
+        <ul class="site-notes__list" id="site-notes-list">
+          <li><span class="site-notes__date">May 2027</span><span class="site-notes__text">I will present “Making Kuperkeikka: Podcasting as Post-Digital Art Education” at the BIN Norden Conference, University of Jyväskylä. <a href="https://www.jyu.fi/en/events/bin-norden-conference-2027" target="_blank" rel="noreferrer">Conference</a></span></li>
+          <li><span class="site-notes__date">March 2027</span><span class="site-notes__text">I will present “Shared AI Infrastructure for Arts Education and Research” at the ELIA ETHO Technical Community Meeting, MOME, Budapest. <a href="https://elia-artschools.org/page/ETHOTechnicalCommunityConference2027Programme" target="_blank" rel="noreferrer">Programme</a></span></li>
+          <li><span class="site-notes__date">2027</span><span class="site-notes__text">Doctoral research grant from Kansan Sivistysrahasto (SAK:n kulttuurirahasto). <a href="https://sivistysrahasto.fi/wp-content/uploads/2026/12/2027-apurahat-nimi-jarjestys.pdf" target="_blank" rel="noreferrer">Recipients</a></span></li>
+          <li><span class="site-notes__date">2026</span><span class="site-notes__text">Staff of the Year, awarded by Aallonhuiput, the Aalto University doctoral researchers’ association. <a href="https://www.aallonhuiput.fi/award" target="_blank" rel="noreferrer">Award</a></span></li>
+        </ul>
       </section>
+    <!-- /build:notes -->
     </main>
 
+    <!-- build:footer -->
     <footer class="site-footer section" id="contact">
       <div class="site-footer__grid">
         <section class="footer-column footer-column--links">
-          <ul class="footer-links" id="footer-social-links"></ul>
+          <ul class="footer-links" id="footer-social-links">
+            <li><a href="https://github.com/tiagomartinspinto" target="_blank" rel="noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/ptiagomp/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+            <li><a href="https://orcid.org/0000-0002-0731-8420" target="_blank" rel="noreferrer">ORCID</a></li>
+          </ul>
         </section>
 
         <section class="footer-column footer-column--about">
           <h2 id="footer-about-title">About Me</h2>
-          <p id="footer-about-text"></p>
+          <p id="footer-about-text">Art, code, learning,<br>and material practice.<br>One of my earliest memories<br>is the smell of the ocean<br>and the wind inside<br>a striped beach canvas tent.</p>
         </section>
 
         <section class="footer-column footer-column--role">
           <p id="footer-location">Based in Helsinki, Finland.</p>
-          <ul class="footer-links" id="footer-role-links"></ul>
+          <ul class="footer-links" id="footer-role-links">
+            <li><a href="https://www.aalto.fi/en/management-of-school-of-arts-design-and-architecture/arts-ict-group" target="_blank" rel="noreferrer">Workshop Master @ AALTO</a></li>
+            <li><a href="https://research.aalto.fi/en/persons/tiago-martins-pinto" target="_blank" rel="noreferrer">Doctoral Researcher @ AALTO</a></li>
+            <li><a href="https://tiagomartinspinto.github.io/aalto-programming-visual-artists/" target="_blank" rel="noreferrer">University Teacher @ AALTO</a></li>
+          </ul>
         </section>
       </div>
+      <p class="site-footer__legal"><a href="/privacy/">Privacy and copyright</a></p>
     </footer>
+    <!-- /build:footer -->
 
     <dialog class="image-lightbox" id="image-lightbox" aria-label="Full image view">
       <button class="image-lightbox__close" id="image-lightbox-close" type="button" aria-label="Close full image view">

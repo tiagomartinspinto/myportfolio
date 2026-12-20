@@ -5,7 +5,7 @@
 This document records the relatively stable identity and decision-making principles of
 the portfolio. It should guide substantial content, design, and technical changes without
 freezing the current implementation. Temporary work, unresolved issues, and manual test
-needs belong in `PROJECT_STATUS.md`.
+needs belong in local status notes kept outside this public repository.
 
 ## Project Essence
 
