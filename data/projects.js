@@ -821,12 +821,7 @@ export const PROJECTS = [
       "Flying Duets was a performance and video art project conceived and directed by Vassia Valkanioti at Schloss Bröllin, Germany, in 2017, supported through START, Create Cultural Change (Robert Bosch Stiftung). The project brought participants from different backgrounds into two-person movement duets, exploring contact and connection through shared movement.",
       "I worked as videographer and video editor, filming and editing a series of short videos from the project, alongside fellow videographer Judith Ferreira."
     ],
-    links: [
-      {
-        label: "Project site",
-        url: "https://flyingduets.wordpress.com/"
-      }
-    ],
+    links: [],
     media: [
       {
         type: "image",
