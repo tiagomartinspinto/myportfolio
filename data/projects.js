@@ -11,10 +11,10 @@ export const PROJECT_DISPLAY_FILTERS = [
 export const PROJECTS = [
   {
     slug: "programming-for-visual-artists",
-    title: "PVA",
-    year: "2026",
+    title: "Programming for Visual Artists",
+    year: "2025-present",
     projectType: "Teaching / Creative Coding / Education",
-    role: "Course author, lecturer, material development, and creative coding facilitation",
+    role: "Teaching, and author of the course materials and archive",
     categories: [
       "learning",
       "research",
@@ -29,8 +29,8 @@ export const PROJECTS = [
     ],
     shortDescription: "Aalto course archive for drawing with code and treating software as studio material.",
     fullDescription: [
-      "Programming for Visual Artists is an Aalto University course and public archive for learning code through visual practice, using Processing, JavaScript, and p5.js as studio materials.",
-      "The sessions move from coordinates, color, and interaction toward loops, noise, functions, particles, and small systems. The teaching asks artists to observe how a rule becomes an image, how a sketch becomes a method, and how programming can stay close to experimentation.",
+      "Programming for Visual Artists (ARTS-A0639) is an Aalto University course on learning code through visual practice. I teach it once a year, and this public archive gathers the materials I develop and maintain for it, using Processing, JavaScript, and p5.js as studio materials.",
+      "The sessions move from coordinates, colour, and interaction toward loops, noise, functions, particles, and small systems. The teaching asks artists to observe how a rule becomes an image, how a sketch becomes a method, and how programming can stay close to experimentation.",
       "The site gathers slides, exercises, source sketches, and browser-based examples so students can return to the material during and after the course."
     ],
     links: [
@@ -77,9 +77,9 @@ export const PROJECTS = [
   {
     slug: "kuperkeikka",
     title: "Kuperkeikka",
-    year: "2025",
+    year: "2024-2026",
     projectType: "Podcast series",
-    role: "Podcast concept, facilitation, editing, and youth-centered development",
+    role: "Podcast concept, hosting and facilitation, production coordination, recording, and editing",
     categories: [
       "learning",
       "community"
@@ -90,15 +90,20 @@ export const PROJECTS = [
       "inclusion",
       "education"
     ],
-    shortDescription: "Podcast with immigrant-background teenagers on school, belonging, and being heard.",
+    shortDescription: "Podcast with teenagers in Eastern Helsinki on school, belonging, and being heard.",
     fullDescription: [
-      "Kuperkeikka is a podcast series made with immigrant and immigrant-background teenagers, asking how schools and communities can listen and respond with more care.",
-      "The project brings together public pedagogy, youth work, and participatory media. The podcast is built around the teenagers' own perspectives on school and belonging."
+      "Kuperkeikka is a podcast series made with teenagers in Eastern Helsinki, asking how schools and communities can listen and respond with more care.",
+      "The project brings together public pedagogy, youth work, and participatory media. The podcast is built around the teenagers' own perspectives on school and belonging.",
+      "I developed the podcast with the young people and the project team, hosted and facilitated the discussions, coordinated production, and worked on the sound recording and editing. I received a public information grant from the Committee for Public Information (TJNK) for the project."
     ],
     links: [
       {
         label: "Listen on Spotify",
-        url: "https://open.spotify.com/show/2itv5aRXDMaBTgLUOo389W?si=4d4df1ae65e543bf"
+        url: "https://open.spotify.com/show/2itv5aRXDMaBTgLUOo389W"
+      },
+      {
+        label: "TJNK grant decisions 2024",
+        url: "https://tjnk.fi/fi/ajankohtaista/tiedonjulkistamisen-apurahamyonnot-2024"
       }
     ],
     media: [
@@ -106,10 +111,11 @@ export const PROJECTS = [
         type: "image",
         src: "assets/projects/kuperkeikka/kuperkeikka-logo.png",
         thumbnail: "assets/projects/kuperkeikka/kuperkeikka-logo-thumb.jpg",
-        alt: "Kuperkeikka podcast artwork with silhouetted figures and title",
+        alt: "Kuperkeikka podcast cover, featuring stylised silhouettes in shades of grey against a dark background, with the subtitle “Youth voices on Finnish education”",
         width: 1600,
         height: 1600,
-        caption: "Podcast artwork for the youth-centered series."
+        caption: "Podcast cover artwork.",
+        credit: "Created by Tiago Martins Pinto using ChatGPT."
       }
     ]
   },
@@ -118,7 +124,7 @@ export const PROJECTS = [
     title: "FinnCERES",
     year: "2024-2026",
     projectType: "Exhibition installation",
-    role: "Exhibition and spatial design, prop design and fabrication, project coordination, and visual communication",
+    role: "Exhibition and spatial design, graphics, prop design and fabrication, installation, and coordination with the researchers",
     categories: [
       "exhibitions",
       "research"
@@ -129,11 +135,12 @@ export const PROJECTS = [
       "materials research",
       "installation"
     ],
-    shortDescription: "Exhibition design and fabricated props for FinnCERES bio-based materials research, first shown in 2024 and reused in a 2026 presentation.",
+    shortDescription: "Exhibition design and fabricated props for FinnCERES bio-based materials research, first shown in 2024 and reused in its final exhibition in 2026.",
     fullDescription: [
       "Aalto University and VTT presented Bioeconomy 2.0 during Helsinki Design Week 2024 as part of Designs for a Cooler Planet.",
-      "I designed the FinnCERES exhibition area, including the wall, spatial layout, props, and display elements, and fabricated part of the installation. The design translated FinnCERES and VTT research on bio-based materials into a physical exhibition environment.",
-      "In May 2026, several of the fabricated props, including the SolarSafe mask and pathogen sculptures, were remounted in a new FinnCERES presentation at Marsio, shown alongside the documentary premiere Innovation in Every Fiber."
+      "Working with the researchers, I designed the FinnCERES exhibition area, including the wall, spatial layout, graphics, props, and display elements, and built and installed parts of the exhibition. The design translated FinnCERES and VTT research on bio-based materials into a physical exhibition environment.",
+      "In May 2026, I designed and installed the FinnCERES final exhibition at Marsio, for the Innovation in Every Fiber seminar and documentary premiere. It reused several of the props I had made in 2024, including the SolarSafe mask and pathogen sculptures.",
+      "I worked on both exhibitions as a freelance exhibition designer for Photino Science Communications."
     ],
     links: [
       {
@@ -162,7 +169,7 @@ export const PROJECTS = [
         alt: "The SolarSafe display at Cooler Planet 2024, with sculptural virus-like props and a masked mannequin head",
         width: 1126,
         height: 1432,
-        caption: "The SolarSafe project display, with props illustrating light-activated, self-sterilizing cellulosic materials."
+        caption: "The SolarSafe project display, with props illustrating light-activated, self-sterilising cellulosic materials."
       },
       {
         type: "image",
@@ -268,7 +275,7 @@ export const PROJECTS = [
     title: "Carried by Invisible Bodies",
     year: "2022",
     projectType: "Performance documentation",
-    role: "Video and sound design, editing, teasers, and video documentation",
+    role: "Video and sound design, editing, visual identity, teasers, photography, and video documentation",
     categories: [
       "moving image"
     ],
@@ -283,7 +290,7 @@ export const PROJECTS = [
     fullDescription: [
       "Carried by Invisible Bodies, created by Anne Naukkarinen, explores memory, movement, and materiality through dance, sculpture, poetry, and live harp music by Natalia Castrillón.",
       "The work developed through residencies at Arts Centre BUDA in Kortrijk and Ehkä-production's Contemporary Art Space Kutomo in Turku. It premiered at Titanik, Turku, on 28 and 29 May 2022, and was later shown at MAA-tila, Helsinki, in September 2022.",
-      "My video and sound design, editing, teasers, and documentation stayed close to the performance's shifting relation between body, material, space, and sound.",
+      "My video and sound design, editing, visual identity, teasers, photography, and documentation stayed close to the performance's shifting relation between body, material, space, and sound. I took part in the residency at BUDA in Kortrijk, Belgium, and worked on the technical production in Turku and Helsinki.",
       "I was also a conversation partner during the work's development, alongside Laura Cemin, Sara Grotenfelt, and Venla Helenius."
     ],
     links: [
@@ -335,9 +342,9 @@ export const PROJECTS = [
   {
     slug: "tyohuoneella-swap",
     title: "SWAP / Työhuoneella",
-    year: "2020–2022",
+    year: "2020-2022",
     projectType: "Exhibition documentation",
-    role: "Video production, editing, and visual documentation",
+    role: "Cinematography, video production and editing, sound design, documentation, and technical production",
     categories: [
       "moving image",
       "exhibitions"
@@ -351,7 +358,7 @@ export const PROJECTS = [
     shortDescription: "Video documentation across exhibition, studio, and shared process.",
     fullDescription: [
       "SWAP at Gallery Oksasenkatu 11 in Helsinki in 2020 brought together four artists working across performance, poetry, costume, and visual art.",
-      "That process continued into Työhuoneella at Seinäjoen Taidehalli, where I produced and edited a video that was screened in 2022. The documentation follows the work across exhibition, performance, and shared process."
+      "That process continued into Työhuoneella at Seinäjoen Taidehalli, the postponed second part of SWAP, where a video I filmed, produced, and edited was screened in February 2022. The documentation follows the work across exhibition, performance, and shared process. SWAP is the four artists' work; my part was the audiovisual production."
     ],
     links: [
       {
@@ -419,13 +426,18 @@ export const PROJECTS = [
     ],
     shortDescription: "Live video production for distributed performance and remote stages.",
     fullDescription: [
-      "From the Dead Air Orgy was a five-night distributed live broadcast performance conceived and directed by Simon Vincenzi for BAD HOUSE Festival, combining multicam live feeds, pre-recorded material, and remote performance spaces.",
-      "For the technical production, I built a recording system using cellphone cameras and WiFi across a full building, coordinated multiple stages, and live-mixed the broadcast in OBS."
+      "From the Dead Air Orgy: On The Nature of Things was a five-night distributed live broadcast performance conceived and directed by Simon Vincenzi for the BAD HOUSE festival in October 2021, combining multicam live feeds, pre-recorded material, and remote performance spaces.",
+      "As technical project manager at Mad House Helsinki, I was responsible for the technical set-up and production. I built a recording system using mobile phone cameras and Wi-Fi across a full building, coordinated multiple stages, and live-mixed the broadcast in OBS.",
+      "A recording of the complete performance was shown in THIS ’N’ THAT at Aalto ARTS in 2025."
     ],
     links: [
       {
         label: "Broadcasts",
         url: "https://fromthedeadairorgy.hotglue.me/?broadcasts/"
+      },
+      {
+        label: "Mad House Helsinki archive",
+        url: "https://archive.madhousehelsinki.fi/events/onthenatureofthings"
       }
     ],
     media: [
@@ -470,7 +482,7 @@ export const PROJECTS = [
   {
     slug: "chladni-plate-assembly",
     title: "Chladni Particle Assembly",
-    year: "2020–2021",
+    year: "2020-2021",
     projectType: "Scientific illustration and video editing",
     role: "3D scientific illustration, figure preparation, and video editing",
     categories: [
@@ -533,7 +545,7 @@ export const PROJECTS = [
     title: "Body Interrupted",
     year: "2019",
     projectType: "Theatre performance",
-    role: "Set design with Virpi Velin; prop making",
+    role: "Set design with Virpi Velin; spatial and lighting design, prop design and fabrication, installation, and technical production",
     categories: [
       "community",
       "exhibitions"
@@ -548,7 +560,7 @@ export const PROJECTS = [
     shortDescription: "Shared set design with Virpi Velin and prop making for a theatre performance at Caisa in Helsinki.",
     fullDescription: [
       "Body Interrupted is a feminist theatre performance by UtoUto, created by Anna Olkinuora and Katia Skylar, exploring expectations around the female body and body image through video, live sound, text, spoken word, and butoh-inspired movement.",
-      "For the 2019 production at Kulttuurikeskus Caisa in Helsinki, I shared the set design with Virpi Velin and worked on prop making."
+      "For the 2019 production at Kulttuurikeskus Caisa in Helsinki, I shared the set design with Virpi Velin. I also worked on the spatial and lighting design, made props, and took part in the installation and technical production."
     ],
     links: [
       {
@@ -558,6 +570,10 @@ export const PROJECTS = [
       {
         label: "UtoUto",
         url: "https://www.tinfo.fi/fi/Teatterihaku/1132/UtoUto"
+      },
+      {
+        label: "Event page, City of Helsinki",
+        url: "https://tapahtumat.hel.fi/fi/events/kulke:48459"
       }
     ],
     media: [
@@ -731,7 +747,7 @@ export const PROJECTS = [
         type: "image",
         src: "assets/projects/flying-duets/flying-duets-01.jpeg",
         thumbnail: "assets/projects/flying-duets/flying-duets-01-thumb.jpg",
-        alt: "Two people on a large wooden A-frame structure at Schloss Brollin, Germany",
+        alt: "Two people on a large wooden A-frame structure at Schloss Bröllin, Germany",
         width: 789,
         height: 368,
         caption: "Two performers in a movement duet at Schloss Bröllin, Germany."
@@ -760,7 +776,7 @@ export const PROJECTS = [
   {
     slug: "bqg",
     title: "BQG",
-    year: "2014–2015",
+    year: "2014-2015",
     projectType: "Participatory photography project",
     role: "Art mediation, photography facilitation, and project coordination",
     categories: [
