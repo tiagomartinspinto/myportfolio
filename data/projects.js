@@ -1,12 +1,15 @@
-export const PROJECT_DISPLAY_FILTERS = [
-  "all",
-  "learning",
-  "community",
-  "research",
-  "exhibitions",
-  "web",
-  "moving image"
-];
+// Category ids (stable, used in data and markup) and their display labels, in
+// lens order. The single source for both script.js and tools/build-pages.mjs.
+export const PROJECT_CATEGORY_LABELS = {
+  learning: "Learning",
+  research: "Research",
+  technology: "Technology",
+  exhibitions: "Exhibitions & Performance",
+  "moving image": "Moving Image",
+  community: "Community"
+};
+
+export const PROJECT_DISPLAY_FILTERS = ["all", ...Object.keys(PROJECT_CATEGORY_LABELS)];
 
 export const PROJECTS = [
   {
@@ -16,6 +19,7 @@ export const PROJECTS = [
     projectType: "Research infrastructure / AI pilot",
     role: "Technical development and day-to-day operations",
     categories: [
+      "technology",
       "research",
       "learning"
     ],
@@ -60,8 +64,7 @@ export const PROJECTS = [
     role: "Teaching and development of course materials",
     categories: [
       "learning",
-      "research",
-      "web"
+      "technology"
     ],
     tags: [
       "Aalto",
@@ -71,6 +74,7 @@ export const PROJECTS = [
       "teaching"
     ],
     shortDescription: "Aalto course materials on drawing with code and software as studio material.",
+    shareImage: "assets/projects/programming-for-visual-artists/generative-grid-sketch.png",
     fullDescription: [
       "Programming for Visual Artists (ARTS-A0639) is an Aalto University course on learning code through visual practice. I teach it once a year and develop and maintain the course materials, which are available online. The course uses Processing, JavaScript and p5.js.",
       "The sessions move from coordinates, colour, and interaction towards loops, noise, functions, particles, and small systems.",
@@ -179,6 +183,7 @@ export const PROJECTS = [
       "education"
     ],
     shortDescription: "Podcast with young people in Eastern Helsinki about Finnish education.",
+    shareImage: "assets/projects/kuperkeikka/kuperkeikka-logo.png",
     fullDescription: [
       "Kuperkeikka is a podcast series made with teenagers in Eastern Helsinki about their experiences of Finnish education. The discussions start from the young people's own views on school and belonging.",
       "I developed the podcast with the young people and the project team, hosted and facilitated the discussions, coordinated production, and worked on the sound recording and editing. I received a public information grant from the Committee for Public Information (TJNK) for the project."
@@ -286,7 +291,7 @@ export const PROJECTS = [
     role: "Full-stack web development, card graphics and visual design, interaction design, and game mechanics; independent open-source development in 2026",
     categories: [
       "learning",
-      "web"
+      "technology"
     ],
     tags: [
       "game interface",
@@ -364,6 +369,7 @@ export const PROJECTS = [
     projectType: "Performance documentation",
     role: "Video and sound design, editing, visual identity, teasers, photography, and video documentation",
     categories: [
+      "exhibitions",
       "moving image"
     ],
     tags: [
@@ -374,6 +380,7 @@ export const PROJECTS = [
       "documentation"
     ],
     shortDescription: "Visual identity, sound design and audiovisual documentation for a performance.",
+    shareImage: "assets/projects/carried-by-invisible-bodies/carried-by-invisible-bodies-02.jpg",
     fullDescription: [
       "Carried by Invisible Bodies, created by Anne Naukkarinen, explores memory, movement, and materiality through dance, sculpture, poetry, and live harp music by Natalia Castrillón.",
       "The work developed through residencies at Arts Centre BUDA in Kortrijk and Ehkä-production's Contemporary Art Space Kutomo in Turku. It premiered at Titanik, Turku, on 28 and 29 May 2022, and was later shown at MAA-tila, Helsinki, in September 2022.",
@@ -437,8 +444,8 @@ export const PROJECTS = [
     projectType: "Exhibition documentation",
     role: "Cinematography, video production and editing, sound design, documentation, and technical production",
     categories: [
-      "moving image",
-      "exhibitions"
+      "exhibitions",
+      "moving image"
     ],
     tags: [
       "exhibition",
@@ -511,7 +518,9 @@ export const PROJECTS = [
     projectType: "Distributed live performance broadcast",
     role: "Live video production, technical design, coordination, and live switching",
     categories: [
-      "moving image"
+      "exhibitions",
+      "moving image",
+      "technology"
     ],
     tags: [
       "livestream",
@@ -644,7 +653,6 @@ export const PROJECTS = [
     projectType: "Theatre performance",
     role: "Set design with Virpi Velin; spatial and lighting design, prop design and fabrication, installation, and technical production",
     categories: [
-      "community",
       "exhibitions"
     ],
     tags: [
@@ -719,7 +727,6 @@ export const PROJECTS = [
     projectType: "Collaborative performance and installation",
     role: "Co-creation, performance, and prop making",
     categories: [
-      "community",
       "exhibitions"
     ],
     tags: [
@@ -782,9 +789,8 @@ export const PROJECTS = [
     projectType: "Research performance",
     role: "Authorship and performance",
     categories: [
-      "learning",
-      "community",
-      "research"
+      "research",
+      "exhibitions"
     ],
     tags: [
       "community",
@@ -793,6 +799,7 @@ export const PROJECTS = [
       "conference"
     ],
     shortDescription: "Community research through cooking, performance, and shared ritual.",
+    noImageIndex: true,
     fullDescription: [
       "In Eating Together, I used cooking as an artistic practice and research method to explore togetherness.",
       "The work grew out of \"Visual arts in context\", a Nordic doctoral course held at the University of Agder in November 2018 and taught by Helene Illeris, Mira Kallio-Tavin (Aalto University), and Anette Göthlund (Konstfack).",
@@ -819,7 +826,7 @@ export const PROJECTS = [
     role: "Videography and video editing",
     categories: [
       "community",
-      "learning",
+      "exhibitions",
       "moving image"
     ],
     tags: [
@@ -829,6 +836,7 @@ export const PROJECTS = [
       "young people"
     ],
     shortDescription: "Performance and video project on contact through paired movement.",
+    noImageIndex: true,
     fullDescription: [
       "Flying Duets was a performance and video art project conceived and directed by Vassia Valkanioti at Schloss Bröllin, Germany, in 2017, supported through START, Create Cultural Change (Robert Bosch Stiftung). Participants from different backgrounds worked in pairs, creating duets through movement.",
       "I worked as videographer and video editor, filming and editing a series of short videos from the project, alongside fellow videographer Judith Ferreira."
@@ -880,8 +888,7 @@ export const PROJECTS = [
     projectType: "Community portrait project",
     role: "Concept and portrait photography",
     categories: [
-      "community",
-      "research"
+      "community"
     ],
     tags: [
       "portraiture",
@@ -906,7 +913,8 @@ export const PROJECTS = [
     projectType: "Installation",
     role: "Concept, installation, and electronics",
     categories: [
-      "exhibitions"
+      "exhibitions",
+      "technology"
     ],
     tags: [
       "installation",
@@ -957,7 +965,9 @@ export const PROJECTS = [
     projectType: "Sound and video installation",
     role: "Creative coding, videography, prop making, and sound design",
     categories: [
-      "exhibitions"
+      "exhibitions",
+      "moving image",
+      "technology"
     ],
     tags: [
       "installation",

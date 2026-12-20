@@ -1,0 +1,6 @@
+#!/bin/sh
+# Publish guard before every commit: checks exactly the tree the commit would
+# record (the Git index, including partially staged files), not the working
+# directory (see tools/check-publish.mjs). Activate once per clone with
+#   git config core.hooksPath .githooks
+exec node tools/check-publish.mjs --staged

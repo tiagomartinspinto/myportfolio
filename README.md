@@ -14,7 +14,7 @@ The site presents an artistic-research practice across art, technology, educatio
 - CSS
 - vanilla JavaScript
 - no backend
-- no build step
+- no build pipeline: one dependency-free Node script regenerates the static HTML from the data (see below)
 - no analytics or tracking
 
 ## Project Structure
@@ -26,22 +26,44 @@ script.js
 background.js
 data/projects.js
 data/site.js
+projects/[project-slug]/index.html   (generated)
+privacy/index.html                   (generated)
+sitemap.xml                          (generated)
+robots.txt                           (generated)
+tools/build-pages.mjs
+tools/check-publish.mjs
 assets/favicon.ico
 assets/projects/[project-slug]/
 PROJECT_DIRECTION.md
 DESIGN.md
-PROJECT_STATUS.md
 ```
 
 `PROJECT_DIRECTION.md` records the portfolio's durable identity and decision-making
 principles. Read it before substantial content, design, interaction, or architectural
 changes. `DESIGN.md` records how that identity is expressed visually: tokens, typography,
-layout, components, media treatment, motion, and guardrails. `PROJECT_STATUS.md` is the
-shorter operational handoff for current state and follow-up work.
+layout, components, media treatment, motion, and guardrails. Operational notes and working
+records are kept locally, outside this public repository.
 
 ## Working On The Site
 
-Edit `data/projects.js` and `data/site.js` directly in a text editor, add any new media under `assets/projects/[slug]/`, then commit and push to `main`. There is no local server or build step required.
+Edit `data/projects.js` and `data/site.js` directly in a text editor and add any new media under `assets/projects/[slug]/`. Then regenerate the static HTML and check it before committing:
+
+```sh
+node tools/build-pages.mjs          # rewrite generated files from data/
+node tools/build-pages.mjs --check  # exit 1 if anything is out of date
+```
+
+The data files remain the single source of content. The script (Node only, no packages) writes:
+
+- the regions of `index.html` between `<!-- build:NAME -->` markers: head metadata, the project index rows, Recent and upcoming, and the footer, so the homepage reads completely without JavaScript (script.js renders the same markup at runtime);
+- `projects/[slug]/index.html`: one static page per published project, with its own title, description (`shortDescription`), canonical URL, Open Graph data and JSON-LD;
+- `privacy/index.html`: the Privacy and copyright page, from `SITE.privacyPage`, linked once from the footer;
+- `sitemap.xml`: the homepage, every project page and the privacy page;
+- `robots.txt`: crawling preferences, including image opt-outs for projects with `noImageIndex`.
+
+Every generated page carries the same Content Security Policy and `no-referrer` policy, as meta tags (GitHub Pages cannot set headers). Everything is same-origin: no inline scripts, no inline styles except the homepage's `<noscript>` block (allowed by a hash the script computes), and no frames, so the unused YouTube, Vimeo and SoundCloud embed code in `script.js` would need `frame-src` before any embed is added.
+
+Never edit generated files by hand. Projects with `draft: true` get no page and no sitemap entry, but a draft flag is not a privacy safeguard: anything committed to this public repository is public.
 
 ## Project Data
 
@@ -66,15 +88,19 @@ Each project record includes:
 - optional `thumbnailPosition`
 - optional `thumbnailZoom`
 - optional `placeholder`
+- optional `noImageIndex: true`: asks search engines not to index this project's images (`noimageindex` on its page and a `robots.txt` rule for its media folder). The robots.txt rule applies to the image files themselves, so it also covers the homepage's inline view and lightbox, which load the same files; the homepage has no images in its static HTML. A preference only: search engines that honour it stop crawling and indexing those images, but the files remain public and already indexed copies may take time to drop out. Currently set for Eating Together and Flying Duets.
+- optional `shareImage`: the `src` of one of the project's own images, approved for link previews (Open Graph, X and structured data). Without it, the project page uses the site's Generative Grid image. Approve an image only if it is clearly Tiago's own work and shows no identifiable participants, minors, attendees or bystanders.
 
-Allowed `categories` values:
+Allowed `categories` values (ids, with labels from `PROJECT_CATEGORY_LABELS` in the same file, in lens order):
 
-- `learning`
-- `community`
-- `research`
-- `exhibitions`
-- `web`
-- `moving image`
+- `learning` (Learning)
+- `research` (Research)
+- `technology` (Technology)
+- `exhibitions` (Exhibitions & Performance)
+- `moving image` (Moving Image)
+- `community` (Community)
+
+Every category is a homepage lens. Lenses highlight matching rows and never hide projects.
 
 ### Mixed Media
 
@@ -190,7 +216,7 @@ Site-wide text and links live in:
 data/site.js
 ```
 
-This file stores document metadata, social preview metadata, header text, contact email, an optional introduction (`intro`, currently empty, so no intro is shown), the Recent and upcoming list (`notes`), footer links, about text, location text, and Aalto role links. The About Me lines are an artistic statement: keep them verbatim. Upcoming items in `notes` must be reworded or removed once they have taken place. Layout structure, CSS, project-detail behavior, and project-index behavior remain code-only.
+This file stores document metadata, social preview metadata, header text, contact email, an optional introduction (`intro`, currently empty, so no intro is shown), the Recent and upcoming list (`notes`), footer links, about text, location text, and Aalto role links. The About Me lines are an artistic statement: keep them verbatim. Upcoming items in `notes` must be reworded or removed once they have taken place. `title` and `description` are the homepage `<title>` and meta description; `siteName` is used in project page titles. `privacyPage` holds the wording of the Privacy and copyright page: keep every statement in it factual and update it, and its `updated` month, whenever hosting, contact or data handling changes. Layout structure, CSS, project-detail behavior, and project-index behavior remain code-only.
 
 ## GitHub Pages Deployment
 
@@ -206,8 +232,33 @@ GitHub Pages serves the site at the custom domain set in `CNAME`:
 https://www.tiagomartinspinto.com/
 ```
 
-The default `https://tiagomartinspinto.github.io/myportfolio/` address redirects to the custom domain. No build pipeline is required. Pushing committed static files to `main` is enough.
+The default `https://tiagomartinspinto.github.io/myportfolio/` address redirects to the custom domain. No build pipeline runs on GitHub. Run `node tools/build-pages.mjs` locally before committing; pushing the committed static files to `main` is enough. `robots.txt` asks crawlers to skip the repository's Markdown files and `tools/`, but GitHub Pages still serves them: keep anything private out of the repository entirely.
 
-## Status Handoff
+## Before Publishing
 
-`PROJECT_STATUS.md` tracks current state and next tests. Update it whenever substantial content, design, or deployment work is completed.
+GitHub Pages serves every committed file, and robots.txt, draft flags and unlinked files hide nothing. Before publishing:
+
+- strip metadata from new images and videos (EXIF, XMP, IPTC, comments, device and location data) while keeping their pixels and streams unchanged, and keep originals privately, outside the repository;
+- run the publish guard, `tools/check-publish.mjs` (Node only, no packages). It fails on unexpected kinds of file (an allowlist), embedded media metadata, credentials or local paths in text files, and generated files that do not match the data. It cannot judge consent, credits or private content: those stay outside the repository by decision.
+
+```sh
+node tools/check-publish.mjs             # the working copy, including files not yet added
+node tools/check-publish.mjs --staged    # exactly what the next commit would record (the Git index)
+node tools/check-publish.mjs --ref main  # exactly what a commit or branch publishes, read from Git
+```
+
+Run `--ref main` after merging and before every push to `main`; it does not depend on any hook.
+
+### Activating the guard on each Mac
+
+The hooks are tracked in `.githooks/`, so both Macs get the same checks, but Git does not run tracked hooks until each clone opts in. Once per clone, in the repository folder:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+Check it with `git config core.hooksPath` (it should print `.githooks`). From then on `pre-commit` checks exactly the staged tree the commit would record (partially staged files included, the working directory ignored), and `pre-push` checks every commit the push introduces, not only each branch tip, exactly as stored in Git. A file added and removed again within the pushed commits, or a commit made with `--no-verify`, is therefore still caught before it reaches GitHub. Commits already on the remote (reachable from its refs as last fetched) are not checked again; if the remote's current state is not known locally, the push is refused until you fetch. Hooks can still be bypassed (`git push --no-verify`) or missing in a fresh clone, so treat them as a safety net and keep running the commands above by hand.
+
+## Status Notes
+
+Current-state notes, follow-up work and any privacy, consent or audit records are kept outside this public repository. Never commit them here.

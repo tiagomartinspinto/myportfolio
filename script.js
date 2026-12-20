@@ -1,4 +1,4 @@
-import { PROJECTS, PROJECT_DISPLAY_FILTERS } from "./data/projects.js";
+import { PROJECTS, PROJECT_DISPLAY_FILTERS, PROJECT_CATEGORY_LABELS } from "./data/projects.js";
 import { SITE } from "./data/site.js";
 
 const state = {
@@ -71,9 +71,8 @@ const shellElements = {
 };
 
 const publishedProjects = PROJECTS.filter((project) => project.draft !== true);
-const PROJECT_LENSES = PROJECT_DISPLAY_FILTERS.filter((filter) =>
-  ["all", "learning", "research", "moving image"].includes(filter)
-);
+// Every category is a lens; lenses highlight matches and never hide projects.
+const PROJECT_LENSES = PROJECT_DISPLAY_FILTERS;
 const PROJECT_HASH_KEY = "project=";
 const PROJECT_HASH_PREFIX = `#${PROJECT_HASH_KEY}`;
 
@@ -82,12 +81,7 @@ const compactGridQuery = window.matchMedia("(max-width: 1100px)");
 
 const CATEGORY_LABELS = {
   all: "All",
-  learning: "Learning",
-  community: "Community",
-  research: "Research",
-  exhibitions: "Exhibitions",
-  web: "Web",
-  "moving image": "Moving image"
+  ...PROJECT_CATEGORY_LABELS
 };
 
 const labelForCategory = (category) =>
@@ -541,7 +535,10 @@ const renderProjects = () => {
 
     const anchor = document.createElement("a");
     anchor.className = "project-card__button";
-    anchor.href = `${PROJECT_HASH_PREFIX}${encodeURIComponent(project.slug)}`;
+    // A real URL (the project's static page, also linked in the pre-rendered
+    // HTML) for crawlers, new tabs and no-JS visitors; a plain click opens the
+    // project inline and records it as #project=<slug>.
+    anchor.href = `projects/${encodeURIComponent(project.slug)}/`;
     anchor.setAttribute("aria-controls", "project-inline");
     anchor.setAttribute("aria-expanded", "false");
     anchor.addEventListener("click", (event) => {
@@ -583,8 +580,9 @@ const renderProjects = () => {
     // galleries stay inside the expanded project.
     body.append(title, metadata);
 
-    anchor.setAttribute("aria-labelledby", title.id);
-    anchor.setAttribute("aria-describedby", metadata.id);
+    // The accessible name is the row's whole visible text (title, year,
+    // categories), so speech input can target what is on screen.
+    anchor.setAttribute("aria-labelledby", `${title.id} ${metadata.id}`);
     anchor.append(body);
     card.append(anchor);
     applyLensToCard(card, project);
@@ -989,8 +987,15 @@ const dismissProject = ({ updateHistory, restoreFocus = true }) => {
     }
   }
   announceProjectCount(publishedProjects.length, publishedProjects.length);
-  if (restoreFocus && trigger instanceof HTMLElement && trigger.isConnected) {
-    trigger.focus({ preventScroll: true });
+  // A project opened from a direct/deep link has no in-page trigger (the
+  // remembered element is the page body), so focus returns to its own row,
+  // where the deep-link open placed it, instead of falling to the body.
+  const focusTarget =
+    trigger instanceof HTMLElement && trigger.isConnected && trigger !== document.body
+      ? trigger
+      : card?.querySelector(".project-card__button");
+  if (restoreFocus && focusTarget) {
+    focusTarget.focus({ preventScroll: true });
   }
 };
 

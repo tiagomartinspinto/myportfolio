@@ -6,8 +6,8 @@ and the guardrails that keep them from drifting. It describes the implemented sy
 `styles.css` and `background.js`; when this file and the stylesheet disagree, the
 stylesheet is the evidence and this file should be corrected. Exact values record the
 current state rather than requirements: they may change deliberately as long as the
-principles hold. Interaction and focus behaviour belongs in `PROJECT_DIRECTION.md` /
-`PROJECT_STATUS.md` and is only referenced here where it has a visual consequence.
+principles hold. Interaction and focus behaviour belongs in `PROJECT_DIRECTION.md` and is only referenced
+here where it has a visual consequence.
 
 ## 1. Tokens
 
@@ -179,9 +179,11 @@ viewport; everything else, including the footer rule, sits inside the column.
 ~54px tall. All three are shell-size mono — no element dominates. At ≤760px it becomes
 two rows: brand + mark, then contact left-aligned.
 
-**Archive.** Lens controls, then the project index: one full-width row per project with
-the title (sans) on the left and the year and categories (mono, faint) in two aligned
-columns on the right, rows separated by `border` hairlines. At ≤760px year and categories
+**Archive.** Lens controls (All plus the six categories; they wrap onto further lines on
+narrow screens), then the project index: one full-width row per project with the title
+(sans) on the left and the year and categories (mono, faint) in two aligned columns on the
+right (`minmax(0, 53ch)`, wide enough for three categories on one line), rows separated by
+`border` hairlines. At ≤760px year and categories
 move under the title. No thumbnails, placeholders, summaries or numbering. Order is newest
 first, exactly as authored in `data/projects.js`; lenses never reorder, hide, or regroup
 rows. The last row has no hairline, so it does not double the divider below.
@@ -195,6 +197,15 @@ year and categories are not repeated inside it. With media, the layout is media 
 stacking to one column at ≤1100px. Without media it is a single text column of at most
 68ch, with no empty image well. Close sits in the top-right corner (above the content at
 ≤1100px). One detail at a time; the index continues below it in normal flow.
+
+**Static project pages and no-JS rendering.** `tools/build-pages.mjs` pre-renders the
+homepage rows, notes and footer, so the page reads completely without JavaScript (lens
+controls, loading indicator and +/- indicators are hidden then; rows link to the project
+pages). With JavaScript the pre-rendered rows stay unseen until script.js has replaced
+them, so the visible page is unchanged. Each `projects/<slug>/` page reuses the same
+parts: header, an "All projects" link in the lens position, the project's row as a
+heading (title accent, as when selected), its entry with every media item stacked in the
+media column (no gallery or lightbox), and the footer. No new visual language.
 
 **Recent and upcoming.** There is no introduction text: the lens controls and archive sit
 directly below the header (`SITE.intro` is empty, which hides `#site-intro`). After the

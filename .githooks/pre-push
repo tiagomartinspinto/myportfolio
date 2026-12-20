@@ -1,0 +1,41 @@
+#!/bin/sh
+# Publish guard before every push: checks every commit the push introduces to
+# the remote, exactly as Git stores it, not only each branch tip, so a file
+# added and removed again within the pushed commits is still caught (see
+# tools/check-publish.mjs). Activate once per clone with
+#   git config core.hooksPath .githooks
+#
+# A commit counts as new unless the remote is known to have it: it is not
+# reachable from the remote's current value of the ref being pushed, nor from
+# any remote-tracking ref of this remote (refs/remotes/<remote>/*). With no
+# such refs, as for a first push or a push to a plain URL, every reachable
+# commit is checked. If the remote's current value is not known locally, the
+# range cannot be determined and the push is refused: fetch, then push again.
+remote="$1"
+zero=0000000000000000000000000000000000000000
+status=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$local_sha" in
+    *[!0]*) ;;
+    *) continue ;;  # deleting a remote ref publishes nothing
+  esac
+  exclude=""
+  case "$remote_sha" in
+    *[!0]*)
+      if ! git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then
+        echo "Publish check: cannot tell which commits $local_ref adds to $remote_ref ($remote_sha is not known locally). Fetch, then push again." >&2
+        status=1
+        continue
+      fi
+      exclude="^$remote_sha" ;;
+  esac
+  if ! commits=$(git rev-list "$local_sha" $exclude --not --remotes="$remote" --); then
+    echo "Publish check: cannot list the commits $local_ref adds to $remote_ref. Push refused." >&2
+    status=1
+    continue
+  fi
+  for commit in $commits; do
+    node tools/check-publish.mjs --ref "$commit" || status=1
+  done
+done
+exit $status
