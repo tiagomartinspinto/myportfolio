@@ -287,7 +287,7 @@ export const PROJECTS = [
     shortDescription: "Hybrid card game and web tool for collaborative play, chance, and pedagogy.",
     fullDescription: [
       "Sattuma is a hybrid card game and web tool for exploring teaching situations in arts education. It was developed in Taiteet ja digi (2021-2023), a project coordinated by Uniarts Helsinki with Aalto University and funded by the Finnish Ministry of Education and Culture.",
-      "In 2023 and 2024, I worked on the project's web development, card graphics, and game mechanics, and built the multiplayer browser version, alongside Tomi Slotte Dufva, Mikael Brygger, and Tomi Humalisto. The project moved between artistic process, interface design, and accessible online play as a shared space for making.",
+      "In 2023 and 2024, I worked on the project's web development, card graphics, and game mechanics, and built the multiplayer browser version, alongside Tomi Slotte Dufva, Mikael Brygger, and Tomi Humalisto.",
       "After the original project ended, I continued developing the browser version on my own initiative and released it as open source under the MIT licence in 2026. The updates include game rooms with host controls, a bilingual Finnish and English interface, reconnection support, automated tests, and deployment tools."
     ],
     links: [
@@ -608,7 +608,8 @@ export const PROJECTS = [
       {
         type: "video",
         src: "assets/projects/chladni-plate-assembly/chladni-02.mp4",
-        thumbnail: "assets/projects/chladni-plate-assembly/chladni-02-poster.jpg",
+        poster: "assets/projects/chladni-plate-assembly/chladni-02-poster.jpg",
+        thumbnail: "assets/projects/chladni-plate-assembly/chladni-02-thumb.jpg",
         alt: "Experimental footage of particles reorganising into a triangle on a vibrating plate",
         width: 1280,
         height: 720,
@@ -617,7 +618,8 @@ export const PROJECTS = [
       {
         type: "video",
         src: "assets/projects/chladni-plate-assembly/chladni-03.mp4",
-        thumbnail: "assets/projects/chladni-plate-assembly/chladni-03-poster.jpg",
+        poster: "assets/projects/chladni-plate-assembly/chladni-03-poster.jpg",
+        thumbnail: "assets/projects/chladni-plate-assembly/chladni-03-thumb.jpg",
         alt: "Experimental footage of particles forming the letters AALTO on a vibrating plate",
         width: 1280,
         height: 720,

@@ -23,8 +23,8 @@ colors:                      # :root custom properties
   border:        "#333333"   # routine hairlines
   border-strong: "#4a4a4a"   # inline project-detail outline
   text:          "#d7d7d7"   # names, headings, hover/active text
-  muted:         "#8d8d8d"   # prose, links, secondary shell text
-  faint:         "#7a7a7a"   # labels, metadata, inactive controls
+  muted:         "#a3a3a3"   # prose, links, secondary shell text
+  faint:         "#8f8f8f"   # labels, metadata, inactive controls
   accent:        "#86d9a3"   # identity mark + archive-level state only
 
 typography:
@@ -108,7 +108,7 @@ The overall tone is quiet and precise, with these touches keeping it slightly pl
 | `border-strong` | the inline project-detail outline | routine dividers |
 | `text` | card and detail titles, footer heading, hover/active state of grey controls, active gallery thumb | long prose |
 | `muted` | description prose, `dd` values, card one-liners, links, brand, contact, captions | labels that should recede |
-| `faint` | kicker, `dt` labels, category/tag text, card metadata, inactive lens controls, loading, placeholders | prose; text on `surface` where legibility matters |
+| `faint` | `dt` labels, category/tag text, card metadata, inactive lens controls, loading, placeholders | prose; text on `surface` where legibility matters |
 | `accent` | site mark; active lens (text + underline); lens-match border and matching category; selected card border + title | hover states, links, decoration, detail-internal state, backgrounds |
 
 Translucent literals (not tokenized today):
@@ -122,9 +122,9 @@ Translucent literals (not tokenized today):
   `rgba(0,0,0,0.92)` over a `0.88` backdrop; canvas particles `rgba(205,205,205,0.22)`
   and lines `rgba(190,190,190,≤0.055)`. All neutral white/black at fixed alpha.
 
-Measured contrast on `#0a0a0a`: text 13.8:1, muted 6.0:1, faint 4.6:1, accent 11.8:1.
-`faint` is tuned to sit just above 4.5:1 on the page and detail fields; it drops to
-4.4:1 on `surface`, so don't put small `faint` text on media wells.
+Measured contrast on `#0a0a0a`: text 13.8:1, muted 7.9:1, faint 6.1:1, accent 11.8:1.
+On `surface` (`#111`) muted is 7.5:1 and faint 5.8:1. Keep the order text > muted >
+faint; raise or lower them together rather than collapsing the hierarchy.
 
 ## 4. Typography
 
@@ -139,8 +139,7 @@ Weight is almost flat (mono 400; sans 400/500). No bold, no italics in the UI.
 | Lens controls | mono | shell | UPPER / 0.08em | faint → text; active accent + underline |
 | Card title | sans 500 | 1rem / 1.1 | sentence | text (accent when selected) |
 | Card metadata (year, categories) | mono | 11px / 1.35 (10px ≤480) | as authored / 0.03em | faint (matching category accent) |
-| Card one-liner | sans | 0.92rem | sentence, single line + ellipsis (wraps ≤760) | muted |
-| Detail kicker `Type / Year` | mono | shell | UPPER / 0.08em | faint |
+| Card one-liner | sans | 0.92rem | sentence, up to two lines then ellipsis (full text ≤760) | muted |
 | Detail title | sans 500 | clamp(1.55rem, 2.4vw, 2.35rem) / 1.02; ≤760 clamp(1.32rem, 7vw, 1.8rem) / 1.05 | as authored | text |
 | Meta labels `dt` | mono | shell | UPPER / 0.08em | faint |
 | Meta values `dd`, description | sans | 16px / 1.45 | sentence | muted |
@@ -196,9 +195,12 @@ two rows: brand + mark, then contact left-aligned.
 Order is newest first, exactly as authored in `data/projects.js`; lenses never reorder,
 hide, or regroup cards.
 
-**Inline project detail.** Inserted immediately after the selected card and spanning the
-full grid (`grid-column: 1 / -1`): the row ends at the selected card, which stays visible
-directly above the detail, and the remaining cards continue below it. Internal
+**Inline project detail.** Inserted after the last card of the selected card's row and
+spanning the full grid (`grid-column: 1 / -1`), so the row stays complete, the selected
+card stays visible directly above, and the remaining cards continue below. Placement
+follows the current column count and is recalculated on resize; DOM order matches the
+visual order. The detail has no kicker above the title: Year and Type are in the
+metadata list. Internal
 layout is media left (`1.08fr`) / copy right (`minmax(230px, 0.92fr)`), stacking to one
 column at ≤1100px. Close sits top-right above the content. One detail at a time; the
 archive continues below it in normal flow.

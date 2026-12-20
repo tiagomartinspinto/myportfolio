@@ -36,7 +36,6 @@ const elements = {
 const inlineElements = {
   featureMedia: document.querySelector("#project-inline-feature-media"),
   gallery: document.querySelector("#project-inline-gallery"),
-  kicker: document.querySelector("#project-inline-kicker"),
   title: document.querySelector("#project-inline-title"),
   year: document.querySelector("#project-inline-year"),
   role: document.querySelector("#project-inline-role"),
@@ -356,8 +355,10 @@ const createMediaFigureContent = (item, projectTitle) => {
     video.playsInline = true;
     video.src = source;
     video.setAttribute("aria-label", media.caption || `${projectTitle} video`);
-    if (media.thumbnail) {
-      video.poster = media.thumbnail;
+    // `poster` is the full video frame; `thumbnail` may be a tighter crop
+    // made for the square gallery thumbs.
+    if (media.poster || media.thumbnail) {
+      video.poster = media.poster || media.thumbnail;
     }
     return video;
   }
@@ -715,7 +716,6 @@ const renderProjectDetail = (project) => {
   }
   renderGallery(project, inlineElements.gallery, inlineElements.featureMedia);
 
-  inlineElements.kicker.textContent = `${project.projectType} / ${project.year}`;
   inlineElements.title.textContent = project.title;
   inlineElements.year.textContent = project.year;
   inlineElements.role.textContent = project.role;
@@ -789,6 +789,54 @@ const resetInlinePresentation = () => {
   elements.projectGrid.after(elements.inlineDetail);
 };
 
+const getGridColumnCount = () => {
+  const columns = getComputedStyle(elements.projectGrid).gridTemplateColumns.split(" ").filter(Boolean);
+  return Math.max(1, columns.length);
+};
+
+// The detail spans the full grid width. Placing it after the last card of the
+// selected card's row keeps that row complete, with the remaining cards
+// continuing below the detail. DOM order follows the visual order, so Tab
+// order and the layout agree.
+const getRowEndCard = (card) => {
+  const cards = [...elements.projectGrid.querySelectorAll(":scope > .project-card")];
+  const index = cards.indexOf(card);
+  if (index === -1) {
+    return card;
+  }
+
+  const columns = getGridColumnCount();
+  const rowEnd = Math.min(cards.length - 1, Math.floor(index / columns) * columns + columns - 1);
+  return cards[rowEnd];
+};
+
+const placeInlineDetail = (card) => {
+  const rowEndCard = getRowEndCard(card);
+  if (elements.inlineDetail.previousElementSibling === rowEndCard) {
+    return;
+  }
+
+  // Moving the detail would drop focus held inside it; put it back.
+  const focused = elements.inlineDetail.contains(document.activeElement) ? document.activeElement : null;
+  rowEndCard.after(elements.inlineDetail);
+  focused?.focus({ preventScroll: true });
+};
+
+let inlinePlacementFrame = 0;
+window.addEventListener("resize", () => {
+  if (state.openProjectMode !== "inline" || inlinePlacementFrame) {
+    return;
+  }
+
+  inlinePlacementFrame = requestAnimationFrame(() => {
+    inlinePlacementFrame = 0;
+    const card = elements.projectGrid.querySelector(".project-card.is-selected");
+    if (card && !elements.inlineDetail.hidden) {
+      placeInlineDetail(card);
+    }
+  });
+});
+
 const presentInlineProject = (project, trigger) => {
   if (trigger || state.openProjectMode !== "inline") {
     state.lastTrigger = trigger || document.activeElement;
@@ -805,7 +853,7 @@ const presentInlineProject = (project, trigger) => {
   card?.classList.add("is-selected");
   projectLink?.setAttribute("aria-expanded", "true");
   if (card) {
-    card.after(elements.inlineDetail);
+    placeInlineDetail(card);
   }
   elements.projectGrid.classList.add("has-inline-detail");
   elements.inlineDetail.hidden = false;
