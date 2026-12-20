@@ -191,7 +191,7 @@ Site-wide text and links live in:
 data/site.js
 ```
 
-This file stores document metadata, social preview metadata, header text, contact email, the short professional introduction (`intro`), the Recent and upcoming list (`notes`), footer links, about text, location text, and Aalto role links. The About Me lines are an artistic statement: keep them verbatim. Upcoming items in `notes` must be reworded or removed once they have taken place. Layout structure, CSS, project-detail behavior, and project-grid behavior remain code-only.
+This file stores document metadata, social preview metadata, header text, contact email, an optional introduction (`intro`, currently empty, so no intro is shown), the Recent and upcoming list (`notes`), footer links, about text, location text, and Aalto role links. The About Me lines are an artistic statement: keep them verbatim. Upcoming items in `notes` must be reworded or removed once they have taken place. Layout structure, CSS, project-detail behavior, and project-grid behavior remain code-only.
 
 ## GitHub Pages Deployment
 
