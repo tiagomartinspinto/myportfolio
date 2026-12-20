@@ -8,21 +8,22 @@ inline within the archive rather than in a separate modal. Durable identity and
 interaction principles are recorded in `PROJECT_DIRECTION.md`; this file is the current
 operational handoff.
 
-## Alignment Work In Progress (branch `portfolio-alignment`, not merged or pushed)
+## Portfolio Alignment (closed 20 December 2026)
 
-Aligns the site with the approved LinkedIn records (December 2026): privacy fixes (Off the
-Lab withdrawn name and EMMA link, outdated CV removed; BQG and Sagrada Família without
-participant photographs, and Flying Duets with only a distant wide photograph, unless
-publication consent is confirmed), verified corrections to dates, roles and credits, new
-ARTS AI Playground and THIS 'N' THAT entries, Sattuma's 2026 open-source work, a short
-professional intro, a "Recent and upcoming" list, one set of category labels, image
-credits, a load-reveal fallback, and image/video optimisation. Awaiting Tiago's approval
-before merging to `main`.
+Aligned the site with the approved LinkedIn records and published it from `main`:
+privacy fixes (Off the Lab withdrawn name and EMMA link, outdated CV removed; BQG and
+Sagrada Família without participant photographs; Flying Duets with only a distant wide
+photograph and no external project link), verified corrections to dates, roles and
+credits, new ARTS AI Playground and THIS 'N' THAT entries, Sattuma's 2026 open-source
+work, a short professional intro, a "Recent and upcoming" list, image credits, higher
+text contrast, two-line card summaries, the detail panel placed after the full row,
+Generative Grid as the PVA thumbnail and social image, and image/video optimisation.
 
-Still open (not blocking): FinnCERES photo credits (source page to be identified);
-THIS 'N' THAT stills; five research.aalto.fi links to verify by hand (bot check). Photo
-credits are added only where verified. Private consent and source records are kept
-outside this public repository.
+Open items (not blocking): FinnCERES photo credits (source page not yet identified);
+THIS 'N' THAT stills; five research.aalto.fi links to verify by hand (bot check); the
+Carried by Invisible Bodies card summary runs one word past two lines at 1440 px. Photo
+credits are added only where verified. Removed files remain in Git history (not
+rewritten). Private consent and source records are kept outside this public repository.
 
 Maintenance: reword or remove the 2027 items in `SITE.notes` after March and May 2027.
 

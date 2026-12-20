@@ -176,7 +176,7 @@ export const PROJECTS = [
       "inclusion",
       "education"
     ],
-    shortDescription: "Podcast with teenagers in Eastern Helsinki on school and being heard.",
+    shortDescription: "Podcast with young people in Eastern Helsinki about Finnish education.",
     fullDescription: [
       "Kuperkeikka is a podcast series made with teenagers in Eastern Helsinki, asking how schools and communities can listen and respond with more care.",
       "The project brings together public pedagogy, youth work, and participatory media. The podcast is built around the teenagers' own perspectives on school and belonging.",
@@ -293,7 +293,7 @@ export const PROJECTS = [
       "digital pedagogy",
       "collaboration"
     ],
-    shortDescription: "Hybrid card game and web tool for play, chance, and pedagogy.",
+    shortDescription: "Card game and web tool for exploring teaching situations in arts education.",
     fullDescription: [
       "Sattuma is a hybrid card game and web tool for exploring teaching situations in arts education. It was developed in Taiteet ja digi (2021-2023), a project coordinated by Uniarts Helsinki with Aalto University and funded by the Finnish Ministry of Education and Culture.",
       "In 2023 and 2024, I worked on the project's web development, card graphics, and game mechanics, and built the multiplayer browser version, alongside Tomi Slotte Dufva, Mikael Brygger, and Tomi Humalisto.",
@@ -372,7 +372,7 @@ export const PROJECTS = [
       "poetry",
       "documentation"
     ],
-    shortDescription: "Visual identity and documentation for a performance of memory and body.",
+    shortDescription: "Visual identity, sound design and audiovisual documentation for a performance.",
     fullDescription: [
       "Carried by Invisible Bodies, created by Anne Naukkarinen, explores memory, movement, and materiality through dance, sculpture, poetry, and live harp music by Natalia Castrillón.",
       "The work developed through residencies at Arts Centre BUDA in Kortrijk and Ehkä-production's Contemporary Art Space Kutomo in Turku. It premiered at Titanik, Turku, on 28 and 29 May 2022, and was later shown at MAA-tila, Helsinki, in September 2022.",
