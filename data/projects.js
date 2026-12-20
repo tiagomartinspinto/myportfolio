@@ -158,6 +158,8 @@ export const PROJECTS = [
         url: "https://www.aalto.fi/en/news/this-n-that-exhibition-workshop-masters-exhibition-until-18112026"
       }
     ],
+    // Code-generated card pattern; not project documentation.
+    placeholder: "assets/placeholders/this-n-that.svg",
     media: []
   },
   {
@@ -868,6 +870,8 @@ export const PROJECTS = [
       "The young people selected and curated their photographs for the exhibition Quinta Grande a Preto e Branco, presented at Casa dos Mundos in Lisbon in November 2015."
     ],
     links: [],
+    // Code-generated card pattern; not project documentation.
+    placeholder: "assets/placeholders/bqg.svg",
     media: []
   },
   {
@@ -892,6 +896,8 @@ export const PROJECTS = [
       "Diogo P. and Filipa F. helped me build the trust that made these visits possible. The portraits were returned to the families afterwards, and the visits were audio-recorded as part of the process."
     ],
     links: [],
+    // Code-generated card pattern; not project documentation.
+    placeholder: "assets/placeholders/sagrada-familia.svg",
     media: []
   },
   {

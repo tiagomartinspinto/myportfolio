@@ -65,6 +65,7 @@ Each project record includes:
 - `links`
 - optional `thumbnailPosition`
 - optional `thumbnailZoom`
+- optional `placeholder`
 
 Allowed `categories` values:
 
@@ -162,6 +163,25 @@ thumbnailZoom
 ```
 
 on a project's first image media item. These settings control how that image is framed as a square grid thumbnail. They are metadata only; the original image file is untouched.
+
+### Card Placeholder Patterns
+
+A project with no media (`media: []`) may set `placeholder` to a code-generated pattern
+under `assets/placeholders/`. It fills only the grid card's image well, as a decorative
+image with empty alt text; it is never shown in the project detail, the gallery, or the
+lightbox, and it is not project documentation. The detail of such a project still shows
+its title in an empty frame. Currently used by THIS 'N' THAT, BQG, and Sagrada Família.
+
+Patterns are 640 × 667 SVGs (the card's 0.96 ratio), generated deterministically from the
+project slug by `tools/generate-placeholders.mjs`, which needs only Node and no packages:
+
+```sh
+node tools/generate-placeholders.mjs            # regenerate the current three
+node tools/generate-placeholders.mjs some-slug  # make one for another project
+```
+
+Never use photographs, AI imagery, icons, or text as placeholders, and remove a project's
+`placeholder` once it has real media.
 
 ## Site Data
 

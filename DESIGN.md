@@ -247,6 +247,12 @@ header; it is reference material, never a second landing section.
 - **Media placeholder** — the media type or project title in faint mono, centred in the
   empty well. No illustration or icon. A project with no media shows its title the same way
   inside the detail's media frame.
+- **Card placeholder pattern** — the one exception: a project with no media may fill its
+  grid card well with a code-generated pattern (`assets/placeholders/`, made by
+  `tools/generate-placeholders.mjs`): a static, seeded echo of the background field, with
+  faint white points and hairlines on `surface`, monochrome and quieter than any project
+  image. Card only, decorative (empty alt), never in the detail, gallery or lightbox, and
+  never presented as documentation. No photographs, AI imagery, icons or text.
 - **Credits** — a media item's `credit` appears on its own line under the caption, in
   `faint`, and in the lightbox caption.
 - **Image lightbox** — near-black full-viewport sheet, image contained at up to 96vw ×
@@ -355,7 +361,8 @@ No horizontal page scroll at any width; the gallery row is the only horizontal s
 - Add rounded corners to containers, controls, or detail media.
 - Leave colour on archive thumbnails by default, or dim non-matching cards.
 - Crop detail media to fill its frame, or autoplay any media.
-- Put decorative UI (illustrations, icons, animated flourishes) where project images go.
+- Put decorative UI (illustrations, icons, animated flourishes) where project images go;
+  the code-generated card placeholder pattern (§7) is the only exception.
 - Push the monospace/computational feel into a terminal pastiche (prompts, cursors,
   scanlines, green-on-black text).
 - Add scroll-triggered, looping, or bouncy animation.
