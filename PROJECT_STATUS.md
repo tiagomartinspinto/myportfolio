@@ -41,13 +41,13 @@ Maintenance: reword or remove the 2027 items in `SITE.notes` after March and May
 - **Deep-link format.** `#project=<slug>` opens a project directly; ordinary page anchors
   (e.g. `#top`) are left untouched by the project-hash logic.
 - **Inline project-detail model.** A single `#project-inline` region (in
-  `index.html`/`script.js`) renders whichever project is open and is repositioned via
-  `card.after(...)` to sit immediately after the selected card. Only one project is open
+  `index.html`/`script.js`) renders whichever project is open and is placed after the
+  last card of the selected card's row (`placeInlineDetail`, recalculated on resize). Only one project is open
   at a time; opening another closes the previous one. The region is a plain
   `<section>` — no `role="dialog"`, no `aria-modal`, no focus trap — so normal Tab order
   continues through and past it into the rest of the grid. `renderProjectDetail` renders
-  media, kicker/title/meta/tags/description/links into it; shared CSS classes are named
-  `.project-detail__*` (media, feature, gallery, copy, kicker, caption, image-open,
+  media, title/meta/tags/description/links into it; shared CSS classes are named
+  `.project-detail__*` (media, feature, gallery, copy, caption, image-open,
   larger-label, media-frame).
 - **History model.** `openProject`/`dismissProject`/`syncProjectWithLocation` own all
   hash and `history` mutation. Interactive open pushes a new entry; switching directly

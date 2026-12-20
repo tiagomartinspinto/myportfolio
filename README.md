@@ -144,6 +144,8 @@ For an image, `thumbnail` is optional and points at a smaller, same-aspect-ratio
 
 Images should stay local under `assets/projects/[slug]/`. Use YouTube or Vimeo for larger video files when possible, and local files for small or archival media. Keep repository size reasonable.
 
+For a video, the optional `poster` is the full frame shown in the player before playback; if it is missing, `thumbnail` is used. Use both when the gallery needs a tighter square crop than the player poster (as for the Chladni videos).
+
 Video and audio thumbnails are never borrowed from another project image or nearby gallery image. Video thumbnails can come only from the media item's own `thumbnail` field, or from the video's own YouTube ID when `provider: "youtube"` has no explicit thumbnail. Vimeo, local-file, and direct-URL videos do not get guessed thumbnails; without an explicit thumbnail they show a neutral `video` placeholder. Audio without an explicit thumbnail shows a neutral `audio` placeholder.
 
 Gallery thumbnails may crop for compact browsing. In the project detail view, selected image media is shown inside a stable contained frame, and clicking the feature image or its small expand control opens a minimal full-image view (the image lightbox). The full view is uncropped and closes with Esc, the close button, or a backdrop click.
