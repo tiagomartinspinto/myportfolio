@@ -194,7 +194,6 @@ ul {
 .project-inline__close,
 .project-card__meta,
 .project-meta dt,
-.tag-list,
 .footer-column h2,
 .site-notes h2,
 .footer-links a {
@@ -275,11 +274,12 @@ ul {
   text-underline-offset: 0.18em;
 }
 
+/* Project index: one typographic row per project (title, year, categories).
+   A single column, so the detail always opens directly below its row. */
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px 14px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--border);
 }
 
 .project-loading {
@@ -305,6 +305,17 @@ ul {
 
 .project-card {
   min-width: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* The list's last hairline would double the divider of the section below. */
+.project-grid > :last-child {
+  border-bottom-color: transparent;
+}
+
+/* The selected row's hairline would split it from its own entry. */
+.project-card.is-selected {
+  border-bottom-color: transparent;
 }
 
 .project-card.is-entering {
@@ -325,7 +336,10 @@ ul {
 }
 
 .project-card__button {
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: baseline;
   width: 100%;
   padding: 0;
   border: 0;
@@ -333,44 +347,6 @@ ul {
   color: inherit;
   text-align: left;
   cursor: pointer;
-}
-
-.project-card__image {
-  overflow: hidden;
-  background: var(--surface);
-  aspect-ratio: 0.96;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  /* clip-path also clips the scaled <img> child, which overflow:hidden +
-     border-radius alone fails to do in WebKit/iOS Safari. */
-  clip-path: inset(0 round 4px);
-  transition:
-    border-color 180ms ease,
-    box-shadow 180ms ease;
-}
-
-.project-card__image img {
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  filter: grayscale(100%);
-  object-fit: cover;
-  object-position: var(--thumb-position, center center);
-  transform: scale(var(--thumb-zoom, 1));
-  transform-origin: var(--thumb-position, center center);
-  transition:
-    opacity 160ms ease,
-    filter 360ms ease;
-}
-
-.project-card__image img.is-loaded {
-  opacity: 1;
-}
-
-.project-card__button:hover .project-card__image img.is-loaded,
-.project-card__button:focus-visible .project-card__image img.is-loaded {
-  filter: grayscale(0%);
-  opacity: 0.94;
 }
 
 .load-more-projects {
@@ -411,8 +387,11 @@ ul {
 
 .project-card__body {
   display: grid;
-  gap: 6px;
-  padding-top: 8px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 44ch);
+  gap: 4px 24px;
+  align-items: baseline;
+  min-height: 44px;
+  padding-block: 12px;
 }
 
 .project-card__body h3 {
@@ -423,9 +402,9 @@ ul {
 }
 
 .project-card__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 7px;
+  display: grid;
+  grid-template-columns: 16ch minmax(0, 1fr);
+  gap: 2px 16px;
   color: var(--faint);
   font-size: 11px;
   line-height: 1.35;
@@ -433,60 +412,75 @@ ul {
   text-transform: none;
 }
 
+.project-card__categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 7px;
+}
+
 .project-card__meta-category {
   transition: color 180ms ease;
 }
 
-.project-card.is-lens-match .project-card__image {
-  border-color: rgba(134, 217, 163, 0.72);
-  box-shadow: inset 0 0 0 1px rgba(134, 217, 163, 0.18);
+/* Expansion indicator: + when closed, − when open. Decorative (empty alt
+   text where supported); aria-expanded carries the state for assistive
+   technology, and the row's accessible name comes from aria-labelledby. */
+.project-card__button::after {
+  content: "+";
+  content: "+" / "";
+  min-width: 2ch;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: var(--shell-text-size);
+  line-height: 1;
+  text-align: right;
+  transition: color 180ms ease;
 }
 
-.project-card.is-lens-match .project-card__image img.is-loaded {
-  filter: grayscale(0%);
-  opacity: 0.94;
+.project-card__button[aria-expanded="true"]::after {
+  content: "\2212";
+  content: "\2212" / "";
+  color: var(--accent);
+}
+
+.project-card__button:hover::after,
+.project-card__button:focus-visible::after {
+  color: var(--text);
+}
+
+.project-card__button[aria-expanded="true"]:hover::after,
+.project-card__button[aria-expanded="true"]:focus-visible::after {
+  color: var(--accent);
+}
+
+.project-card__button:hover .project-card__body h3,
+.project-card__button:focus-visible .project-card__body h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 
 .project-card.is-lens-match .project-card__meta-category.is-active {
   color: var(--accent);
 }
 
-.project-card.is-selected .project-card__image {
-  border-color: var(--accent);
-  box-shadow: inset 0 0 0 1px var(--accent);
-}
-
-.project-card.is-selected .project-card__image img.is-loaded {
-  filter: grayscale(0%);
-  opacity: 0.94;
-}
-
 .project-card.is-selected .project-card__body h3 {
   color: var(--accent);
 }
 
-.project-meta dt,
-.tag-list {
+.project-meta dt {
   color: var(--faint);
 }
 
-.project-card__line {
-  display: -webkit-box;
-  overflow: hidden;
-  color: var(--muted);
-  font-size: 0.92rem;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-}
-
+/* The expanded entry opens directly beneath its row, unboxed: the selected
+   row's green title and the next row's hairline frame it. */
 .project-inline {
+  position: relative;
   display: grid;
   grid-column: 1 / -1;
   min-width: 0;
-  padding: 14px;
-  border: 1px solid var(--border-strong);
-  background: #0d0d0d;
+  padding: 4px 0 28px;
+  border-bottom: 1px solid var(--border);
   animation: project-inline-reveal 180ms ease both;
 }
 
@@ -522,11 +516,18 @@ ul {
   color: var(--text);
 }
 
+/* Close sits in the entry's top-right corner, clear of the copy. */
+.project-inline__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
 .project-inline__content {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(230px, 0.92fr);
   gap: 16px;
-  margin-top: 4px;
+  padding-right: 40px;
 }
 
 .project-description p,
@@ -673,6 +674,15 @@ ul {
   display: grid;
   gap: 10px;
   align-content: start;
+}
+
+.project-detail__media[hidden] {
+  display: none;
+}
+
+/* Projects without media: a single readable text column, no image well. */
+.project-inline.is-text-only .project-inline__content {
+  grid-template-columns: minmax(0, 68ch);
 }
 
 .project-detail__feature {
@@ -890,12 +900,6 @@ ul {
   min-width: 0;
 }
 
-.project-detail__copy h2 {
-  font-size: clamp(1.55rem, 2.4vw, 2.35rem);
-  line-height: 1.02;
-  font-weight: 500;
-}
-
 .project-meta {
   display: grid;
   gap: 10px;
@@ -904,16 +908,6 @@ ul {
 .project-meta div {
   display: grid;
   gap: 3px;
-}
-
-.tag-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 10px;
-}
-
-.tag-list li {
-  color: var(--faint);
 }
 
 .project-description {
@@ -934,12 +928,13 @@ ul {
 }
 
 @media (max-width: 1100px) {
-  .project-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .project-inline__close {
+    position: static;
   }
 
   .project-inline__content {
     grid-template-columns: 1fr;
+    padding-right: 0;
   }
 }
 
@@ -989,16 +984,15 @@ ul {
     padding: 18px 0 30px;
   }
 
-  .project-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 12px;
+  .project-card__body {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 11px;
   }
 
-  .project-card__line {
-    display: block;
-    overflow: visible;
-    -webkit-line-clamp: unset;
-    line-clamp: none;
+  .project-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 7px;
   }
 
   .project-detail__copy {
@@ -1060,12 +1054,6 @@ ul {
   }
 }
 
-@media (max-width: 520px) {
-  .project-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 480px) {
   .project-card__meta {
     font-size: 10px;
@@ -1096,10 +1084,6 @@ ul {
     animation: none;
     opacity: 1;
     transform: none;
-    transition: none;
-  }
-
-  .project-card__image img {
     transition: none;
   }
 

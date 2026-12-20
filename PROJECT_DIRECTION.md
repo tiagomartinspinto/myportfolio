@@ -58,7 +58,7 @@ is deliberately not a public or in-browser workflow.
 ## Design Position
 
 The experience should feel quiet, precise, slightly technical, and personal. The dark
-field, restrained green accent, monospace details, compact project grid, and
+field, restrained green accent, monospace details, compact typographic project index, and
 Processing-like background connect artistic practice with computation without turning
 the portfolio into a technology showcase. Project documentation carries the visual
 weight. Interface elements should remain secondary, and the rhythm should support both
@@ -79,7 +79,7 @@ background—not from decorative novelty.
    wider project context and collaborators without exaggerating either.
 4. **Keep the archive selective.** A project and each media item should earn their place.
    More content is not automatically a more complete or useful portfolio.
-5. **Support scanning and depth together.** The grid should communicate range quickly;
+5. **Support scanning and depth together.** The index should communicate range quickly;
    the project viewer should provide enough context and media for deliberate inspection.
 6. **Treat content as factual record.** Dates, roles, collaborators, institutions, and
    descriptions must come from known project information rather than inferred marketing
@@ -93,11 +93,11 @@ background—not from decorative novelty.
   archive: opening a project expands its documentation inline, in place, rather than
   replacing or obscuring the collection context.
 - Only one project's detail is expanded at a time; opening a different project closes the
-  previous one. The rest of the archive, including the opened project's own card, stays
+  previous one. The rest of the archive, including the opened project's own row, stays
   visible and reachable, and normal document reading and Tab order continue through and
   past the expanded detail rather than being captured by it.
-- Project cards behave as clear entry points, with imagery and concise descriptions rather
-  than hidden gestures or ornamental controls.
+- Project rows behave as clear entry points (title, year, categories) rather than hidden
+  gestures or ornamental controls; imagery and descriptions belong to the opened entry.
 - Filters are immediate, overlapping views of the same collection. They do not create
   separate sections, remove access to non-matching projects, or imply that a project
   belongs to only one discipline.
@@ -126,7 +126,7 @@ background—not from decorative novelty.
 - Keep structured content in `data/projects.js` and `data/site.js`; keep layout, rendering,
   and behavior in the site code.
 - Keep project media local under `assets/projects/[project-slug]/` when practical, using
-  dedicated thumbnails to protect grid performance and full-resolution sources for
+  dedicated thumbnails to keep galleries light and full-resolution sources for
   inspection.
 - Preserve progressive resilience: useful document metadata and a minimal identity remain
   available without JavaScript, while the interactive project archive is enhanced by the
@@ -151,7 +151,7 @@ background—not from decorative novelty.
 
 - The selected projects, their order, categories, descriptions, media, and links as the
   practice develops.
-- Grid density, responsive details, and media presentation when real content or usability
+- Index density, responsive details, and media presentation when real content or usability
   evidence justifies a change.
 - The background behavior and other atmospheric details, provided they remain subtle,
   accessible, and consistent with the artistic-computational character.

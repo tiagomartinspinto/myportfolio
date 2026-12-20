@@ -93,7 +93,7 @@ The public gallery supports mixed project media:
 }
 ```
 
-For an image, `thumbnail` is optional and points at a smaller, same-aspect-ratio version used only for the grid and gallery thumbnails. The full `src` is still used in the project detail view and the lightbox. `width` and `height` describe the full `src`. The first media item of each project carries a downscaled `*-thumb.jpg` (max 640px on the long edge) so the grid stays light; these can be generated with the built-in `sips` tool and add no dependencies.
+For an image, `thumbnail` is optional and points at a smaller, same-aspect-ratio version used only for the gallery thumbnails inside an open project (the homepage index shows no images). The full `src` is still used in the project detail view and the lightbox. `width` and `height` describe the full `src`. The first media item of each project carries a downscaled `*-thumb.jpg` (max 640px on the long edge) so galleries stay light; these can be generated with the built-in `sips` tool and add no dependencies.
 
 ```js
 {
@@ -155,22 +155,21 @@ Draft projects can stay in `data/projects.js` with `draft: true`. They remain in
 
 ### Thumbnail Crop Metadata
 
-The public project grid reads:
+The optional project fields:
 
 ```js
 thumbnailPosition
 thumbnailZoom
 ```
 
-on a project's first image media item. These settings control how that image is framed as a square grid thumbnail. They are metadata only; the original image file is untouched.
+framed a project's first image as a square card thumbnail in the earlier image grid. The current text-only index does not use them; they are kept in the data so that framing is not lost.
 
 ### Card Placeholder Patterns
 
-A project with no media (`media: []`) may set `placeholder` to a code-generated pattern
-under `assets/placeholders/`. It fills only the grid card's image well, as a decorative
-image with empty alt text; it is never shown in the project detail, the gallery, or the
-lightbox, and it is not project documentation. The detail of such a project still shows
-its title in an empty frame. Currently used by THIS 'N' THAT, BQG, and Sagrada Família.
+The current text-only index does not show these patterns. A project with no media
+(`media: []`) opens as a text-only entry with no image well. The patterns and the
+`placeholder` fields of THIS 'N' THAT, BQG and Sagrada Família are kept so they can be
+reused; they were decorative only and never project documentation.
 
 Patterns are 640 × 667 SVGs (the card's 0.96 ratio), generated deterministically from the
 project slug by `tools/generate-placeholders.mjs`, which needs only Node and no packages:
@@ -191,7 +190,7 @@ Site-wide text and links live in:
 data/site.js
 ```
 
-This file stores document metadata, social preview metadata, header text, contact email, an optional introduction (`intro`, currently empty, so no intro is shown), the Recent and upcoming list (`notes`), footer links, about text, location text, and Aalto role links. The About Me lines are an artistic statement: keep them verbatim. Upcoming items in `notes` must be reworded or removed once they have taken place. Layout structure, CSS, project-detail behavior, and project-grid behavior remain code-only.
+This file stores document metadata, social preview metadata, header text, contact email, an optional introduction (`intro`, currently empty, so no intro is shown), the Recent and upcoming list (`notes`), footer links, about text, location text, and Aalto role links. The About Me lines are an artistic statement: keep them verbatim. Upcoming items in `notes` must be reworded or removed once they have taken place. Layout structure, CSS, project-detail behavior, and project-index behavior remain code-only.
 
 ## GitHub Pages Deployment
 

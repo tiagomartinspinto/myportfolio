@@ -20,12 +20,19 @@ text contrast, two-line card summaries, the detail panel placed after the full r
 Generative Grid as the PVA thumbnail and social image, and image/video optimisation.
 
 Open items (not blocking): FinnCERES photo credits (source page not yet identified);
-THIS 'N' THAT stills; five research.aalto.fi links to verify by hand (bot check); the
-Carried by Invisible Bodies card summary runs one word past two lines at 1440 px. Photo
+THIS 'N' THAT stills; five research.aalto.fi links to verify by hand (bot check). Photo
 credits are added only where verified. Private consent and source records are kept
 outside this public repository.
 
 Maintenance: reword or remove the 2027 items in `SITE.notes` after March and May 2027.
+
+## Archive Index Refinement (closed, published 20 December 2026)
+
+The image grid became a text-only project index (title, year, categories), with each
+project opening unboxed directly beneath its row and projects without media opening as
+text-only entries. Targeted editorial corrections were made to eight projects' copy and
+a few captions and labels elsewhere. Card summaries (`shortDescription`), thumbnail
+framing fields and placeholder patterns remain in the data but are not displayed.
 
 ## History Privacy Cleanup (20 December 2026)
 
@@ -62,12 +69,14 @@ pre-cleanup clone back to this repository; re-clone instead.
 - **Deep-link format.** `#project=<slug>` opens a project directly; ordinary page anchors
   (e.g. `#top`) are left untouched by the project-hash logic.
 - **Inline project-detail model.** A single `#project-inline` region (in
-  `index.html`/`script.js`) renders whichever project is open and is placed after the
-  last card of the selected card's row (`placeInlineDetail`, recalculated on resize). Only one project is open
+  `index.html`/`script.js`) renders whichever project is open and is placed directly after
+  the selected row of the one-column index (`placeInlineDetail`). Only one project is open
   at a time; opening another closes the previous one. The region is a plain
   `<section>` — no `role="dialog"`, no `aria-modal`, no focus trap — so normal Tab order
-  continues through and past it into the rest of the grid. `renderProjectDetail` renders
-  media, title/meta/tags/description/links into it; shared CSS classes are named
+  continues through and past it into the rest of the index. `renderProjectDetail` renders
+  media, Role/Type, description and links into it (title, year and categories stay on the
+  row; the region heading is visually hidden); a project without media gets a text-only
+  entry (`is-text-only`, no media column); shared CSS classes are named
   `.project-detail__*` (media, feature, gallery, copy, caption, image-open,
   larger-label, media-frame).
 - **History model.** `openProject`/`dismissProject`/`syncProjectWithLocation` own all
@@ -77,37 +86,37 @@ pre-cleanup clone back to this repository; re-clone instead.
   silently clears the hash (direct deep links / reloads never navigate off-site).
   `hashchange`/`popstate` reconcile through the same `syncProjectWithLocation` path used
   at initial load.
-- **Deep-link focus/orientation.** An interactive open (card/link activated in-page)
-  leaves keyboard focus on the trigger. A direct/deep-link open (initial load, or a
-  hashchange/popstate with no in-page trigger) focuses the project-detail heading
-  (`tabindex="-1"`, not in normal Tab order) and lets the browser's default
-  focus-triggered scroll bring the expanded project into view.
+- **Deep-link focus/orientation.** An interactive open (row activated in-page) leaves
+  keyboard focus on the trigger. A direct/deep-link open (initial load, or a
+  hashchange/popstate with no in-page trigger) focuses the project's own row link
+  (expanded, entry directly below) and lets the browser's default focus-triggered scroll
+  bring it into view; the hidden heading (`tabindex="-1"`) is the fallback.
 - **Relational lenses.** Four category filters (All, Learning, Research, Moving image)
-  restyle matching cards (`is-lens-match`) without hiding non-matching projects. Lens
+  mark matching rows (`is-lens-match`, accent category word) without hiding non-matching projects. Lens
   state persists correctly while a project is open.
 - **Lightbox model.** `#image-lightbox` is a separate, genuine `<dialog>` (backdrop,
   `showModal()`, its own Escape/close/backdrop-click handling) for full-size images. It is
   independent of the project-detail region: opening it does not close the open project,
   and Escape closes the lightbox first, the project second.
-- **Responsive grid.** Archive grid: 4 columns → 3 at ≤1100px → 2 at ≤760px → 1 at
-  ≤520px. Internal project-detail media/text layout is 2-column down to ≤1100px, then
-  stacks to 1 column (aligned with the archive's own 3-column breakpoint, not a separate
-  760px threshold).
+- **Responsive index.** One row per project: title | year | categories, stacking under the
+  title at ≤760px. The project-detail media/text layout is 2-column down to ≤1100px, then
+  stacks to 1 column.
 
 ## Established Design/Interaction Decisions
 
 - Projects remain visible as one archive; category lenses reveal relationships without
   removing non-matches.
-- Year and category metadata stay visible on cards.
+- The homepage is a text-only index (title, year, categories); no thumbnails,
+  placeholders or summaries.
 - Project detail expands inline in the archive; it is not a modal, has no backdrop, and
   does not trap focus.
-- Only one project detail is open at a time.
+- Only one project detail is open at a time. Each row ends in a quiet `+`/`−` indicator,
+  and activating an open row collapses it (same path as Close).
 - `#project=<slug>` deep links and Back/Forward participate meaningfully in project state.
 - Explicit Close/Escape restore appropriate state and focus.
 - The image lightbox remains a separate, genuinely modal interaction.
 - Project-detail media is contained, never cropped, in a stable frame capped at 56vh
-  (16:10; 4:3 at ≤760px); only grid thumbnails crop.
-- Current grayscale/colour lens treatment remains.
+  (16:10; 4:3 at ≤760px); only gallery thumbnails crop.
 - The background field moves for 4.8s after first becoming visible, then holds still, so
   it needs no pause control.
 
