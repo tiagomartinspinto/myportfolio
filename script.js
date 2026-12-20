@@ -581,6 +581,18 @@ const renderProjects = () => {
       image.sizes = "(max-width: 520px) 100vw, (max-width: 860px) 50vw, (max-width: 1100px) 33vw, 25vw";
       markImageLoaded(image);
       imageWrap.append(image);
+    } else if (!media && project.placeholder) {
+      // A decorative, code-generated pattern for projects without documentation
+      // images; empty alt keeps it out of the accessibility tree.
+      const pattern = document.createElement("img");
+      pattern.src = project.placeholder;
+      pattern.alt = "";
+      pattern.width = 640;
+      pattern.height = 667;
+      pattern.loading = index === 0 ? "eager" : "lazy";
+      pattern.decoding = "async";
+      markImageLoaded(pattern);
+      imageWrap.append(pattern);
     } else {
       const placeholderLabel = media?.type && media.type !== "image" ? getMediaTypeLabel(media) : project.title;
       imageWrap.append(createMediaPlaceholder(placeholderLabel));
