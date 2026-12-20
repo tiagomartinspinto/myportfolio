@@ -16,6 +16,16 @@ const state = {
   // Close must fall back to the existing silent hash-clearing behavior so it
   // can never navigate the visitor off the portfolio.
   projectHashPushedLocally: false,
+  // The page's scroll position before the visitor opened the current project
+  // from a closed archive (or, after switching, the equivalent position for
+  // the new row). Null when the project arrived by deep link or Back/Forward.
+  returnScrollY: null,
+  // Where revealRow() eased the page to, so Close can undo that scroll when
+  // the visitor has not scrolled since.
+  revealScrollY: null,
+  // False until the initial route is applied: a deep link lands instantly,
+  // later Back/Forward reveals ease into place.
+  hasSettledInitialRoute: false,
   visibleCount: 0
 };
 
@@ -27,6 +37,7 @@ const elements = {
   loadMoreButton: document.querySelector("#load-more-projects"),
   inlineDetail: document.querySelector("#project-inline"),
   inlineClose: document.querySelector("#project-inline-close"),
+  inlineCloseEnd: document.querySelector("#project-inline-close-end"),
   lightbox: document.querySelector("#image-lightbox"),
   lightboxClose: document.querySelector("#image-lightbox-close"),
   lightboxImage: document.querySelector("#image-lightbox-image"),
@@ -784,9 +795,83 @@ window.addEventListener("resize", () => {
   });
 });
 
+// Scroll positions around opening, switching and closing are managed here, so
+// native same-document scroll restoration (which would replay stale offsets
+// on Back/Forward between project states) is switched off.
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+// `html` scrolls smoothly by default; layout compensation must not animate.
+const scrollInstantly = (top) => {
+  window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+};
+
+const ROW_REVEAL_OFFSET = 24;
+
+const isRowVisible = (card) => {
+  const { top, bottom } = card.getBoundingClientRect();
+  return bottom > 0 && top < window.innerHeight;
+};
+
+// Brings a row near the top of the viewport when it sits too low for its
+// entry to be seen (or is off screen). A row already comfortably in view is
+// left exactly where it is.
+const revealRow = (card, { smooth = true } = {}) => {
+  const { top } = card.getBoundingClientRect();
+  if (top >= 0 && top <= window.innerHeight * 0.6) {
+    return;
+  }
+
+  const target = Math.min(
+    Math.max(0, window.scrollY + top - ROW_REVEAL_OFFSET),
+    document.documentElement.scrollHeight - window.innerHeight
+  );
+  state.revealScrollY = target;
+  window.scrollTo({
+    top: target,
+    behavior: smooth && !reducedMotionQuery.matches ? "smooth" : "instant"
+  });
+};
+
+// The entry's short fade only runs when it goes from hidden to shown;
+// restart it when one project replaces another in place.
+const restartEntryReveal = () => {
+  elements.inlineDetail.style.animation = "none";
+  void elements.inlineDetail.offsetWidth;
+  elements.inlineDetail.style.animation = "";
+};
+
+// A discreet second Close at the end of the entry, only when the entry is
+// taller than the viewport (its top Close would then be scrolled away).
+const updateEndClose = () => {
+  if (elements.inlineDetail.hidden) {
+    return;
+  }
+  const contentHeight = elements.inlineDetail.offsetHeight
+    - (elements.inlineCloseEnd.hidden ? 0 : elements.inlineCloseEnd.offsetHeight);
+  elements.inlineCloseEnd.hidden = contentHeight <= window.innerHeight;
+};
+
+if ("ResizeObserver" in window) {
+  new ResizeObserver(updateEndClose).observe(elements.inlineDetail);
+}
+window.addEventListener("resize", updateEndClose);
+
 const presentInlineProject = (project, trigger) => {
   if (trigger || state.openProjectMode !== "inline") {
     state.lastTrigger = trigger || document.activeElement;
+  }
+
+  const card = elements.projectGrid.querySelector(`[data-project-slug="${project.slug}"]`);
+  const projectLink = card?.querySelector(".project-card__button");
+  const wasOpen = state.openProjectMode === "inline";
+  state.revealScrollY = null;
+  // Where the activated row sits on screen before anything changes, so it can
+  // stay exactly there while a previously open entry above it collapses.
+  const anchorTop = card ? card.getBoundingClientRect().top : null;
+  if (trigger && !wasOpen) {
+    state.returnScrollY = window.scrollY;
   }
 
   state.openProjectSlug = project.slug;
@@ -795,8 +880,6 @@ const presentInlineProject = (project, trigger) => {
   renderProjectDetail(project);
   resetInlinePresentation();
 
-  const card = elements.projectGrid.querySelector(`[data-project-slug="${project.slug}"]`);
-  const projectLink = card?.querySelector(".project-card__button");
   card?.classList.add("is-selected");
   projectLink?.setAttribute("aria-expanded", "true");
   if (card) {
@@ -804,22 +887,45 @@ const presentInlineProject = (project, trigger) => {
   }
   elements.projectGrid.classList.add("has-inline-detail");
   elements.inlineDetail.hidden = false;
+  elements.inlineCloseEnd.hidden = true;
+  updateEndClose();
+  if (wasOpen) {
+    restartEntryReveal();
+  }
   elements.projectStatus.textContent = `${project.title} details opened in the project field.`;
 
   if (trigger) {
-    // Interactive open (a project card/link activated in-page): the trigger
-    // already has focus and the project unfolds in place, so keyboard focus
-    // is deliberately left alone rather than redirected anywhere.
+    // Interactive open (a project row activated in-page): the trigger already
+    // has focus and the project unfolds in place, so keyboard focus is
+    // deliberately left alone. The row is held where it was activated, then
+    // eased up only if it sits too low for its entry to be seen.
+    if (card && anchorTop !== null) {
+      const drift = card.getBoundingClientRect().top - anchorTop;
+      if (Math.abs(drift) >= 1) {
+        scrollInstantly(window.scrollY + drift);
+      }
+      if (wasOpen) {
+        // After a switch, the equivalent "before opening" position for the
+        // new row: nothing above it is expanded any more.
+        state.returnScrollY = window.scrollY;
+      }
+      revealRow(card);
+    }
     return;
   }
 
   // Direct/deep-link open (initial load landing on a project hash, or a
   // hashchange/popstate reconciling to one) has no in-page trigger to
   // preserve focus on. Land focus on the project's own row (expanded, with
-  // the entry directly below it) and let the browser's default
-  // focus-triggered scroll bring it into view. The visually hidden heading
-  // (tabindex="-1") remains the fallback if the row is not rendered.
-  (projectLink || inlineElements.title).focus();
+  // the entry directly below it) and bring it into view. The visually hidden
+  // heading (tabindex="-1") remains the fallback if the row is not rendered.
+  state.returnScrollY = null;
+  if (projectLink) {
+    projectLink.focus({ preventScroll: true });
+    revealRow(card, { smooth: state.hasSettledInitialRoute });
+  } else {
+    inlineElements.title.focus();
+  }
 };
 
 // Path A (explicit user action: Close button, Escape) owns history mutation.
@@ -842,12 +948,34 @@ const dismissProject = ({ updateHistory, restoreFocus = true }) => {
 
   const trigger = state.lastTrigger;
   const wasPushedLocally = state.projectHashPushedLocally;
+  const returnScrollY = state.returnScrollY;
+  const card = elements.projectGrid.querySelector(".project-card.is-selected");
+  // A row still on screen stays exactly where it is as its entry folds away;
+  // a visitor who has scrolled down into a long entry returns to where they
+  // were before opening it.
+  const rowTop = card && isRowVisible(card) ? card.getBoundingClientRect().top : null;
+  const undoReveal = returnScrollY !== null && state.revealScrollY !== null
+    && Math.abs(window.scrollY - state.revealScrollY) < 2;
+  state.revealScrollY = null;
   state.lastTrigger = null;
   state.openProjectSlug = null;
   state.openProjectMode = null;
   state.projectHashPushedLocally = false;
+  state.returnScrollY = null;
   closeImageLightbox({ restoreFocus: false });
   resetInlinePresentation();
+  if (card) {
+    if (undoReveal) {
+      // The page was only moved by the open itself: ease it back.
+      window.scrollTo({ top: returnScrollY, behavior: reducedMotionQuery.matches ? "instant" : "smooth" });
+    } else if (rowTop !== null) {
+      scrollInstantly(window.scrollY + card.getBoundingClientRect().top - rowTop);
+    } else if (returnScrollY !== null) {
+      scrollInstantly(returnScrollY);
+    } else {
+      scrollInstantly(window.scrollY + card.getBoundingClientRect().top - ROW_REVEAL_OFFSET);
+    }
+  }
   if (updateHistory && location.hash.startsWith(PROJECT_HASH_PREFIX)) {
     // Prefer consuming the entry opening pushed, so Back lands on whatever
     // meaningfully preceded it instead of a second, duplicate closed state.
@@ -983,6 +1111,7 @@ const toggleProjectCount = () => {
 elements.loadMoreButton.addEventListener("click", toggleProjectCount);
 
 elements.inlineClose.addEventListener("click", closeProject);
+elements.inlineCloseEnd.addEventListener("click", closeProject);
 
 elements.lightboxClose.addEventListener("click", () => closeImageLightbox());
 
@@ -1036,6 +1165,7 @@ setLens("all");
 window.addEventListener("hashchange", syncProjectWithLocation);
 window.addEventListener("popstate", syncProjectWithLocation);
 syncProjectWithLocation();
+state.hasSettledInitialRoute = true;
 
 const markPageReady = () => {
   document.body.classList.remove("is-building");

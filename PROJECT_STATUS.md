@@ -89,8 +89,15 @@ pre-cleanup clone back to this repository; re-clone instead.
 - **Deep-link focus/orientation.** An interactive open (row activated in-page) leaves
   keyboard focus on the trigger. A direct/deep-link open (initial load, or a
   hashchange/popstate with no in-page trigger) focuses the project's own row link
-  (expanded, entry directly below) and lets the browser's default focus-triggered scroll
-  bring it into view; the hidden heading (`tabindex="-1"`) is the fallback.
+  (expanded, entry directly below) and brings it into view (`revealRow`); the hidden
+  heading (`tabindex="-1"`) is the fallback.
+- **Scroll model.** `history.scrollRestoration` is `manual`; script.js owns scroll around
+  projects. Opening or switching holds the activated row where it was (instant
+  compensation when an entry above collapses), then eases it up only if it sits in the
+  lower 40% of the viewport. Close keeps a visible row in place, undoes the open's own
+  eased scroll if the visitor has not scrolled since, and otherwise returns to the
+  position before opening (`returnScrollY`). Entries taller than the viewport get a
+  second Close at the end (`#project-inline-close-end`, toggled by a ResizeObserver).
 - **Relational lenses.** Four category filters (All, Learning, Research, Moving image)
   mark matching rows (`is-lens-match`, accent category word) without hiding non-matching projects. Lens
   state persists correctly while a project is open.

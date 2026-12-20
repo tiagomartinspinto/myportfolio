@@ -221,7 +221,8 @@ header; it is reference material, never a second landing section.
 - **Selected state** — the title turns accent and the row's hairline gives way to its open
   entry. Strongest state in the archive.
 - **Inline detail** — no container; see §6.
-- **Close controls** — `×` glyph, 28×28, no chrome, muted → text.
+- **Close controls** — `×` glyph, 28×28, no chrome, muted → text. Entries taller than the
+  viewport also end in a right-aligned mono `CLOSE` (faint → text, 44px tall).
 - **Feature media** — `surface` frame with 1px `border`; caption below separated by a
   `border` rule. Images carry a small `⤢` enlarge hint bottom-right, hidden until
   hover/focus (always faintly visible on hover-less devices).
@@ -287,6 +288,7 @@ lightbox. Everything else is flat and opaque.
 | Atmospheric | background particle field; canvas fade-in | drifts for 4.8s, then holds still; speed ≤0.12px/frame, 42 particles (28 ≤760); 800ms fade |
 | Entry / reveal | shell rises 6px and fades in (lenses +120ms, footer +420ms); index rows rise 8px, staggered; detail rises 4px | 420ms; 42ms stagger + 180ms; 180ms |
 | State | title and category colour; enlarge hint | 180ms; 160ms |
+| Navigation | a row low on screen eases up to show its entry; Close eases back only that scroll | browser smooth scroll |
 | Waiting | loading `::` blink | 1.4s, `steps(2)` |
 
 All motion uses `ease`, travels ≤8px, and runs once (except the loading
@@ -295,7 +297,9 @@ at 55% opacity; entry animations, transitions, and smooth scrolling are removed,
 states switch instantly — so every state must be legible without its transition.
 
 Motion must not become spectacle, delay access to a project, choreograph scrolling,
-carry meaning on its own, or loop to attract attention.
+carry meaning on its own, or loop to attract attention. Scroll compensation (holding
+an activated row in place while another entry collapses, restoring the position on
+Close) is instant, never animated.
 
 ## 11. Responsive Behaviour
 
