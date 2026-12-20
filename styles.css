@@ -347,6 +347,10 @@ ul {
   color: inherit;
   text-align: left;
   cursor: pointer;
+  /* The whole row is the tap target: no double-tap zoom delay, and no grey
+     flash over the full row width on touch. */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .load-more-projects {
@@ -443,21 +447,36 @@ ul {
   color: var(--accent);
 }
 
-.project-card__button:hover::after,
 .project-card__button:focus-visible::after {
   color: var(--text);
 }
 
-.project-card__button[aria-expanded="true"]:hover::after,
 .project-card__button[aria-expanded="true"]:focus-visible::after {
   color: var(--accent);
 }
 
-.project-card__button:hover .project-card__body h3,
 .project-card__button:focus-visible .project-card__body h3 {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
+}
+
+/* Hover only where a pointer can hover: on touch screens a tapped row would
+   otherwise keep its hover underline after it has been closed again. */
+@media (hover: hover) {
+  .project-card__button:hover::after {
+    color: var(--text);
+  }
+
+  .project-card__button[aria-expanded="true"]:hover::after {
+    color: var(--accent);
+  }
+
+  .project-card__button:hover .project-card__body h3 {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
 }
 
 .project-card.is-lens-match .project-card__meta-category.is-active {
@@ -514,6 +533,32 @@ ul {
 .project-inline__close:hover,
 .project-inline__close:focus-visible {
   color: var(--text);
+}
+
+/* Second Close at the end of entries taller than the viewport. */
+.project-inline__close-end {
+  justify-self: end;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 0 0 0 16px;
+  border: 0;
+  background: transparent;
+  color: var(--faint);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: var(--shell-text-size);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  touch-action: manipulation;
+}
+
+.project-inline__close-end:hover,
+.project-inline__close-end:focus-visible {
+  color: var(--text);
+}
+
+.project-inline__close-end[hidden] {
+  display: none;
 }
 
 /* Close sits in the entry's top-right corner, clear of the copy. */
