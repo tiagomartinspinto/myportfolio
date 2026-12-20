@@ -24,10 +24,6 @@ export const SITE = {
         url: "https://www.linkedin.com/in/ptiagomp/"
       },
       {
-        label: "CV",
-        url: "https://docs.google.com/document/d/1f442zMAeaa5GwRuYdz0S69q2sy36VBsB?rtpof=true&usp=drive_fs"
-      },
-      {
         label: "ORCID",
         url: "https://orcid.org/0000-0002-0731-8420"
       }

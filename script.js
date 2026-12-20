@@ -659,8 +659,24 @@ const renderGallery = (project, galleryTarget, featureTarget) => {
   galleryTarget.replaceChildren(fragment);
 };
 
+const renderMediaNote = (project, featureTarget) => {
+  const frame = document.createElement("div");
+  frame.className = "project-detail__media-frame";
+  frame.dataset.mediaType = "none";
+  const note = document.createElement("p");
+  note.className = "media-placeholder";
+  note.textContent = project.mediaNote || "No media for this project.";
+  frame.append(note);
+  featureTarget.replaceChildren(frame);
+};
+
 const renderProjectDetail = (project) => {
-  updateFeatureMedia(getProjectMedia(project)[0], project.title, inlineElements.featureMedia);
+  const projectMedia = getProjectMedia(project);
+  if (projectMedia.length) {
+    updateFeatureMedia(projectMedia[0], project.title, inlineElements.featureMedia);
+  } else {
+    renderMediaNote(project, inlineElements.featureMedia);
+  }
   renderGallery(project, inlineElements.gallery, inlineElements.featureMedia);
 
   inlineElements.kicker.textContent = `${project.projectType} / ${project.year}`;
