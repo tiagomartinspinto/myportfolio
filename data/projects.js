@@ -384,7 +384,8 @@ export const PROJECTS = [
         alt: "Detail from the Carried by Invisible Bodies teaser video, showing a performer's hands in motion",
         width: 1538,
         height: 921,
-        caption: "Hands in motion, from the teaser video."
+        caption: "Hands in motion, from the teaser video.",
+        credit: "Still from the teaser by Tiago Martins Pinto."
       },
       {
         type: "video",
@@ -393,7 +394,8 @@ export const PROJECTS = [
         alt: "Teaser video for Carried by Invisible Bodies, showing black-and-white movement, body, typography, and sculptural detail",
         width: 1920,
         height: 1080,
-        caption: "Teaser for Carried by Invisible Bodies, with harp music by Natalia Castrillón."
+        caption: "Teaser for Carried by Invisible Bodies, with harp music by Natalia Castrillón.",
+        credit: "Teaser by Tiago Martins Pinto."
       },
       {
         type: "image",
@@ -402,7 +404,8 @@ export const PROJECTS = [
         alt: "Carried by Invisible Bodies title image with pale typography on white field",
         width: 1053,
         height: 705,
-        caption: "Title card from the teaser."
+        caption: "Title card from the teaser.",
+        credit: "Still from the teaser by Tiago Martins Pinto."
       },
       {
         type: "image",
@@ -411,7 +414,8 @@ export const PROJECTS = [
         alt: "Carried by Invisible Bodies performance teaser frame",
         width: 1538,
         height: 921,
-        caption: "A sculptural detail from the performance."
+        caption: "A sculptural detail from the performance.",
+        credit: "Still from the teaser by Tiago Martins Pinto."
       }
     ],
     thumbnailPosition: "50% 100%"
@@ -455,7 +459,8 @@ export const PROJECTS = [
         alt: "Performers writing and painting text on the walls during SWAP at Gallery Oksasenkatu 11",
         width: 1600,
         height: 1067,
-        caption: "Performers during SWAP at Gallery Oksasenkatu 11."
+        caption: "Performers during SWAP at Gallery Oksasenkatu 11.",
+        credit: "Photograph by Tiago Martins Pinto."
       },
       {
         type: "image",
@@ -464,7 +469,8 @@ export const PROJECTS = [
         alt: "Exterior signage for the SWAP exhibition at Galleria Oksasenkatu 11, Helsinki",
         width: 1600,
         height: 1068,
-        caption: "The SWAP exhibition space in Helsinki, 2020."
+        caption: "The SWAP exhibition space in Helsinki, 2020.",
+        credit: "Photograph by Tiago Martins Pinto."
       },
       {
         type: "image",
@@ -473,7 +479,8 @@ export const PROJECTS = [
         alt: "A video installation in a second exhibition space during SWAP",
         width: 1600,
         height: 1068,
-        caption: "A video installation in the exhibition's second space."
+        caption: "A video installation in the exhibition's second space.",
+        credit: "Photograph by Tiago Martins Pinto."
       },
       {
         type: "video",
@@ -482,7 +489,8 @@ export const PROJECTS = [
         alt: "Video documentation of the SWAP exhibition, Helsinki, 2020",
         width: 1920,
         height: 1080,
-        caption: "Video documentation of the SWAP exhibition, Helsinki, 2020."
+        caption: "Video documentation of the SWAP exhibition, Helsinki, 2020.",
+        credit: "Video by Tiago Martins Pinto."
       }
     ]
   },
@@ -561,7 +569,7 @@ export const PROJECTS = [
     title: "Chladni Particle Assembly",
     year: "2020-2021",
     projectType: "Scientific illustration and video editing",
-    role: "3D scientific illustration, figure preparation, and video editing",
+    role: "3D schematic illustration, figure preparation, and video editing",
     categories: [
       "research",
       "moving image"
@@ -575,7 +583,7 @@ export const PROJECTS = [
     shortDescription: "Scientific illustration and video editing for a Science Advances paper on programmable particle assembly.",
     fullDescription: [
       "Programmable Assembly of Particles on a Chladni Plate is research by Artur Kopitca, Kourosh Latifi, and Quan Zhou at Aalto University, published in Science Advances in 2021. The system uses controlled vibrations to move small particles across a plate and assemble them into predetermined shapes.",
-      "I created the 3D schematic illustration and prepared figures for the publication, and edited experimental footage into videos showing the particle-assembly procedure, including particles forming different shapes and spelling \"AALTO.\" My contribution was the visual communication and video editing, not the scientific research itself."
+      "I created the 3D schematic illustration of the system used in the publication, helped prepare its figures, and edited experimental footage into videos showing the particle-assembly procedure, including particles forming different shapes and spelling \"AALTO.\" The paper acknowledges my help with its figures and videos; the research and the paper are the authors’ own."
     ],
     links: [
       {
@@ -828,24 +836,6 @@ export const PROJECTS = [
         width: 789,
         height: 368,
         caption: "Two performers in a movement duet at Schloss Bröllin, Germany."
-      },
-      {
-        type: "video",
-        src: "assets/projects/flying-duets/flying-duets-02.mp4",
-        thumbnail: "assets/projects/flying-duets/flying-duets-02-poster.jpg",
-        alt: "Two participants moving on a wooden A-frame structure in the grounds of Schloss Bröllin, Germany",
-        width: 1280,
-        height: 720,
-        caption: "Movement and contact between two performers, from one of the Flying Duets videos."
-      },
-      {
-        type: "video",
-        src: "assets/projects/flying-duets/flying-duets-03.mp4",
-        thumbnail: "assets/projects/flying-duets/flying-duets-03-poster.jpg",
-        alt: "Two participants in a field, engaging in a close physical movement and contact exercise",
-        width: 1280,
-        height: 720,
-        caption: "Two participants exploring contact and exchange through movement in Flying Duets."
       }
     ],
     thumbnailPosition: "56% center"

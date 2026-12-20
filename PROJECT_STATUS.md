@@ -11,17 +11,18 @@ operational handoff.
 ## Alignment Work In Progress (branch `portfolio-alignment`, not merged or pushed)
 
 Aligns the site with the approved LinkedIn records (December 2026): privacy fixes (Off the
-Lab withdrawn name and EMMA link, outdated CV removed, BQG and Sagrada Família shown
-without participant photographs unless publication consent is confirmed), verified corrections to dates, roles and
-credits, new ARTS AI Playground and THIS 'N' THAT entries, Sattuma's 2026 open-source
-work, a short professional intro, a "Recent and upcoming" list, one set of category
-labels, image credits, a load-reveal fallback, and image/video optimisation. Awaiting
-Tiago's approval before merging to `main`.
+Lab withdrawn name and EMMA link, outdated CV removed; BQG and Sagrada Família without
+participant photographs, and Flying Duets with only a distant wide photograph, unless
+publication consent is confirmed), verified corrections to dates, roles and credits, new
+ARTS AI Playground and THIS 'N' THAT entries, Sattuma's 2026 open-source work, a short
+professional intro, a "Recent and upcoming" list, one set of category labels, image
+credits, a load-reveal fallback, and image/video optimisation. Awaiting Tiago's approval
+before merging to `main`.
 
-Open before merging: SWAP 2020 documentation authorship; Chladni illustration
-wording; Flying Duets participants' ages; photo credits; THIS 'N' THAT stills; five
-research.aalto.fi links not checkable automatically (bot check). Private consent and
-source records are kept outside this public repository.
+Still open (not blocking): FinnCERES photo credits (source page to be identified);
+THIS 'N' THAT stills; five research.aalto.fi links to verify by hand (bot check). Photo
+credits are added only where verified. Private consent and source records are kept
+outside this public repository.
 
 Maintenance: reword or remove the 2027 items in `SITE.notes` after March and May 2027.
 
