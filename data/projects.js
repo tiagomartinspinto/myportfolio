@@ -25,7 +25,7 @@ export const PROJECTS = [
       "research infrastructure",
       "teaching"
     ],
-    shortDescription: "Shared AI workstations at Aalto ARTS for artistic practice, design, teaching, and research.",
+    shortDescription: "Shared AI workstations at Aalto ARTS for art, design, teaching, and research.",
     fullDescription: [
       "The ARTS AI Playground is a joint pilot by Aalto University's School of Arts, Design and Architecture and Aalto IT Services. Staff can book local, AI-ready workstations in Väre to experiment with AI tools for artistic practice, design, teaching, and research.",
       "I lead the pilot's technical development and day-to-day operations, including GPU infrastructure, local AI model deployment, software integration, and user support. Development began in September 2025, and the pilot opened for staff bookings in June 2026."
@@ -70,7 +70,7 @@ export const PROJECTS = [
       "Processing",
       "teaching"
     ],
-    shortDescription: "Materials for an Aalto course on drawing with code and treating software as studio material.",
+    shortDescription: "Aalto course materials on drawing with code and software as studio material.",
     fullDescription: [
       "Programming for Visual Artists (ARTS-A0639) is an Aalto University course on learning code through visual practice. I teach it once a year, and this public archive gathers the materials I develop and maintain for it, using Processing, JavaScript, and p5.js as studio materials.",
       "The sessions move from coordinates, colour, and interaction toward loops, noise, functions, particles, and small systems. The teaching asks artists to observe how a rule becomes an image, how a sketch becomes a method, and how programming can stay close to experimentation.",
@@ -87,6 +87,15 @@ export const PROJECTS = [
       }
     ],
     media: [
+      {
+        type: "image",
+        src: "assets/projects/programming-for-visual-artists/generative-grid-sketch.png",
+        thumbnail: "assets/projects/programming-for-visual-artists/generative-grid-sketch-thumb.jpg",
+        alt: "Generative Grid, a course sketch: rotated concentric squares in shades of violet on a dark background",
+        width: 1200,
+        height: 627,
+        caption: "Generative Grid, a generative sketch from the course."
+      },
       {
         type: "image",
         src: "assets/projects/programming-for-visual-artists/site-preview.png",
@@ -133,7 +142,7 @@ export const PROJECTS = [
       "video",
       "interactive installation"
     ],
-    shortDescription: "Workshop masters' exhibition at Aalto ARTS, with video works and an interactive installation.",
+    shortDescription: "Workshop masters' exhibition at Aalto ARTS with video and interactive work.",
     fullDescription: [
       "THIS ’N’ THAT is an exhibition of work by the workshop masters of Aalto University's School of Arts, Design and Architecture, shown in Väre. I exhibited in the 2025 and 2026 editions and contributed to curation, installation, and technical production.",
       "In 2025, I showed my video Éolo (2012) and a recording of the complete performance From the Dead Air Orgy, for which I had handled technical production.",
@@ -167,7 +176,7 @@ export const PROJECTS = [
       "inclusion",
       "education"
     ],
-    shortDescription: "Podcast with teenagers in Eastern Helsinki on school, belonging, and being heard.",
+    shortDescription: "Podcast with teenagers in Eastern Helsinki on school and being heard.",
     fullDescription: [
       "Kuperkeikka is a podcast series made with teenagers in Eastern Helsinki, asking how schools and communities can listen and respond with more care.",
       "The project brings together public pedagogy, youth work, and participatory media. The podcast is built around the teenagers' own perspectives on school and belonging.",
@@ -212,7 +221,7 @@ export const PROJECTS = [
       "materials research",
       "installation"
     ],
-    shortDescription: "Exhibition design and fabricated props for FinnCERES bio-based materials research, first shown in 2024 and reused in its final exhibition in 2026.",
+    shortDescription: "Exhibition design and props for FinnCERES research, 2024 and 2026.",
     fullDescription: [
       "Aalto University and VTT presented Bioeconomy 2.0 during Helsinki Design Week 2024 as part of Designs for a Cooler Planet.",
       "Working with the researchers, I designed the FinnCERES exhibition area, including the wall, spatial layout, graphics, props, and display elements, and built and installed parts of the exhibition. The design translated FinnCERES and VTT research on bio-based materials into a physical exhibition environment.",
@@ -284,7 +293,7 @@ export const PROJECTS = [
       "digital pedagogy",
       "collaboration"
     ],
-    shortDescription: "Hybrid card game and web tool for collaborative play, chance, and pedagogy.",
+    shortDescription: "Hybrid card game and web tool for play, chance, and pedagogy.",
     fullDescription: [
       "Sattuma is a hybrid card game and web tool for exploring teaching situations in arts education. It was developed in Taiteet ja digi (2021-2023), a project coordinated by Uniarts Helsinki with Aalto University and funded by the Finnish Ministry of Education and Culture.",
       "In 2023 and 2024, I worked on the project's web development, card graphics, and game mechanics, and built the multiplayer browser version, alongside Tomi Slotte Dufva, Mikael Brygger, and Tomi Humalisto.",
@@ -363,7 +372,7 @@ export const PROJECTS = [
       "poetry",
       "documentation"
     ],
-    shortDescription: "Visual identity and documentation for a performance of memory, body, and sound.",
+    shortDescription: "Visual identity and documentation for a performance of memory and body.",
     fullDescription: [
       "Carried by Invisible Bodies, created by Anne Naukkarinen, explores memory, movement, and materiality through dance, sculpture, poetry, and live harp music by Natalia Castrillón.",
       "The work developed through residencies at Arts Centre BUDA in Kortrijk and Ehkä-production's Contemporary Art Space Kutomo in Turku. It premiered at Titanik, Turku, on 28 and 29 May 2022, and was later shown at MAA-tila, Helsinki, in September 2022.",
@@ -580,7 +589,7 @@ export const PROJECTS = [
       "video editing",
       "Aalto"
     ],
-    shortDescription: "Scientific illustration and video editing for a Science Advances paper on programmable particle assembly.",
+    shortDescription: "Illustration and video for a Science Advances paper on particle assembly.",
     fullDescription: [
       "Programmable Assembly of Particles on a Chladni Plate is research by Artur Kopitca, Kourosh Latifi, and Quan Zhou at Aalto University, published in Science Advances in 2021. The system uses controlled vibrations to move small particles across a plate and assemble them into predetermined shapes.",
       "I created the 3D schematic illustration of the system used in the publication, helped prepare its figures, and edited experimental footage into videos showing the particle-assembly procedure, including particles forming different shapes and spelling \"AALTO.\" The paper acknowledges my help with its figures and videos; the research and the paper are the authors’ own."
@@ -644,7 +653,7 @@ export const PROJECTS = [
       "Caisa",
       "Helsinki"
     ],
-    shortDescription: "Shared set design with Virpi Velin and prop making for a theatre performance at Caisa in Helsinki.",
+    shortDescription: "Set design with Virpi Velin and props for a theatre performance at Caisa.",
     fullDescription: [
       "Body Interrupted is a feminist theatre performance by UtoUto, created by Anna Olkinuora and Katia Skylar, exploring expectations around the female body and body image through video, live sound, text, spoken word, and butoh-inspired movement.",
       "For the 2019 production at Kulttuurikeskus Caisa in Helsinki, I shared the set design with Virpi Velin. I also worked on the spatial and lighting design, made props, and took part in the installation and technical production."
@@ -718,7 +727,7 @@ export const PROJECTS = [
       "sound",
       "collaboration"
     ],
-    shortDescription: "Collaborative performance and installation at EMMA responding to Michael Jackson: On the Wall.",
+    shortDescription: "Group residency at EMMA responding to Michael Jackson: On the Wall.",
     fullDescription: [
       "Off the Lab was a collaborative residency organised by Globe Art Point (G.A.P.) and EMMA, the Espoo Museum of Modern Art. Artists selected through an open call responded to the exhibition Michael Jackson: On the Wall. On Espoo Day 2019, the group presented two connected works: the performance In Recognition of Their Desperation and the installation Unlearning MJ.",
       "The artists included Natalia Castrillón, Majella Clarke, Anna Olkinuora, Camila Rosa, Laura Sariola and me.",
@@ -818,7 +827,7 @@ export const PROJECTS = [
       "borders",
       "young people"
     ],
-    shortDescription: "Performance and video project exploring contact through paired movement.",
+    shortDescription: "Performance and video project on contact through paired movement.",
     fullDescription: [
       "Flying Duets was a performance and video art project conceived and directed by Vassia Valkanioti at Schloss Bröllin, Germany, in 2017, supported through START, Create Cultural Change (Robert Bosch Stiftung). The project brought participants from different backgrounds into two-person movement duets, exploring contact and connection through shared movement.",
       "I worked as videographer and video editor, filming and editing a series of short videos from the project, alongside fellow videographer Judith Ferreira."
@@ -900,7 +909,7 @@ export const PROJECTS = [
       "migration",
       "Aveiro"
     ],
-    shortDescription: "Installation shaped by memories of the Portuguese Colonial War and decolonisation, built around a suitcase and fog.",
+    shortDescription: "Suitcase, fog, and memories of the Portuguese Colonial War.",
     fullDescription: [
       "Viagem de Volta grew from different traces of Portugal's colonial history. Friends had families who returned to Portugal from former Portuguese colonies in Africa during decolonisation. My uncle served in the Portuguese military during the Portuguese Colonial War and later showed me photographs from that period, including images of the conflict's violence. The installation also used a real suitcase connected to a child's return from Guinea during the same period.",
       "I designed the installation and an Arduino-controlled timer that cycled a fog machine, gradually filling the space with mist around the suitcase. The work was shown at Museu de Aveiro in 2012 as part of the University of Aveiro's Mestrado em Criação Artística Contemporânea."
@@ -951,7 +960,7 @@ export const PROJECTS = [
       "video",
       "São Pedro do Sul"
     ],
-    shortDescription: "A diverted stream, recorded and rebuilt into a four-channel sound and video installation.",
+    shortDescription: "A diverted stream, rebuilt as a four-channel sound and video installation.",
     fullDescription: [
       "Created during the Festival Som e Arquitectura Rural in São Pedro do Sul, Prossigo began by diverting the course of a stream with flat stones and recording the resulting movement and sound. The material was later reconstructed as a four-channel sound and video installation.",
       "Created with Emídio Medeiros, Rodrigo Malvar, and Rogério Guimarães."
