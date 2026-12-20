@@ -205,10 +205,11 @@ layout is media left (`1.08fr`) / copy right (`minmax(230px, 0.92fr)`), stacking
 column at ≤1100px. Close sits top-right above the content. One detail at a time; the
 archive continues below it in normal flow.
 
-**Intro and Recent and upcoming.** A short professional introduction sits above the lens
-controls in sans text. After the archive, a "Recent and upcoming" list (mono, shell size,
-date column then text, stacking at ≤760px) holds a few selected items. Both stay
-secondary to the work; the list is kept short and is not a CV.
+**Recent and upcoming.** There is no introduction text: the lens controls and archive sit
+directly below the header (`SITE.intro` is empty, which hides `#site-intro`). After the
+archive, a "Recent and upcoming" list (mono, shell size, date column then text, stacking
+at ≤760px) holds a few selected items. It stays secondary to the work, short, and is not
+a CV.
 
 **Footer.** Three equal columns — links (left-aligned), about (centred), location + roles
 (right-aligned) — collapsing to one left-aligned column at ≤760px. Same mono voice as the

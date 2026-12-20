@@ -15,7 +15,7 @@ privacy fixes (Off the Lab withdrawn name and EMMA link, outdated CV removed; BQ
 Sagrada Família without participant photographs; Flying Duets with only a distant wide
 photograph and no external project link), verified corrections to dates, roles and
 credits, new ARTS AI Playground and THIS 'N' THAT entries, Sattuma's 2026 open-source
-work, a short professional intro, a "Recent and upcoming" list, image credits, higher
+work, a "Recent and upcoming" list, image credits, higher
 text contrast, two-line card summaries, the detail panel placed after the full row,
 Generative Grid as the PVA thumbnail and social image, and image/video optimisation.
 

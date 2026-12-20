@@ -6,7 +6,7 @@ export const SITE = {
   socialImage: "assets/social/generative-grid.jpg",
   socialImageAlt: "Generative Grid, a course sketch by Tiago Martins Pinto: rotated concentric squares in shades of violet on a dark background",
   canonicalUrl: "https://www.tiagomartinspinto.com/",
-  intro: "At Aalto University, I work as Workshop Master for IT Art Environments, lead the technical and operational work of the ARTS AI Playground, teach creative coding and serve as a Data Agent. My doctoral research explores STEAM education in youth centres in Eastern Helsinki.",
+  intro: "",
   notes: {
     title: "Recent and upcoming",
     items: [
