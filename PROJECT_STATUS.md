@@ -12,7 +12,7 @@ operational handoff.
 
 Aligns the site with the approved LinkedIn records (December 2026): privacy fixes (Off the
 Lab withdrawn name and EMMA link, outdated CV removed, BQG and Sagrada Família shown
-text-only until consent is established), verified corrections to dates, roles and
+without participant photographs unless publication consent is confirmed), verified corrections to dates, roles and
 credits, new ARTS AI Playground and THIS 'N' THAT entries, Sattuma's 2026 open-source
 work, a short professional intro, a "Recent and upcoming" list, one set of category
 labels, image credits, a load-reveal fallback, and image/video optimisation. Awaiting

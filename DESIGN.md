@@ -243,8 +243,8 @@ header; it is reference material, never a second landing section.
   plain text; no icons.
 - **Loading** — a centred `::` in faint mono, blinking in two hard steps.
 - **Media placeholder** — the media type or project title in faint mono, centred in the
-  empty well. No illustration or icon. A project with no media shows its `mediaNote`
-  (for example a privacy note) in the same faint mono inside the detail's media frame.
+  empty well. No illustration or icon. A project with no media shows its title the same way
+  inside the detail's media frame.
 - **Credits** — a media item's `credit` appears on its own line under the caption, in
   `faint`, and in the lightbox caption.
 - **Image lightbox** — near-black full-viewport sheet, image contained at up to 96vw ×
