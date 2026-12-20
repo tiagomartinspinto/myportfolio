@@ -34,13 +34,12 @@ const elements = {
 };
 
 const inlineElements = {
+  media: document.querySelector("#project-inline-media"),
   featureMedia: document.querySelector("#project-inline-feature-media"),
   gallery: document.querySelector("#project-inline-gallery"),
   title: document.querySelector("#project-inline-title"),
-  year: document.querySelector("#project-inline-year"),
   role: document.querySelector("#project-inline-role"),
   type: document.querySelector("#project-inline-type"),
-  tags: document.querySelector("#project-inline-tags"),
   description: document.querySelector("#project-inline-description"),
   links: document.querySelector("#project-inline-links")
 };
@@ -230,11 +229,6 @@ const getProjectMedia = (project) => {
   return (project.images || []).map((image) => normalizeMediaItem({ type: "image", ...image })).filter(Boolean);
 };
 
-const getPrimaryVisualMedia = (project) => {
-  const media = getProjectMedia(project);
-  return media[0] || null;
-};
-
 const getThumbnailSource = (item) => {
   const media = normalizeMediaItem(item);
   if (!media) {
@@ -260,13 +254,6 @@ const getThumbnailSource = (item) => {
 const getMediaTypeLabel = (item) => {
   const media = normalizeMediaItem(item);
   return media?.type || "media";
-};
-
-const createMediaPlaceholder = (label) => {
-  const placeholder = document.createElement("span");
-  placeholder.className = "media-placeholder";
-  placeholder.textContent = label;
-  return placeholder;
 };
 
 const getYouTubeId = (source) => {
@@ -551,52 +538,14 @@ const renderProjects = () => {
         return;
       }
       event.preventDefault();
+      // The row toggles: its +/- indicator promises that activating an open
+      // project's row collapses it, exactly as Close or Escape would.
+      if (state.openProjectSlug === project.slug && state.openProjectMode === "inline") {
+        closeProject();
+        return;
+      }
       openProject(project, anchor);
     });
-
-    const media = getPrimaryVisualMedia(project);
-    const thumbnailSource = getThumbnailSource(media);
-    const imageWrap = document.createElement("div");
-    imageWrap.className = "project-card__image";
-    imageWrap.style.setProperty("--thumb-position", project.thumbnailPosition || "center center");
-    imageWrap.style.setProperty("--thumb-zoom", String(project.thumbnailZoom || 1));
-    if (thumbnailSource) {
-      const image = document.createElement("img");
-      image.src = thumbnailSource;
-      image.alt = media?.alt || `${project.title} thumbnail`;
-      if (media?.width) {
-        image.width = media.width;
-      }
-      if (media?.height) {
-        image.height = media.height;
-      }
-      // Prioritise the first card (the likely LCP element) and lazy-load the rest.
-      if (index === 0) {
-        image.loading = "eager";
-        image.fetchPriority = "high";
-      } else {
-        image.loading = "lazy";
-      }
-      image.decoding = "async";
-      image.sizes = "(max-width: 520px) 100vw, (max-width: 860px) 50vw, (max-width: 1100px) 33vw, 25vw";
-      markImageLoaded(image);
-      imageWrap.append(image);
-    } else if (!media && project.placeholder) {
-      // A decorative, code-generated pattern for projects without documentation
-      // images; empty alt keeps it out of the accessibility tree.
-      const pattern = document.createElement("img");
-      pattern.src = project.placeholder;
-      pattern.alt = "";
-      pattern.width = 640;
-      pattern.height = 667;
-      pattern.loading = index === 0 ? "eager" : "lazy";
-      pattern.decoding = "async";
-      markImageLoaded(pattern);
-      imageWrap.append(pattern);
-    } else {
-      const placeholderLabel = media?.type && media.type !== "image" ? getMediaTypeLabel(media) : project.title;
-      imageWrap.append(createMediaPlaceholder(placeholderLabel));
-    }
 
     const body = document.createElement("div");
     body.className = "project-card__body";
@@ -608,23 +557,24 @@ const renderProjects = () => {
     metadata.className = "project-card__meta";
     const year = document.createElement("span");
     year.textContent = project.year;
-    metadata.append(year);
+    year.className = "project-card__year";
+    const categories = document.createElement("span");
+    categories.className = "project-card__categories";
     project.categories.forEach((category) => {
       const categoryElement = document.createElement("span");
       categoryElement.className = "project-card__meta-category";
       categoryElement.dataset.category = category;
       categoryElement.textContent = labelForCategory(category);
-      metadata.append(categoryElement);
+      categories.append(categoryElement);
     });
-    const line = document.createElement("p");
-    line.id = `project-description-${project.slug}`;
-    line.className = "project-card__line";
-    line.textContent = project.shortDescription;
-    body.append(title, metadata, line);
+    metadata.append(year, categories);
+    // Index row: title, year and categories only. Images, descriptions and
+    // galleries stay inside the expanded project.
+    body.append(title, metadata);
 
     anchor.setAttribute("aria-labelledby", title.id);
-    anchor.setAttribute("aria-describedby", `${metadata.id} ${line.id}`);
-    anchor.append(imageWrap, body);
+    anchor.setAttribute("aria-describedby", metadata.id);
+    anchor.append(body);
     card.append(anchor);
     applyLensToCard(card, project);
     fragment.append(card);
@@ -707,39 +657,24 @@ const renderGallery = (project, galleryTarget, featureTarget) => {
   galleryTarget.replaceChildren(fragment);
 };
 
-const renderEmptyMedia = (project, featureTarget) => {
-  const frame = document.createElement("div");
-  frame.className = "project-detail__media-frame";
-  frame.dataset.mediaType = "none";
-  const label = document.createElement("span");
-  label.className = "media-placeholder";
-  label.setAttribute("aria-hidden", "true");
-  label.textContent = project.title;
-  frame.append(label);
-  featureTarget.replaceChildren(frame);
-};
-
 const renderProjectDetail = (project) => {
+  // A project without media gets a text-only entry: no empty image well.
   const projectMedia = getProjectMedia(project);
-  if (projectMedia.length) {
+  const hasMedia = projectMedia.length > 0;
+  elements.inlineDetail.classList.toggle("is-text-only", !hasMedia);
+  inlineElements.media.hidden = !hasMedia;
+  if (hasMedia) {
     updateFeatureMedia(projectMedia[0], project.title, inlineElements.featureMedia);
   } else {
-    renderEmptyMedia(project, inlineElements.featureMedia);
+    inlineElements.featureMedia.replaceChildren();
   }
   renderGallery(project, inlineElements.gallery, inlineElements.featureMedia);
 
+  // Title, year and categories are already on the project's row directly
+  // above; the heading stays for assistive technology only.
   inlineElements.title.textContent = project.title;
-  inlineElements.year.textContent = project.year;
   inlineElements.role.textContent = project.role;
   inlineElements.type.textContent = project.projectType;
-
-  inlineElements.tags.replaceChildren(
-    ...project.categories.map((tag) => {
-      const item = document.createElement("li");
-      item.textContent = labelForCategory(tag);
-      return item;
-    })
-  );
 
   inlineElements.description.replaceChildren(
     ...project.fullDescription.map((paragraph) => {
@@ -880,12 +815,11 @@ const presentInlineProject = (project, trigger) => {
 
   // Direct/deep-link open (initial load landing on a project hash, or a
   // hashchange/popstate reconciling to one) has no in-page trigger to
-  // preserve focus on. Land focus on the detail's own heading — a real
-  // content landmark, not the Close control — and let the browser's default
-  // focus-triggered scroll bring the expanded project into view. The
-  // heading is focusable only programmatically (tabindex="-1" in markup),
-  // never part of ordinary Tab order.
-  inlineElements.title.focus();
+  // preserve focus on. Land focus on the project's own row (expanded, with
+  // the entry directly below it) and let the browser's default
+  // focus-triggered scroll bring it into view. The visually hidden heading
+  // (tabindex="-1") remains the fallback if the row is not rendered.
+  (projectLink || inlineElements.title).focus();
 };
 
 // Path A (explicit user action: Close button, Escape) owns history mutation.

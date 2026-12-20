@@ -57,7 +57,7 @@ export const PROJECTS = [
     title: "Programming for Visual Artists",
     year: "2025-present",
     projectType: "Teaching / Creative Coding / Education",
-    role: "Teaching, and author of the course materials and archive",
+    role: "Teaching and development of course materials",
     categories: [
       "learning",
       "research",
@@ -72,9 +72,9 @@ export const PROJECTS = [
     ],
     shortDescription: "Aalto course materials on drawing with code and software as studio material.",
     fullDescription: [
-      "Programming for Visual Artists (ARTS-A0639) is an Aalto University course on learning code through visual practice. I teach it once a year, and this public archive gathers the materials I develop and maintain for it, using Processing, JavaScript, and p5.js as studio materials.",
-      "The sessions move from coordinates, colour, and interaction toward loops, noise, functions, particles, and small systems. The teaching asks artists to observe how a rule becomes an image, how a sketch becomes a method, and how programming can stay close to experimentation.",
-      "The site gathers slides, exercises, source sketches, and browser-based examples so students can return to the material during and after the course."
+      "Programming for Visual Artists (ARTS-A0639) is an Aalto University course on learning code through visual practice. I teach it once a year and develop and maintain the course materials, which are available online. The course uses Processing, JavaScript and p5.js.",
+      "The sessions move from coordinates, colour, and interaction towards loops, noise, functions, particles, and small systems.",
+      "The archive includes slides, exercises, source sketches, and browser-based examples so students can return to the material during and after the course."
     ],
     links: [
       {
@@ -103,7 +103,7 @@ export const PROJECTS = [
         alt: "Programming for Visual Artists course website landing page",
         width: 1200,
         height: 630,
-        caption: "Current public course archive landing page."
+        caption: "The landing page of the public course archive."
       },
       {
         type: "image",
@@ -121,7 +121,7 @@ export const PROJECTS = [
         alt: "A red spiral traced on a black canvas using polar coordinates",
         width: 780,
         height: 780,
-        caption: "Spiral Spins, exploring polar coordinates."
+        caption: "Spiral Spins, a sketch exploring polar coordinates."
       }
     ],
     thumbnailPosition: "50% 50%"
@@ -180,8 +180,7 @@ export const PROJECTS = [
     ],
     shortDescription: "Podcast with young people in Eastern Helsinki about Finnish education.",
     fullDescription: [
-      "Kuperkeikka is a podcast series made with teenagers in Eastern Helsinki, asking how schools and communities can listen and respond with more care.",
-      "The project brings together public pedagogy, youth work, and participatory media. The podcast is built around the teenagers' own perspectives on school and belonging.",
+      "Kuperkeikka is a podcast series made with teenagers in Eastern Helsinki about their experiences of Finnish education. The discussions start from the young people's own views on school and belonging.",
       "I developed the podcast with the young people and the project team, hosted and facilitated the discussions, coordinated production, and worked on the sound recording and editing. I received a public information grant from the Committee for Public Information (TJNK) for the project."
     ],
     links: [
@@ -226,7 +225,7 @@ export const PROJECTS = [
     shortDescription: "Exhibition design and props for FinnCERES research, 2024 and 2026.",
     fullDescription: [
       "Aalto University and VTT presented Bioeconomy 2.0 during Helsinki Design Week 2024 as part of Designs for a Cooler Planet.",
-      "Working with the researchers, I designed the FinnCERES exhibition area, including the wall, spatial layout, graphics, props, and display elements, and built and installed parts of the exhibition. The design translated FinnCERES and VTT research on bio-based materials into a physical exhibition environment.",
+      "Working with the researchers, I designed the FinnCERES exhibition area, including the wall, spatial layout, graphics, props, and display elements, and built and installed parts of the exhibition. The exhibition presented research on bio-based materials.",
       "In May 2026, I designed and installed the FinnCERES final exhibition at Marsio, for the Innovation in Every Fiber seminar and documentary premiere. It reused several of the props I had made in 2024, including the SolarSafe mask and pathogen sculptures.",
       "I worked on both exhibitions as a freelance exhibition designer for Photino Science Communications."
     ],
@@ -378,7 +377,7 @@ export const PROJECTS = [
     fullDescription: [
       "Carried by Invisible Bodies, created by Anne Naukkarinen, explores memory, movement, and materiality through dance, sculpture, poetry, and live harp music by Natalia Castrillón.",
       "The work developed through residencies at Arts Centre BUDA in Kortrijk and Ehkä-production's Contemporary Art Space Kutomo in Turku. It premiered at Titanik, Turku, on 28 and 29 May 2022, and was later shown at MAA-tila, Helsinki, in September 2022.",
-      "My video and sound design, editing, visual identity, teasers, photography, and documentation stayed close to the performance's shifting relation between body, material, space, and sound. I took part in the residency at BUDA in Kortrijk, Belgium, and worked on the technical production in Turku and Helsinki.",
+      "I was responsible for the video and sound design, editing, visual identity, teasers, photography, and video documentation. I took part in the residency at BUDA in Kortrijk, Belgium, and worked on the technical production in Turku and Helsinki.",
       "I was also a conversation partner during the work's development, alongside Laura Cemin, Sara Grotenfelt, and Venla Helenius."
     ],
     links: [
@@ -450,11 +449,11 @@ export const PROJECTS = [
     shortDescription: "Video documentation across exhibition, studio, and shared process.",
     fullDescription: [
       "SWAP at Gallery Oksasenkatu 11 in Helsinki in 2020 brought together four artists working across performance, poetry, costume, and visual art.",
-      "That process continued into Työhuoneella at Seinäjoen Taidehalli, the postponed second part of SWAP, where a video I filmed, produced, and edited was screened in February 2022. The documentation follows the work across exhibition, performance, and shared process. SWAP is the four artists' work; my part was the audiovisual production."
+      "SWAP continued as Työhuoneella at Seinäjoen Taidehalli, its postponed second part, where a video I filmed, produced, and edited was screened in February 2022. SWAP is the four artists' work; my part was the audiovisual production."
     ],
     links: [
       {
-        label: "Research portal",
+        label: "Aalto research page",
         url: "https://research.aalto.fi/en/publications/ty%C3%B6huoneella-videon%C3%A4yt%C3%B6s/"
       },
       {
@@ -594,7 +593,7 @@ export const PROJECTS = [
     shortDescription: "Illustration and video for a Science Advances paper on particle assembly.",
     fullDescription: [
       "Programmable Assembly of Particles on a Chladni Plate is research by Artur Kopitca, Kourosh Latifi, and Quan Zhou at Aalto University, published in Science Advances in 2021. The system uses controlled vibrations to move small particles across a plate and assemble them into predetermined shapes.",
-      "I created the 3D schematic illustration of the system used in the publication, helped prepare its figures, and edited experimental footage into videos showing the particle-assembly procedure, including particles forming different shapes and spelling \"AALTO.\" The paper acknowledges my help with its figures and videos; the research and the paper are the authors’ own."
+      "I created the 3D schematic illustration of the system used in the publication, helped prepare its figures, and edited experimental footage into videos showing the particle-assembly procedure, including particles forming different shapes and spelling \"AALTO\". The paper acknowledges my help with its figures and videos; the research and the paper are the authors’ own."
     ],
     links: [
       {
@@ -795,9 +794,9 @@ export const PROJECTS = [
     ],
     shortDescription: "Community research through cooking, performance, and shared ritual.",
     fullDescription: [
-      "Eating Together explored togetherness through cooking as both artistic practice and research method.",
-      "Eating Together grew out of \"Visual arts in context,\" a Nordic doctoral course held at the University of Agder in November 2018 and taught by Helene Illeris, Mira Kallio-Tavin (Aalto University), and Anette Göthlund (Konstfack).",
-      "Eating Together was my individual contribution, presented the following year at MAKING | INSEA 2019 in Vancouver as part of a six-author collaborative paper."
+      "In Eating Together, I used cooking as an artistic practice and research method to explore togetherness.",
+      "The work grew out of \"Visual arts in context\", a Nordic doctoral course held at the University of Agder in November 2018 and taught by Helene Illeris, Mira Kallio-Tavin (Aalto University), and Anette Göthlund (Konstfack).",
+      "It was my individual contribution to a six-author collaborative paper presented the following year at MAKING | INSEA 2019 in Vancouver."
     ],
     links: [],
     media: [
@@ -831,7 +830,7 @@ export const PROJECTS = [
     ],
     shortDescription: "Performance and video project on contact through paired movement.",
     fullDescription: [
-      "Flying Duets was a performance and video art project conceived and directed by Vassia Valkanioti at Schloss Bröllin, Germany, in 2017, supported through START, Create Cultural Change (Robert Bosch Stiftung). The project brought participants from different backgrounds into two-person movement duets, exploring contact and connection through shared movement.",
+      "Flying Duets was a performance and video art project conceived and directed by Vassia Valkanioti at Schloss Bröllin, Germany, in 2017, supported through START, Create Cultural Change (Robert Bosch Stiftung). Participants from different backgrounds worked in pairs, creating duets through movement.",
       "I worked as videographer and video editor, filming and editing a series of short videos from the project, alongside fellow videographer Judith Ferreira."
     ],
     links: [],
@@ -892,7 +891,7 @@ export const PROJECTS = [
     ],
     shortDescription: "Portrait project about home, trust, and invitation.",
     fullDescription: [
-      "Sagrada Família grew from questions of home, privacy, and who gets invited across the threshold into family space. Developed in Bairro da Quinta Grande, Lisbon, the project involved portraits made inside residents' homes.",
+      "Sagrada Família was a portrait project about home, privacy and trust. I made the portraits inside residents' homes in Bairro da Quinta Grande, Lisbon.",
       "Diogo P. and Filipa F. helped me build the trust that made these visits possible. The portraits were returned to the families afterwards, and the visits were audio-recorded as part of the process."
     ],
     links: [],
@@ -969,7 +968,7 @@ export const PROJECTS = [
     shortDescription: "A diverted stream, rebuilt as a four-channel sound and video installation.",
     fullDescription: [
       "Created during the Festival Som e Arquitectura Rural in São Pedro do Sul, Prossigo began by diverting the course of a stream with flat stones and recording the resulting movement and sound. The material was later reconstructed as a four-channel sound and video installation.",
-      "Created with Emídio Medeiros, Rodrigo Malvar, and Rogério Guimarães."
+      "I made it with Emídio Medeiros, Rodrigo Malvar, and Rogério Guimarães."
     ],
     links: [
       {

@@ -17,11 +17,10 @@ Only values that the implementation actually uses as a system. Values marked
 ```yaml
 colors:                      # :root custom properties
   background:    "#0a0a0a"   # page field; also <meta name="theme-color">
-  surface:       "#111111"   # media frames, empty image wells
+  surface:       "#111111"   # media frames
   surface-soft:  "#151515"   # gallery thumbnail wells
-  detail-field:  "#0d0d0d"   # (literal) inline project-detail background
-  border:        "#333333"   # routine hairlines
-  border-strong: "#4a4a4a"   # inline project-detail outline
+  border:        "#333333"   # routine hairlines, index row separators
+  border-strong: "#4a4a4a"   # (defined, currently unused)
   text:          "#d7d7d7"   # names, headings, hover/active text
   muted:         "#a3a3a3"   # prose, links, secondary shell text
   faint:         "#8f8f8f"   # labels, metadata, inactive controls
@@ -40,20 +39,18 @@ typography:
 layout:
   max-width: 1080px
   gutter: 16px                # each side; 10px at ≤760px
-  grid-columns: [4, 3, 2, 1]  # >1100 / ≤1100 / ≤760 / ≤520
-  grid-gap: "16px 14px"       # row col; "16px 12px" at ≤760px
-  breakpoints: [1100px, 760px, 520px, 480px]
+  index-row: "title 1fr | year 16ch | categories"  # one column; stacks ≤760
+  index-row-min-height: 44px
+  breakpoints: [1100px, 760px, 480px]
 
 radius:
-  grid-media: 4px             # project-card image frame only
-  everything-else: 0
+  everything: 0
 
 motion:
   quick: 160ms                # image load fade, enlarge hint
-  state: 180ms                # borders, title/category colour, detail reveal
-  colour-reveal: 360ms        # grayscale → colour
-  entry: 420ms                # shell and card build
-  card-stagger: "42ms × index + 180ms"
+  state: 180ms                # title/category colour, detail reveal
+  entry: 420ms                # shell and row build
+  row-stagger: "42ms × index + 180ms"
   background-fade: 800ms
   easing: ease
 ```
@@ -62,18 +59,18 @@ motion:
 
 A dark, flat, quiet field on which documentation of the work is the brightest and most
 colourful thing. The interface is thin: hairline borders, small monospace labels, no
-fills behind controls, no shadows used for elevation. Density is compact — four columns
-of near-square images at desktop with short captions — so the breadth of the practice
-reads at a glance.
+fills behind controls, no shadows used for elevation. The homepage is a compact
+typographic index, one row per project, so the breadth of the practice reads at a glance;
+images appear only inside an opened project.
 
 - **Two voices.** Monospace (mostly uppercase, tracked) speaks for the interface and for
   metadata; the sans speaks for names and prose. The division signals "system" versus
   "record" without any other ornament.
 - **One accent.** A single soft green marks identity (the `:-]` mark) and archive-level
   state (active lens, lens matches, selected project). Everything else is grey.
-- **Grayscale as rest state.** Archive thumbnails wait in grayscale and take on colour
-  when they are relevant — hovered, focused, matched by a lens, or selected. Colour is
-  therefore information, and the work's own colour is never competing with UI colour.
+- **Text first, work on opening.** The index carries no thumbnails, placeholders or
+  summaries. Documentation, always in colour, appears only in the opened entry, so the
+  work's own colour never competes with UI colour.
 - **Computational atmosphere, not a theme.** A sparse particle-and-line field drifts
   briefly, then rests, behind everything at very low opacity, with a faint radial lift
   at the top of the page. It suggests a sketch running in the background; it never
@@ -90,8 +87,7 @@ remove:
 - the footer About text set in short broken lines, like a small poem;
 - the Processing-like particle background;
 - lenses as overlapping, non-exclusive views that re-colour matches instead of filtering;
-- grayscale thumbnails that take on colour through state;
-- the project unfolding inline within the archive rather than in a separate view;
+- the project unfolding directly beneath its own row rather than in a separate view;
 - the `::` loading glyph.
 
 The overall tone is quiet and precise, with these touches keeping it slightly playful.
@@ -101,22 +97,18 @@ The overall tone is quiet and precise, with these touches keeping it slightly pl
 | Token | Use for | Do not use for |
 |---|---|---|
 | `background` | page field, lightbox reference tone | component fills |
-| `surface` | wells behind media (card image, detail frame) and placeholders | panels, cards, buttons |
+| `surface` | wells behind detail media | panels, cards, buttons |
 | `surface-soft` | gallery thumbnail wells | any text-bearing surface |
-| `detail-field` `#0d0d0d` | the inline project detail only — one step off the page | other containers |
-| `border` | card image frame, detail media frame, caption rule, gallery thumbs, header/footer rules | emphasis |
-| `border-strong` | the inline project-detail outline | routine dividers |
-| `text` | card and detail titles, footer heading, hover/active state of grey controls, active gallery thumb | long prose |
-| `muted` | description prose, `dd` values, card one-liners, links, brand, contact, captions | labels that should recede |
-| `faint` | `dt` labels, category/tag text, card metadata, inactive lens controls, loading, placeholders | prose; text on `surface` where legibility matters |
-| `accent` | site mark; active lens (text + underline); lens-match border and matching category; selected card border + title | hover states, links, decoration, detail-internal state, backgrounds |
+| `border` | index row separators, end of an open entry, detail media frame, caption rule, gallery thumbs, header/footer rules | emphasis |
+| `text` | index titles, footer heading, hover/active state of grey controls, active gallery thumb | long prose |
+| `muted` | description prose, `dd` values, links, brand, contact, captions | labels that should recede |
+| `faint` | `dt` labels, index year and categories, inactive lens controls, loading | prose; text on `surface` where legibility matters |
+| `accent` | site mark; active lens (text + underline); matching category word; selected row title | hover states, links, decoration, detail-internal state, backgrounds |
 
 Translucent literals (not tokenized today):
 
-- **Derived from tokens** — lens-match border `rgba(134,217,163,0.72)` and inset
-  `…0.18` are `accent` at reduced strength; the enlarge-hint chip
-  `rgba(13,13,13,0.72)` is `detail-field` at reduced strength. Candidates for
-  tokenization, not inconsistencies.
+- **Derived** — the enlarge-hint chip `rgba(13,13,13,0.72)`. A candidate for
+  tokenization, not an inconsistency.
 - **Legitimate one-offs** — focus outline `rgba(255,255,255,0.42)`; selection
   `rgba(255,255,255,0.16)`; page glow `rgba(255,255,255,0.025)`; lightbox
   `rgba(0,0,0,0.92)` over a `0.88` backdrop; canvas particles `rgba(205,205,205,0.22)`
@@ -137,13 +129,10 @@ Weight is almost flat (mono 400; sans 400/500). No bold, no italics in the UI.
 | Site mark `:-]` | mono | shell | 0.08em | accent |
 | Contact link | mono | shell | UPPER / 0.08em | muted → text |
 | Lens controls | mono | shell | UPPER / 0.08em | faint → text; active accent + underline |
-| Card title | sans 500 | 1rem / 1.1 | sentence | text (accent when selected) |
-| Card metadata (year, categories) | mono | 11px / 1.35 (10px ≤480) | as authored / 0.03em | faint (matching category accent) |
-| Card one-liner | sans | 0.92rem | sentence, up to two lines then ellipsis (full text ≤760) | muted |
-| Detail title | sans 500 | clamp(1.55rem, 2.4vw, 2.35rem) / 1.02; ≤760 clamp(1.32rem, 7vw, 1.8rem) / 1.05 | as authored | text |
-| Meta labels `dt` | mono | shell | UPPER / 0.08em | faint |
+| Index title | sans 500 | 1rem / 1.1 | as authored | text (underlined on hover/focus; accent when selected) |
+| Index year, categories | mono | 11px / 1.35 (10px ≤480) | as authored / 0.03em | faint (matching category accent) |
+| Meta labels `dt` (Role, Type) | mono | shell | UPPER / 0.08em | faint |
 | Meta values `dd`, description | sans | 16px / 1.45 | sentence | muted |
-| Categories in detail | mono | shell | UPPER / 0.08em | faint |
 | Project links | sans | 16px | underlined | muted → text |
 | Captions (detail, lightbox) | mono | 12px / 1.4 | sentence | muted |
 | Footer heading | mono | shell | UPPER / 0.05em | text |
@@ -151,10 +140,10 @@ Weight is almost flat (mono 400; sans 400/500). No bold, no italics in the UI.
 | Loading `::`, placeholders | mono | shell | 0.08em | faint |
 
 Rules: uppercase tracked mono = interface labels and navigation; sentence-case mono =
-data values and small print (card metadata, captions, footer); sans = anything a person
-reads as content (project names, roles, descriptions). The largest type on the page is a
-project title inside an open detail — there is no page-level hero heading (the `h1` is
-visually hidden).
+data values and small print (index metadata, captions, footer); sans = anything a person
+reads as content (project names, roles, descriptions). There is no display type: the
+project title appears once, on its row, and the open entry's heading is visually hidden
+(it labels the region for assistive technology). The page `h1` is visually hidden too.
 
 ## 5. Spacing and Geometry
 
@@ -162,22 +151,22 @@ No formal scale exists; values sit on an even-pixel ladder
 `2 · 4 · 6 · 8 · 10 · 14 · 16 · 18 · 22 · 24` with occasional fine adjustments (3, 7, 11).
 Three bands recur:
 
-- **Inside components (2–10px):** card body gap 6 / top 8; meta row gaps 2/7; `dt`→`dd`
-  3; meta, description and media gaps 10; tag gaps 8/10; gallery gap 8; caption padding
+- **Inside components (2–10px):** index row gaps 4/24 (year→categories 16); meta row gaps
+  2/7; `dt`→`dd` 3; meta, description and media gaps 10; gallery gap 8; caption padding
   10/12.
-- **Between component parts (12–18px):** detail padding 14; detail columns 16; copy stack
-  14 (11 ≤760); lens row gap 8/16 and 18 below; grid gaps 16/14.
+- **Between component parts (12–28px):** index row padding 12 (11 ≤760); detail columns
+  16; copy stack 14 (11 ≤760); lens row gap 8/16 and 18 below; open entry 4 above, 28
+  below.
 - **Between regions (22–44px):** main padding 24 top / 44 bottom (18/30 ≤760); footer
   22/28 (18/24 ≤760); footer column gap 22 (18 ≤760).
 
 At ≤760px values shrink by a few pixels each rather than by a ratio. Keep new spacing on
 the ladder and in the right band instead of introducing a new scale.
 
-Geometry: rectangles with 1px lines. The only radius is 4px on grid image frames
-(clipped with `clip-path` so zoomed thumbnails respect it in WebKit). Detail frame,
-gallery thumbs, detail container, and lightbox are square.
+Geometry: rectangles and 1px horizontal lines. No radius anywhere: detail frame, gallery
+thumbs and lightbox are square, and the open entry has no container at all.
 
-Control sizes: close controls 28×28; lens and contact controls grow to ≥24px tall at
+Control sizes: index rows ≥44px tall (≈57px on phones); close controls 28×28; lens and contact controls grow to ≥24px tall at
 ≤760px without changing text size; project links grow to 36px tall at ≤760px; gallery
 thumbs are ≥88px square on mobile.
 
@@ -190,20 +179,22 @@ viewport; everything else, including the footer rule, sits inside the column.
 ~54px tall. All three are shell-size mono — no element dominates. At ≤760px it becomes
 two rows: brand + mark, then contact left-aligned.
 
-**Archive.** Lens controls, then the grid: 4 / 3 / 2 / 1 columns. Every card is image
-(fixed 0.96 aspect) + title + metadata + one line, so rows align without masonry.
-Order is newest first, exactly as authored in `data/projects.js`; lenses never reorder,
-hide, or regroup cards.
+**Archive.** Lens controls, then the project index: one full-width row per project with
+the title (sans) on the left and the year and categories (mono, faint) in two aligned
+columns on the right, rows separated by `border` hairlines. At ≤760px year and categories
+move under the title. No thumbnails, placeholders, summaries or numbering. Order is newest
+first, exactly as authored in `data/projects.js`; lenses never reorder, hide, or regroup
+rows. The last row has no hairline, so it does not double the divider below.
 
-**Inline project detail.** Inserted after the last card of the selected card's row and
-spanning the full grid (`grid-column: 1 / -1`), so the row stays complete, the selected
-card stays visible directly above, and the remaining cards continue below. Placement
-follows the current column count and is recalculated on resize; DOM order matches the
-visual order. The detail has no kicker above the title: Year and Type are in the
-metadata list. Internal
-layout is media left (`1.08fr`) / copy right (`minmax(230px, 0.92fr)`), stacking to one
-column at ≤1100px. Close sits top-right above the content. One detail at a time; the
-archive continues below it in normal flow.
+**Inline project detail.** Opens directly beneath its own row (the index is one column,
+so `placeInlineDetail` always lands after the selected row; DOM order matches the visual
+order). It is unboxed: no background or outline, 4px above and 28px below, closed off by
+a hairline; the selected row drops its own hairline so row and entry read as one. Title,
+year and categories are not repeated inside it. With media, the layout is media left
+(`1.08fr`) / copy (Role, Type, description, links) right (`minmax(230px, 0.92fr)`),
+stacking to one column at ≤1100px. Without media it is a single text column of at most
+68ch, with no empty image well. Close sits in the top-right corner (above the content at
+≤1100px). One detail at a time; the index continues below it in normal flow.
 
 **Recent and upcoming.** There is no introduction text: the lens controls and archive sit
 directly below the header (`SITE.intro` is empty, which hides `#site-intro`). After the
@@ -220,16 +211,16 @@ header; it is reference material, never a second landing section.
 - **Lens controls** — bare text buttons, no fill, no border. Inactive `faint`; hover
   `text`; active `accent` with an accent underline. Not pills, despite the legacy
   `filter-pill` class name in JS.
-- **Project card** — no card surface. The image frame is the only boxed element
-  (`surface` well, 1px `border`, 4px radius); text sits directly on the page.
-  Hover/focus: image turns colour (opacity 0.94). The whole card is one link.
-- **Lens-match state** — image in colour, frame border accent at 72% plus a faint accent
-  inset, and the matching category word turns accent. Non-matches stay unchanged, not
-  dimmed.
-- **Selected state** — image in colour, frame border `accent` plus a 1px accent inset
-  (reads as a 2px line), title turns accent. Strongest state in the archive.
-- **Inline detail** — `detail-field` background, 1px `border-strong`, 14px padding. The
-  only bordered container in the page, one step lighter than the field.
+- **Index row** — no surface; the whole row is one link. Hover/focus: the title is
+  underlined (1px, 0.18em offset); focus also shows the shared outline around the row.
+  At the row's right edge a mono `+` (faint; text on hover/focus) becomes an accent `−`
+  while the project is open. It is decorative (generated content with empty alt text);
+  `aria-expanded` carries the state. Activating an open row collapses it, like Close.
+- **Lens-match state** — the matching category word turns accent. Non-matches stay
+  unchanged, not dimmed.
+- **Selected state** — the title turns accent and the row's hairline gives way to its open
+  entry. Strongest state in the archive.
+- **Inline detail** — no container; see §6.
 - **Close controls** — `×` glyph, 28×28, no chrome, muted → text.
 - **Feature media** — `surface` frame with 1px `border`; caption below separated by a
   `border` rule. Images carry a small `⤢` enlarge hint bottom-right, hidden until
@@ -240,20 +231,17 @@ header; it is reference material, never a second landing section.
 - **Metadata list** — `dt` mono label above `dd` sans value. Values currently keep the
   browser's default inline-start indent (≈40px), which reads as a hanging label/value
   layout; treat that as the present appearance and change it only deliberately.
-- **Categories/tags** — plain uppercase mono words separated by gaps. Never chips,
-  badges, or outlined pills.
+- **Categories** — plain mono words on the index row. Never chips, badges, or outlined
+  pills, and not repeated inside the open entry.
 - **Links** — underlined at 0.18em offset, muted → text on hover. External links are
   plain text; no icons.
 - **Loading** — a centred `::` in faint mono, blinking in two hard steps.
-- **Media placeholder** — the media type or project title in faint mono, centred in the
-  empty well. No illustration or icon. A project with no media shows its title the same way
-  inside the detail's media frame.
-- **Card placeholder pattern** — the one exception: a project with no media may fill its
-  grid card well with a code-generated pattern (`assets/placeholders/`, made by
-  `tools/generate-placeholders.mjs`): a static, seeded echo of the background field, with
-  faint white points and hairlines on `surface`, monochrome and quieter than any project
-  image. Card only, decorative (empty alt), never in the detail, gallery or lightbox, and
-  never presented as documentation. No photographs, AI imagery, icons or text.
+- **Media unavailable** — if a media item cannot be shown, "Media unavailable" in faint
+  mono, centred in the frame; a video or audio gallery item without a thumbnail shows its
+  media type the same way. No illustration or icon. A project with no media has no frame.
+- **Card placeholder pattern** — not shown in the index layout. The code-generated
+  patterns (`assets/placeholders/`, `tools/generate-placeholders.mjs`) and the projects'
+  `placeholder` fields are kept but not rendered.
 - **Credits** — a media item's `credit` appears on its own line under the caption, in
   `faint`, and in the lightbox caption.
 - **Image lightbox** — near-black full-viewport sheet, image contained at up to 96vw ×
@@ -266,12 +254,10 @@ header; it is reference material, never a second landing section.
 The work carries the visual weight; interface chrome must never become the brightest,
 most colourful, or largest element in the viewport.
 
-**Grid images.** Near-square (0.96) crop via `object-fit: cover`, framed as in §7.
-Default grayscale; colour on hover, focus, lens match, and selection (360ms). Per-project
-`thumbnailPosition` / `thumbnailZoom` adjust framing without editing files — use them
-rather than re-cropping assets. Dedicated thumbnails keep the grid light.
+**Index.** No images. Dedicated `*-thumb` files are used only for gallery thumbnails;
+`thumbnailPosition` / `thumbnailZoom` are kept in the data but not used by the index.
 
-**Detail media.** The archive may crop thumbnails for scanning; the detail always shows the
+**Detail media.** Gallery thumbnails may crop; the detail always shows the
 complete work. Media sits in a stable frame (height capped at 56vh) and is contained
 inside it, never cropped, so letterboxing on `surface` is expected and correct. The frame
 is 16:10, becoming 4:3 at ≤760px so square and portrait work stays legible at phone width
@@ -290,7 +276,7 @@ viewer. It sits above the open detail and leaves it intact.
 Hierarchy comes from, in order: position and size, type voice, brightness of text
 (`text` → `muted` → `faint`), hairline borders, and finally a one-step surface change.
 There are no drop shadows. `box-shadow` appears only as a 1px **inset** that doubles a
-border for lens-match, selected, and active-gallery states. The only gradients are the
+border for the active gallery thumb. The only gradients are the
 barely visible radial lift behind the page and nothing else. The only overlay is the
 lightbox. Everything else is flat and opaque.
 
@@ -299,8 +285,8 @@ lightbox. Everything else is flat and opaque.
 | Kind | What | Values |
 |---|---|---|
 | Atmospheric | background particle field; canvas fade-in | drifts for 4.8s, then holds still; speed ≤0.12px/frame, 42 particles (28 ≤760); 800ms fade |
-| Entry / reveal | shell rises 6px and fades in (intro +80ms, lenses +120ms, footer +420ms); cards rise 8px, staggered; detail rises 4px | 420ms; 42ms stagger + 180ms; 180ms |
-| State | grayscale→colour; border/inset; title and category colour; enlarge hint | 360ms; 180ms; 180ms; 160ms |
+| Entry / reveal | shell rises 6px and fades in (lenses +120ms, footer +420ms); index rows rise 8px, staggered; detail rises 4px | 420ms; 42ms stagger + 180ms; 180ms |
+| State | title and category colour; enlarge hint | 180ms; 160ms |
 | Waiting | loading `::` blink | 1.4s, `steps(2)` |
 
 All motion uses `ease`, travels ≤8px, and runs once (except the loading
@@ -315,11 +301,10 @@ carry meaning on its own, or loop to attract attention.
 
 | Breakpoint | Changes |
 |---|---|
-| >1100px | 4-column grid; detail media and copy side by side |
-| ≤1100px | 3 columns; detail stacks to one column |
-| ≤760px | 2 columns, col gap 12; gutter 10; shell text 13px; header in two rows; card one-liners wrap; detail title uses mobile clamp; detail media frame 4:3; gallery becomes a scroll row; link and control targets grow (24/36px); footer single left-aligned column; tighter main/footer padding; background uses 28 particles |
-| ≤520px | 1 column |
-| ≤480px | card metadata 10px |
+| >1100px | index row: title, year and categories in three columns; detail media and copy side by side; close in the corner |
+| ≤1100px | detail stacks to one column; close above the content |
+| ≤760px | index row stacks (title, then year and categories); gutter 10; shell text 13px; header in two rows; detail media frame 4:3; gallery becomes a scroll row; link and control targets grow (24/36px); footer single left-aligned column; tighter main/footer padding; background uses 28 particles |
+| ≤480px | index metadata 10px |
 | `hover: none` | enlarge hint stays faintly visible |
 
 No horizontal page scroll at any width; the gallery row is the only horizontal scroller.
@@ -329,10 +314,11 @@ No horizontal page scroll at any width; the gallery row is the only horizontal s
 - Every interactive element shows the shared focus outline; do not suppress it or replace
   it with a colour-only change.
 - Keep text tokens at or above their current contrast; new small text belongs on
-  `background` or `detail-field`, not on `surface`.
+  `background`, not on `surface`.
 - Controls reach ≥24px at narrow widths by growing their box, not their type.
-- Lens and selected states are expressed through colour **and** a changed border **and**
-  text colour; none depends on motion or on colour reveal alone.
+- The selected state is expressed through title colour **and** the open entry directly
+  below; the lens state through the accent category word **and** the status announcement
+  (the full list stays in place). None depends on motion.
 - Visible media and its `alt` describe the same thing; captions are supplementary, not a
   substitute for alt text.
 - Lens controls, header, and footer must stay readable and unclipped at 390px.
@@ -346,24 +332,24 @@ No horizontal page scroll at any width; the gallery row is the only horizontal s
   text brightness, and hairlines before adding a surface.
 - Reserve the green for the mark and archive-level state (lens, match, selected).
 - Use mono for interface and metadata, sans for names and prose.
-- Keep grayscale as the archive's rest state and colour as a meaningful signal.
-- Keep cards borderless except for the image frame, and keep them uniform.
-- Keep the selected card visually linked to its expanded detail (accent frame + title
-  above a full-width detail).
+- Keep the index text-only and uniform: title, year, categories, one hairline per row.
+- Keep the selected row visually linked to its entry (accent title, no hairline between
+  them, entry directly below).
 - Keep categories as plain words; keep links as underlined text.
 - Put new spacing on the existing ladder and new breakpoints on the existing set.
 
 **Don't**
 
-- Add card backgrounds, drop shadows, glass/blur, glows, or gradients.
+- Add thumbnails, summaries, numbering or badges to the index; add row or entry
+  backgrounds, drop shadows, glass/blur, glows, or gradients.
 - Introduce a second accent, colour-coded categories, or accent-coloured hovers.
 - Turn categories, tags, or roles into pills or badges; add icons to links or labels.
 - Add hero typography, taglines, or a large intro block above the archive.
 - Add rounded corners to containers, controls, or detail media.
-- Leave colour on archive thumbnails by default, or dim non-matching cards.
+- Dim non-matching rows.
 - Crop detail media to fill its frame, or autoplay any media.
-- Put decorative UI (illustrations, icons, animated flourishes) where project images go;
-  the code-generated card placeholder pattern (§7) is the only exception.
+- Put decorative UI (illustrations, icons, animated flourishes, placeholder images) where
+  project images go, or show an empty image well for a project without media.
 - Push the monospace/computational feel into a terminal pastiche (prompts, cursors,
   scanlines, green-on-black text).
 - Add scroll-triggered, looping, or bouncy animation.
@@ -375,8 +361,8 @@ No horizontal page scroll at any width; the gallery row is the only horizontal s
 3. Could the hierarchy you added be achieved with type voice, `text`/`muted`/`faint`, or
    a hairline instead of a new surface?
 4. Is every new text role clearly mono (interface/meta) or sans (content)?
-5. Does the grid still read at 4/3/2/1 columns with the same card anatomy and density?
-6. Does the selected card still visibly connect to the open detail?
+5. Does the index still read as one uniform text row per project at every width?
+6. Does the selected row still visibly connect to its open entry?
 7. Do new values fall on the spacing ladder and existing breakpoints?
 8. Is anything newly rounded, shadowed, filled, or pill-shaped? If so, remove it.
 9. With reduced motion on, is every state still clear?
