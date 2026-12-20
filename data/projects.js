@@ -70,7 +70,7 @@ export const PROJECTS = [
       "Processing",
       "teaching"
     ],
-    shortDescription: "Aalto course archive for drawing with code and treating software as studio material.",
+    shortDescription: "Materials for an Aalto course on drawing with code and treating software as studio material.",
     fullDescription: [
       "Programming for Visual Artists (ARTS-A0639) is an Aalto University course on learning code through visual practice. I teach it once a year, and this public archive gathers the materials I develop and maintain for it, using Processing, JavaScript, and p5.js as studio materials.",
       "The sessions move from coordinates, colour, and interaction toward loops, noise, functions, particles, and small systems. The teaching asks artists to observe how a rule becomes an image, how a sketch becomes a method, and how programming can stay close to experimentation.",
@@ -895,7 +895,7 @@ export const PROJECTS = [
     shortDescription: "Portrait project about home, trust, and invitation.",
     fullDescription: [
       "Sagrada Família grew from questions of home, privacy, and who gets invited across the threshold into family space. Developed in Bairro da Quinta Grande, Lisbon, the project involved portraits made inside residents' homes.",
-      "Diogo P. and Filipa F. helped me build the trust that made these visits possible. The portraits were returned to the families afterward, and the visits were audio-recorded as part of the process."
+      "Diogo P. and Filipa F. helped me build the trust that made these visits possible. The portraits were returned to the families afterwards, and the visits were audio-recorded as part of the process."
     ],
     links: [],
     mediaNote: "Photographs from this project are not shown online, to protect the privacy of the people in them.",
@@ -916,9 +916,9 @@ export const PROJECTS = [
       "migration",
       "Aveiro"
     ],
-    shortDescription: "Installation shaped by memories of the Portuguese Colonial War and decolonization, built around a suitcase and fog.",
+    shortDescription: "Installation shaped by memories of the Portuguese Colonial War and decolonisation, built around a suitcase and fog.",
     fullDescription: [
-      "Viagem de Volta grew from different traces of Portugal's colonial history. Friends had families who returned to Portugal from former Portuguese colonies in Africa during decolonization. My uncle served in the Portuguese military during the Portuguese Colonial War and later showed me photographs from that period, including images of the conflict's violence. The installation also used a real suitcase connected to a child's return from Guinea during the same period.",
+      "Viagem de Volta grew from different traces of Portugal's colonial history. Friends had families who returned to Portugal from former Portuguese colonies in Africa during decolonisation. My uncle served in the Portuguese military during the Portuguese Colonial War and later showed me photographs from that period, including images of the conflict's violence. The installation also used a real suitcase connected to a child's return from Guinea during the same period.",
       "I designed the installation and an Arduino-controlled timer that cycled a fog machine, gradually filling the space with mist around the suitcase. The work was shown at Museu de Aveiro in 2012 as part of the University of Aveiro's Mestrado em Criação Artística Contemporânea."
     ],
     links: [],
