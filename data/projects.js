@@ -234,7 +234,7 @@ export const PROJECTS = [
         type: "image",
         src: "assets/projects/cooler-planet-2024/cooler-planet-01.jpg",
         thumbnail: "assets/projects/cooler-planet-2024/cooler-planet-01-thumb.jpg",
-        alt: "Cooler Planet 2024 exhibition view with dark sculptural display",
+        alt: "A visitor looks at the SolarSafe display, a masked head among dark pathogen sculptures, in the FinnCERES exhibition area at Bioeconomy 2.0, 2024",
         width: 645,
         height: 644,
         caption: "The FinnCERES exhibition area, designed for Bioeconomy 2.0."
