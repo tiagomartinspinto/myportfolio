@@ -65,6 +65,7 @@ Each project record includes:
 - `links`
 - optional `thumbnailPosition`
 - optional `thumbnailZoom`
+- optional `mediaNote` (shown in place of media when `media` is empty, for example when images are withheld for privacy)
 
 Allowed `categories` values:
 
@@ -87,7 +88,8 @@ The public gallery supports mixed project media:
   alt: "Description of image",
   width: 1600,
   height: 1000,
-  caption: "Optional caption"
+  caption: "Optional caption",
+  credit: "Optional credit, shown on its own line"
 }
 ```
 
@@ -168,7 +170,7 @@ Site-wide text and links live in:
 data/site.js
 ```
 
-This file stores document metadata, social preview metadata, header text, contact email, footer links, about text, location text, and Aalto role links. Layout structure, CSS, project-detail behavior, and project-grid behavior remain code-only.
+This file stores document metadata, social preview metadata, header text, contact email, the short professional introduction (`intro`), the Recent and upcoming list (`notes`), footer links, about text, location text, and Aalto role links. The About Me lines are an artistic statement: keep them verbatim. Upcoming items in `notes` must be reworded or removed once they have taken place. Layout structure, CSS, project-detail behavior, and project-grid behavior remain code-only.
 
 ## GitHub Pages Deployment
 

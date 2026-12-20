@@ -203,6 +203,11 @@ layout is media left (`1.08fr`) / copy right (`minmax(230px, 0.92fr)`), stacking
 column at ≤1100px. Close sits top-right above the content. One detail at a time; the
 archive continues below it in normal flow.
 
+**Intro and Recent and upcoming.** A short professional introduction sits above the lens
+controls in sans text. After the archive, a "Recent and upcoming" list (mono, shell size,
+date column then text, stacking at ≤760px) holds a few selected items. Both stay
+secondary to the work; the list is kept short and is not a CV.
+
 **Footer.** Three equal columns — links (left-aligned), about (centred), location + roles
 (right-aligned) — collapsing to one left-aligned column at ≤760px. Same mono voice as the
 header; it is reference material, never a second landing section.
@@ -238,7 +243,10 @@ header; it is reference material, never a second landing section.
   plain text; no icons.
 - **Loading** — a centred `::` in faint mono, blinking in two hard steps.
 - **Media placeholder** — the media type or project title in faint mono, centred in the
-  empty well. No illustration or icon.
+  empty well. No illustration or icon. A project with no media shows its `mediaNote`
+  (for example a privacy note) in the same faint mono inside the detail's media frame.
+- **Credits** — a media item's `credit` appears on its own line under the caption, in
+  `faint`, and in the lightbox caption.
 - **Image lightbox** — near-black full-viewport sheet, image contained at up to 96vw ×
   92vh, mono caption below, `×` fixed top-right. No frame around the image.
 - **Focus-visible** — 2px outline, white at 42%, 2px offset, on every interactive

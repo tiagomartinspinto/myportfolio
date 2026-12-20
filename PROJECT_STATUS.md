@@ -2,11 +2,28 @@
 
 ## Current State
 
-Static GitHub Pages portfolio for an artistic-research practice. All 16 published projects
-render in a single chronological archive; opening a project expands its documentation
+Static GitHub Pages portfolio for an artistic-research practice. All published projects
+(`PROJECTS.length`, currently 18) render in a single chronological archive; opening a project expands its documentation
 inline within the archive rather than in a separate modal. Durable identity and
 interaction principles are recorded in `PROJECT_DIRECTION.md`; this file is the current
 operational handoff.
+
+## Alignment Work In Progress (branch `portfolio-alignment`, not merged or pushed)
+
+Aligns the site with the approved LinkedIn records (December 2026): privacy fixes (Off the
+Lab withdrawn name and EMMA link, outdated CV removed, BQG and Sagrada Família shown
+text-only until consent is established), verified corrections to dates, roles and
+credits, new ARTS AI Playground and THIS 'N' THAT entries, Sattuma's 2026 open-source
+work, a short professional intro, a "Recent and upcoming" list, one set of category
+labels, image credits, a load-reveal fallback, and image/video optimisation. Awaiting
+Tiago's approval before merging to `main`.
+
+Open before merging: SWAP 2020 documentation authorship; Chladni illustration
+wording; Flying Duets participants' ages; photo credits; THIS 'N' THAT stills; five
+research.aalto.fi links not checkable automatically (bot check). Private consent and
+source records are kept outside this public repository.
+
+Maintenance: reword or remove the 2027 items in `SITE.notes` after March and May 2027.
 
 ## Established Architecture
 
