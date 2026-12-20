@@ -232,7 +232,7 @@ export const PROJECTS = [
     media: [
       {
         type: "image",
-        src: "assets/projects/cooler-planet-2024/cooler-planet-01.png",
+        src: "assets/projects/cooler-planet-2024/cooler-planet-01.jpg",
         thumbnail: "assets/projects/cooler-planet-2024/cooler-planet-01-thumb.jpg",
         alt: "Cooler Planet 2024 exhibition view with dark sculptural display",
         width: 645,
@@ -241,7 +241,7 @@ export const PROJECTS = [
       },
       {
         type: "image",
-        src: "assets/projects/cooler-planet-2024/cooler-planet-04.png",
+        src: "assets/projects/cooler-planet-2024/cooler-planet-04.jpg",
         thumbnail: "assets/projects/cooler-planet-2024/cooler-planet-04-thumb.jpg",
         alt: "The SolarSafe display at Cooler Planet 2024, with sculptural virus-like props and a masked mannequin head",
         width: 1126,
@@ -330,7 +330,7 @@ export const PROJECTS = [
       },
       {
         type: "image",
-        src: "assets/projects/sattuma-com/sattuma-03.png",
+        src: "assets/projects/sattuma-com/sattuma-03.jpg",
         thumbnail: "assets/projects/sattuma-com/sattuma-03-thumb.jpg",
         alt: "The printed Sattuma card deck fanned out beside its box",
         width: 1500,
@@ -380,7 +380,7 @@ export const PROJECTS = [
     media: [
       {
         type: "image",
-        src: "assets/projects/carried-by-invisible-bodies/carried-by-invisible-bodies-02.png",
+        src: "assets/projects/carried-by-invisible-bodies/carried-by-invisible-bodies-02.jpg",
         thumbnail: "assets/projects/carried-by-invisible-bodies/carried-by-invisible-bodies-02-thumb.jpg",
         alt: "Detail from the Carried by Invisible Bodies teaser video, showing a performer's hands in motion",
         width: 1538,
@@ -407,7 +407,7 @@ export const PROJECTS = [
       },
       {
         type: "image",
-        src: "assets/projects/carried-by-invisible-bodies/carried-by-invisible-bodies-04.png",
+        src: "assets/projects/carried-by-invisible-bodies/carried-by-invisible-bodies-04.jpg",
         thumbnail: "assets/projects/carried-by-invisible-bodies/carried-by-invisible-bodies-04-thumb.jpg",
         alt: "Carried by Invisible Bodies performance teaser frame",
         width: 1538,
@@ -521,7 +521,7 @@ export const PROJECTS = [
     media: [
       {
         type: "image",
-        src: "assets/projects/from-the-dead-air-orgy/from-the-dead-air-orgy-01.png",
+        src: "assets/projects/from-the-dead-air-orgy/from-the-dead-air-orgy-01.jpg",
         thumbnail: "assets/projects/from-the-dead-air-orgy/from-the-dead-air-orgy-01-thumb.jpg",
         alt: "Overhead view of The Lost Survivalist asleep in the reception, surrounded by the broadcast's circle of chairs",
         width: 1441,
@@ -530,7 +530,7 @@ export const PROJECTS = [
       },
       {
         type: "image",
-        src: "assets/projects/from-the-dead-air-orgy/from-the-dead-air-orgy-02.png",
+        src: "assets/projects/from-the-dead-air-orgy/from-the-dead-air-orgy-02.jpg",
         thumbnail: "assets/projects/from-the-dead-air-orgy/from-the-dead-air-orgy-02-thumb.jpg",
         alt: "Sybil in the Sauna reciting into a microphone before an orange slash curtain",
         width: 1538,
@@ -539,7 +539,7 @@ export const PROJECTS = [
       },
       {
         type: "image",
-        src: "assets/projects/from-the-dead-air-orgy/from-the-dead-air-orgy-03.png",
+        src: "assets/projects/from-the-dead-air-orgy/from-the-dead-air-orgy-03.jpg",
         thumbnail: "assets/projects/from-the-dead-air-orgy/from-the-dead-air-orgy-03-thumb.jpg",
         alt: "Overhead view of The Pole Dancer/The Core performing beneath the fixed camera",
         width: 1052,
@@ -548,7 +548,7 @@ export const PROJECTS = [
       },
       {
         type: "image",
-        src: "assets/projects/from-the-dead-air-orgy/from-the-dead-air-orgy-04.png",
+        src: "assets/projects/from-the-dead-air-orgy/from-the-dead-air-orgy-04.jpg",
         thumbnail: "assets/projects/from-the-dead-air-orgy/from-the-dead-air-orgy-04-thumb.jpg",
         alt: "A night-time aerial drone shot of the broadcast venue's exterior",
         width: 1538,
