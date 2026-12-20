@@ -10,6 +10,49 @@ export const PROJECT_DISPLAY_FILTERS = [
 
 export const PROJECTS = [
   {
+    slug: "arts-ai-playground",
+    title: "ARTS AI Playground",
+    year: "2025-present",
+    projectType: "Research infrastructure / AI pilot",
+    role: "Technical development and day-to-day operations",
+    categories: [
+      "research",
+      "learning"
+    ],
+    tags: [
+      "Aalto",
+      "AI",
+      "research infrastructure",
+      "teaching"
+    ],
+    shortDescription: "Shared AI workstations at Aalto ARTS for artistic practice, design, teaching, and research.",
+    fullDescription: [
+      "The ARTS AI Playground is a joint pilot by Aalto University's School of Arts, Design and Architecture and Aalto IT Services. Staff can book local, AI-ready workstations in Väre to experiment with AI tools for artistic practice, design, teaching, and research.",
+      "I lead the pilot's technical development and day-to-day operations, including GPU infrastructure, local AI model deployment, software integration, and user support. Development began in September 2025, and the pilot opened for staff bookings in June 2026."
+    ],
+    links: [
+      {
+        label: "AI Playground, Aalto University",
+        url: "https://www.aalto.fi/en/arts-infra-workshops/ai-playground"
+      },
+      {
+        label: "Launch news, June 2026",
+        url: "https://www.aalto.fi/en/news/arts-launches-ai-playground-pilot-in-vare"
+      }
+    ],
+    media: [
+      {
+        type: "image",
+        src: "assets/projects/arts-ai-playground/ai-playground-illustration.jpg",
+        thumbnail: "assets/projects/arts-ai-playground/ai-playground-illustration-thumb.jpg",
+        alt: "AI-generated illustration of a workstation with two monitors showing image-generation software, a computer tower, and an empty chair",
+        width: 1024,
+        height: 819,
+        credit: "AI-generated illustration published by Aalto University."
+      }
+    ]
+  },
+  {
     slug: "programming-for-visual-artists",
     title: "Programming for Visual Artists",
     year: "2025-present",
@@ -73,6 +116,40 @@ export const PROJECTS = [
       }
     ],
     thumbnailPosition: "50% 50%"
+  },
+  {
+    slug: "this-n-that",
+    title: "THIS ’N’ THAT",
+    year: "2025-2026",
+    projectType: "Group exhibition",
+    role: "Exhibitor; contribution to curation, installation, and technical production",
+    categories: [
+      "exhibitions",
+      "moving image"
+    ],
+    tags: [
+      "Aalto",
+      "exhibition",
+      "video",
+      "interactive installation"
+    ],
+    shortDescription: "Workshop masters' exhibition at Aalto ARTS, with video works and an interactive installation.",
+    fullDescription: [
+      "THIS ’N’ THAT is an exhibition of work by the workshop masters of Aalto University's School of Arts, Design and Architecture, shown in Väre. I exhibited in the 2025 and 2026 editions and contributed to curation, installation, and technical production.",
+      "In 2025, I showed my video Éolo (2012) and a recording of the complete performance From the Dead Air Orgy, for which I had handled technical production.",
+      "In 2026, I showed my video Memórias de Espaços (2015) and Proxy, an interactive installation in which a digital double of me converses with visitors using local AI models."
+    ],
+    links: [
+      {
+        label: "Exhibition 2025",
+        url: "https://www.aalto.fi/en/events/this-n-that-exhibition-works-from-the-workshop-masters-at-the-school-of-arts-design-and-architecture"
+      },
+      {
+        label: "Exhibition 2026",
+        url: "https://www.aalto.fi/en/news/this-n-that-exhibition-workshop-masters-exhibition-until-18112026"
+      }
+    ],
+    media: []
   },
   {
     slug: "kuperkeikka",
@@ -195,9 +272,9 @@ export const PROJECTS = [
   {
     slug: "sattuma-com",
     title: "Sattuma",
-    year: "2024",
+    year: "2023-2024, 2026",
     projectType: "Hybrid card game and web tool",
-    role: "Full-stack web development, visual design, and interaction design",
+    role: "Full-stack web development, card graphics and visual design, interaction design, and game mechanics; independent open-source development in 2026",
     categories: [
       "learning",
       "web"
@@ -210,16 +287,17 @@ export const PROJECTS = [
     ],
     shortDescription: "Hybrid card game and web tool for collaborative play, chance, and pedagogy.",
     fullDescription: [
-      "Sattuma is a hybrid card game and web tool developed in Taiteet ja digi (2021-2023). The project was coordinated by Uniarts Helsinki with Aalto University and funded by the Finnish Ministry of Education and Culture.",
-      "I worked on the project's web development, visual design, and game mechanics, alongside Tomi Slotte Dufva, Mikael Brygger, and Tomi Humalisto. The project moved between artistic process, interface design, and accessible online play as a shared space for making."
+      "Sattuma is a hybrid card game and web tool for exploring teaching situations in arts education. It was developed in Taiteet ja digi (2021-2023), a project coordinated by Uniarts Helsinki with Aalto University and funded by the Finnish Ministry of Education and Culture.",
+      "In 2023 and 2024, I worked on the project's web development, card graphics, and game mechanics, and built the multiplayer browser version, alongside Tomi Slotte Dufva, Mikael Brygger, and Tomi Humalisto. The project moved between artistic process, interface design, and accessible online play as a shared space for making.",
+      "After the original project ended, I continued developing the browser version on my own initiative and released it as open source under the MIT licence in 2026. The updates include game rooms with host controls, a bilingual Finnish and English interface, reconnection support, automated tests, and deployment tools."
     ],
     links: [
       {
-        label: "Project site",
+        label: "Play Sattuma",
         url: "https://sattuma.onrender.com/"
       },
       {
-        label: "GitHub repository",
+        label: "Source code (MIT licence)",
         url: "https://github.com/tiagomartinspinto/sattumacards"
       },
       {
