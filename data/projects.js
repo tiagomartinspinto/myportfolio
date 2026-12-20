@@ -617,14 +617,14 @@ export const PROJECTS = [
     ],
     shortDescription: "Collaborative performance and installation at EMMA responding to Michael Jackson: On the Wall.",
     fullDescription: [
-      "Off the Lab brought together seven artists selected through an open call by G.A.P. and EMMA – Espoo Museum of Modern Art to respond to Michael Jackson: On the Wall. On Espoo Day 2019, the group presented two connected works: the performance In Recognition of Their Desperation and the installation Unlearning MJ.",
-      "The group was Natalia Castrillón, Majella Clarke, Tiago Martins Pinto, Anna Olkinuora, Camila Rosa, and Laura Sariola.",
-      "I co-created and performed in both works, and made props for the project. One of them was a hand-cranked record player with a Michael Jackson vinyl, used as a noise-making instrument. The performance ended with a procession through the gallery."
+      "Off the Lab was a collaborative residency organised by Globe Art Point (G.A.P.) and EMMA, the Espoo Museum of Modern Art. Artists selected through an open call responded to the exhibition Michael Jackson: On the Wall. On Espoo Day 2019, the group presented two connected works: the performance In Recognition of Their Desperation and the installation Unlearning MJ.",
+      "The artists included Natalia Castrillón, Majella Clarke, Anna Olkinuora, Camila Rosa, Laura Sariola and me.",
+      "I co-created and performed in both works, and made props for the project. One of them was a hand-cranked record player with a Michael Jackson vinyl, used as a noise-making instrument. The performance ended with a procession through the gallery. The residency also included EMMA Talks and a Globe Art Point showcase."
     ],
     links: [
       {
-        label: "EMMA project page",
-        url: "https://emmamuseum.fi/en/off-the-lab-brought-together-a-diverse-group-of-artists-the-outcome-is-performed-on-espoo-day/"
+        label: "EMMA announcement",
+        url: "https://emmamuseum.fi/en/artists-of-collaborative-project-by-g-a-p-and-emma-announced/"
       },
       {
         label: "Michael Jackson: On the Wall",
@@ -649,15 +649,6 @@ export const PROJECTS = [
         width: 901,
         height: 1600,
         caption: "The record-player box I built."
-      },
-      {
-        type: "image",
-        src: "assets/projects/off-the-lab/off-the-lab-02.jpeg",
-        thumbnail: "assets/projects/off-the-lab/off-the-lab-02-thumb.jpg",
-        alt: "Unlearning MJ installation at Off the Lab, EMMA, 2019, with Tiago Martins Pinto performing with a tuning fork",
-        width: 960,
-        height: 540,
-        caption: "Unlearning MJ with a tuning-fork performance."
       },
       {
         type: "image",
@@ -788,44 +779,8 @@ export const PROJECTS = [
       "The young people selected and curated their photographs for the exhibition Quinta Grande a Preto e Branco, presented at Casa dos Mundos in Lisbon in November 2015."
     ],
     links: [],
-    media: [
-      {
-        type: "image",
-        src: "assets/projects/bqg/bqg-01.jpg",
-        thumbnail: "assets/projects/bqg/bqg-01-thumb.jpg",
-        alt: "Black-and-white photograph by a BQG participant showing a boy on a low wall in Bairro Quinta Grande",
-        width: 1600,
-        height: 1142,
-        caption: "A participant's photograph of a boy on a low wall, Bairro Quinta Grande."
-      },
-      {
-        type: "image",
-        src: "assets/projects/bqg/bqg-04.jpg",
-        thumbnail: "assets/projects/bqg/bqg-04-thumb.jpg",
-        alt: "Black-and-white photograph by a BQG participant showing two boys playing marbles on the ground",
-        width: 1600,
-        height: 1142,
-        caption: "A participant's photograph of two boys playing, Bairro Quinta Grande."
-      },
-      {
-        type: "image",
-        src: "assets/projects/bqg/bqg-05.jpg",
-        thumbnail: "assets/projects/bqg/bqg-05-thumb.jpg",
-        alt: "Documentation of a group gathering around a shared meal in Bairro Quinta Grande",
-        width: 960,
-        height: 640,
-        caption: "Exhibition vernissage group photo."
-      },
-      {
-        type: "image",
-        src: "assets/projects/bqg/bqg-06.jpg",
-        thumbnail: "assets/projects/bqg/bqg-06-thumb.jpg",
-        alt: "Young people gathered at the entrance to the Quinta Grande a Preto e Branco exhibition, with a poster of one of the participants' photographs on the wall",
-        width: 960,
-        height: 640,
-        caption: "Arriving at the Quinta Grande a Preto e Branco exhibition."
-      }
-    ]
+    mediaNote: "Photographs from this project are not shown online, to protect the privacy of the people in them.",
+    media: []
   },
   {
     slug: "sagrada-familia",
@@ -849,44 +804,8 @@ export const PROJECTS = [
       "Diogo P. and Filipa F. helped me build the trust that made these visits possible. The portraits were returned to the families afterward, and the visits were audio-recorded as part of the process."
     ],
     links: [],
-    media: [
-      {
-        type: "image",
-        src: "assets/projects/sagrada-familia/sagrada-familia-01.jpeg",
-        thumbnail: "assets/projects/sagrada-familia/sagrada-familia-01-thumb.jpg",
-        alt: "Eight family members sitting together in their home in Bairro da Quinta Grande, with a vivid pink wall and pale neutral interior",
-        width: 1600,
-        height: 1143,
-        caption: "Eight family members together in their home in Bairro da Quinta Grande, Lisbon."
-      },
-      {
-        type: "image",
-        src: "assets/projects/sagrada-familia/sagrada-familia-02.jpg",
-        thumbnail: "assets/projects/sagrada-familia/sagrada-familia-02-thumb.jpg",
-        alt: "Three family members sitting together with the television on, in their home in Bairro da Quinta Grande",
-        width: 750,
-        height: 536,
-        caption: "Three family members, the television still on, at home in Bairro da Quinta Grande."
-      },
-      {
-        type: "image",
-        src: "assets/projects/sagrada-familia/sagrada-familia-03.jpg",
-        thumbnail: "assets/projects/sagrada-familia/sagrada-familia-03-thumb.jpg",
-        alt: "Four family members and their cat sitting together at home in Bairro da Quinta Grande, with a green wall behind them",
-        width: 750,
-        height: 536,
-        caption: "A family of four with their cat at home in Bairro da Quinta Grande."
-      },
-      {
-        type: "image",
-        src: "assets/projects/sagrada-familia/sagrada-familia-04.jpg",
-        thumbnail: "assets/projects/sagrada-familia/sagrada-familia-04-thumb.jpg",
-        alt: "Three family members sitting together in their living room in Bairro da Quinta Grande",
-        width: 750,
-        height: 536,
-        caption: "Three family members in their living room, Bairro da Quinta Grande."
-      }
-    ]
+    mediaNote: "Photographs from this project are not shown online, to protect the privacy of the people in them.",
+    media: []
   },
   {
     slug: "viagem-de-volta",
