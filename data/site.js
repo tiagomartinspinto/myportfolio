@@ -6,7 +6,7 @@ export const SITE = {
   socialImage: "assets/social/generative-grid.jpg",
   socialImageAlt: "Generative Grid, a course sketch by Tiago Martins Pinto: rotated concentric squares in shades of violet on a dark background",
   canonicalUrl: "https://www.tiagomartinspinto.com/",
-  intro: "I work at Aalto University's School of Arts, Design and Architecture as Workshop Master for IT Art Environments, where I lead the technical development of the ARTS AI Playground and teach creative coding. My doctoral research in Art Education looks at STEAM education in youth centres in Eastern Helsinki. I also make video, sound, installation, and participatory work, often with other artists and communities.",
+  intro: "At Aalto University, I work as Workshop Master for IT Art Environments, lead the technical and operational work of the ARTS AI Playground, teach creative coding and serve as a Data Agent. My doctoral research explores STEAM education in youth centres in Eastern Helsinki.",
   notes: {
     title: "Recent and upcoming",
     items: [
@@ -77,7 +77,7 @@ export const SITE = {
         url: "https://research.aalto.fi/en/persons/tiago-martins-pinto"
       },
       {
-        label: "Teacher @ AALTO",
+        label: "University Teacher @ AALTO",
         url: "https://tiagomartinspinto.github.io/aalto-programming-visual-artists/"
       }
     ]

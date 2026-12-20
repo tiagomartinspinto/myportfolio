@@ -694,14 +694,15 @@ const renderGallery = (project, galleryTarget, featureTarget) => {
   galleryTarget.replaceChildren(fragment);
 };
 
-const renderMediaNote = (project, featureTarget) => {
+const renderEmptyMedia = (project, featureTarget) => {
   const frame = document.createElement("div");
   frame.className = "project-detail__media-frame";
   frame.dataset.mediaType = "none";
-  const note = document.createElement("p");
-  note.className = "media-placeholder";
-  note.textContent = project.mediaNote || "No media for this project.";
-  frame.append(note);
+  const label = document.createElement("span");
+  label.className = "media-placeholder";
+  label.setAttribute("aria-hidden", "true");
+  label.textContent = project.title;
+  frame.append(label);
   featureTarget.replaceChildren(frame);
 };
 
@@ -710,7 +711,7 @@ const renderProjectDetail = (project) => {
   if (projectMedia.length) {
     updateFeatureMedia(projectMedia[0], project.title, inlineElements.featureMedia);
   } else {
-    renderMediaNote(project, inlineElements.featureMedia);
+    renderEmptyMedia(project, inlineElements.featureMedia);
   }
   renderGallery(project, inlineElements.gallery, inlineElements.featureMedia);
 

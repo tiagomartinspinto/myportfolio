@@ -65,7 +65,6 @@ Each project record includes:
 - `links`
 - optional `thumbnailPosition`
 - optional `thumbnailZoom`
-- optional `mediaNote` (shown in place of media when `media` is empty, for example when images are withheld for privacy)
 
 Allowed `categories` values:
 

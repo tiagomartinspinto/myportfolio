@@ -232,21 +232,21 @@ export const PROJECTS = [
     media: [
       {
         type: "image",
-        src: "assets/projects/cooler-planet-2024/cooler-planet-01.jpg",
-        thumbnail: "assets/projects/cooler-planet-2024/cooler-planet-01-thumb.jpg",
-        alt: "A visitor looks at the SolarSafe display, a masked head among dark pathogen sculptures, in the FinnCERES exhibition area at Bioeconomy 2.0, 2024",
-        width: 645,
-        height: 644,
-        caption: "The FinnCERES exhibition area, designed for Bioeconomy 2.0."
-      },
-      {
-        type: "image",
         src: "assets/projects/cooler-planet-2024/cooler-planet-04.jpg",
         thumbnail: "assets/projects/cooler-planet-2024/cooler-planet-04-thumb.jpg",
         alt: "The SolarSafe display at Cooler Planet 2024, with sculptural virus-like props and a masked mannequin head",
         width: 1126,
         height: 1432,
         caption: "The SolarSafe project display, with props illustrating light-activated, self-sterilising cellulosic materials."
+      },
+      {
+        type: "image",
+        src: "assets/projects/cooler-planet-2024/cooler-planet-01.jpg",
+        thumbnail: "assets/projects/cooler-planet-2024/cooler-planet-01-thumb.jpg",
+        alt: "A visitor looks at the SolarSafe display, a masked head among dark pathogen sculptures, in the FinnCERES exhibition area at Bioeconomy 2.0, 2024",
+        width: 645,
+        height: 644,
+        caption: "The FinnCERES exhibition area, designed for Bioeconomy 2.0."
       },
       {
         type: "image",
@@ -266,8 +266,7 @@ export const PROJECTS = [
         height: 1200,
         caption: "SolarSafe props remounted in the FinnCERES presentation at Marsio in 2026."
       }
-    ],
-    thumbnailPosition: "58% center"
+    ]
   },
   {
     slug: "sattuma-com",
@@ -873,7 +872,6 @@ export const PROJECTS = [
       "The young people selected and curated their photographs for the exhibition Quinta Grande a Preto e Branco, presented at Casa dos Mundos in Lisbon in November 2015."
     ],
     links: [],
-    mediaNote: "Photographs from this project are not shown online, to protect the privacy of the people in them.",
     media: []
   },
   {
@@ -898,7 +896,6 @@ export const PROJECTS = [
       "Diogo P. and Filipa F. helped me build the trust that made these visits possible. The portraits were returned to the families afterwards, and the visits were audio-recorded as part of the process."
     ],
     links: [],
-    mediaNote: "Photographs from this project are not shown online, to protect the privacy of the people in them.",
     media: []
   },
   {
