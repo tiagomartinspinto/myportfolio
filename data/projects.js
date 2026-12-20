@@ -764,11 +764,11 @@ export const PROJECTS = [
       },
       {
         type: "image",
-        src: "assets/projects/off-the-lab/off-the-lab-03.jpeg",
-        thumbnail: "assets/projects/off-the-lab/off-the-lab-03-thumb.jpg",
+        src: "assets/projects/off-the-lab/off-the-lab-figure.jpg",
+        thumbnail: "assets/projects/off-the-lab/off-the-lab-figure-thumb.jpg",
         alt: "One of the white wheeled figures Tiago Martins Pinto made as props for Off the Lab, EMMA, 2019",
-        width: 760,
-        height: 1024,
+        width: 404,
+        height: 490,
         caption: "One of the wheeled figures I made for the performance."
       }
     ],

@@ -22,10 +22,30 @@ Generative Grid as the PVA thumbnail and social image, and image/video optimisat
 Open items (not blocking): FinnCERES photo credits (source page not yet identified);
 THIS 'N' THAT stills; five research.aalto.fi links to verify by hand (bot check); the
 Carried by Invisible Bodies card summary runs one word past two lines at 1440 px. Photo
-credits are added only where verified. Removed files remain in Git history (not
-rewritten). Private consent and source records are kept outside this public repository.
+credits are added only where verified. Private consent and source records are kept
+outside this public repository.
 
 Maintenance: reword or remove the 2027 items in `SITE.notes` after March and May 2027.
+
+## History Privacy Cleanup (20 December 2026)
+
+The public Git history was rewritten with `git filter-repo --sensitive-data-removal` and
+force-pushed. Every commit was cleaned of the material withdrawn on privacy grounds: the
+outdated CV, participant photographs and videos from earlier community and youth projects
+(including the removed Tulevaisuus media), two Off the Lab performance photographs, and
+the name of the performer who asked to be removed. Off the Lab now shows a crop of the
+wheeled figure in which no person is identifiable. Commit messages, authors and dates are
+unchanged; commit IDs changed. A private pre-cleanup backup is kept outside this
+repository.
+
+Verified before the push: no removed path, file content or name remains in any commit;
+the current site differs from the pre-cleanup version only in the Off the Lab figure
+image.
+
+Remaining exposure: GitHub keeps old commits reachable through the read-only refs of
+pull requests #1–#4 and cached commit views until GitHub Support removes them; any clone
+or fork made before the cleanup still holds the old history. Never push old refs or a
+pre-cleanup clone back to this repository; re-clone instead.
 
 ## Established Architecture
 
