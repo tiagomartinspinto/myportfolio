@@ -51,6 +51,9 @@ const shellElements = {
   mark: document.querySelector("#site-mark"),
   contact: document.querySelector("#site-contact"),
   intro: document.querySelector("#site-intro"),
+  notes: document.querySelector("#notes"),
+  notesTitle: document.querySelector("#site-notes-title"),
+  notesList: document.querySelector("#site-notes-list"),
   footerSocialLinks: document.querySelector("#footer-social-links"),
   footerAboutTitle: document.querySelector("#footer-about-title"),
   footerAboutText: document.querySelector("#footer-about-text"),
@@ -68,16 +71,6 @@ const PROJECT_HASH_PREFIX = `#${PROJECT_HASH_KEY}`;
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 const compactGridQuery = window.matchMedia("(max-width: 1100px)");
 
-const FILTER_LABELS = {
-  all: "All",
-  learning: "Education",
-  community: "Participatory",
-  research: "Research",
-  exhibitions: "Exhibitions",
-  web: "Interactive",
-  "moving image": "Moving Image"
-};
-
 const CATEGORY_LABELS = {
   all: "All",
   learning: "Learning",
@@ -87,9 +80,6 @@ const CATEGORY_LABELS = {
   web: "Web",
   "moving image": "Moving image"
 };
-
-const labelForFilter = (filter) =>
-  FILTER_LABELS[filter] || filter;
 
 const labelForCategory = (category) =>
   CATEGORY_LABELS[category] || category;
@@ -127,6 +117,39 @@ const setMetaContent = (selector, value) => {
   if (element && value) {
     element.setAttribute("content", value);
   }
+};
+
+const renderNotes = (notes) => {
+  const items = Array.isArray(notes?.items) ? notes.items : [];
+  if (!shellElements.notes || !items.length) {
+    return;
+  }
+
+  if (notes.title) {
+    shellElements.notesTitle.textContent = notes.title;
+  }
+  shellElements.notesList.replaceChildren(
+    ...items.map((note) => {
+      const item = document.createElement("li");
+      const date = document.createElement("span");
+      date.className = "site-notes__date";
+      date.textContent = note.date;
+      const text = document.createElement("span");
+      text.className = "site-notes__text";
+      text.textContent = note.text;
+      if (note.url) {
+        const anchor = document.createElement("a");
+        anchor.href = note.url;
+        anchor.textContent = note.linkLabel || "Link";
+        anchor.target = "_blank";
+        anchor.rel = "noreferrer";
+        text.append(" ", anchor);
+      }
+      item.append(date, text);
+      return item;
+    })
+  );
+  shellElements.notes.hidden = false;
 };
 
 const renderLinkList = (container, links = []) => {
@@ -171,6 +194,7 @@ const renderSiteShell = () => {
     shellElements.intro.textContent = intro;
     shellElements.intro.hidden = intro === "";
   }
+  renderNotes(SITE.notes);
   shellElements.footerAboutTitle.textContent = SITE.footer.aboutTitle;
   shellElements.footerAboutText.replaceChildren(
     ...SITE.footer.aboutLines.flatMap((line, index) => {
@@ -363,14 +387,25 @@ const createMediaFigureContent = (item, projectTitle) => {
   return link;
 };
 
+const getCaptionText = (item) =>
+  [item?.caption, item?.credit].filter(Boolean).join(" ");
+
 const createMediaCaption = (item) => {
-  if (!item?.caption) {
+  if (!item?.caption && !item?.credit) {
     return null;
   }
 
   const caption = document.createElement("figcaption");
   caption.className = "project-detail__caption";
-  caption.textContent = item.caption;
+  if (item.caption) {
+    caption.append(item.caption);
+  }
+  if (item.credit) {
+    const credit = document.createElement("span");
+    credit.className = "project-detail__credit";
+    credit.textContent = item.credit;
+    caption.append(credit);
+  }
   return caption;
 };
 
@@ -469,8 +504,8 @@ const openImageLightbox = (media, projectTitle, trigger) => {
   } else {
     elements.lightboxImage.removeAttribute("height");
   }
-  elements.lightboxCaption.textContent = media.caption || "";
-  elements.lightboxCaption.hidden = !media.caption;
+  elements.lightboxCaption.textContent = getCaptionText(media);
+  elements.lightboxCaption.hidden = !getCaptionText(media);
   elements.lightbox.showModal();
   elements.lightboxClose.focus();
 };
@@ -688,7 +723,7 @@ const renderProjectDetail = (project) => {
   inlineElements.tags.replaceChildren(
     ...project.categories.map((tag) => {
       const item = document.createElement("li");
-      item.textContent = labelForFilter(tag);
+      item.textContent = labelForCategory(tag);
       return item;
     })
   );
@@ -1012,8 +1047,11 @@ const markPageReady = () => {
   document.body.classList.add("is-ready");
 };
 
-if (reducedMotionQuery.matches) {
+// Reveal on the next frame, but never depend on it: background tabs may not
+// run animation frames, so a timer guarantees the content becomes visible.
+if (reducedMotionQuery.matches || document.visibilityState === "hidden") {
   markPageReady();
 } else {
   window.requestAnimationFrame(markPageReady);
+  window.setTimeout(markPageReady, 400);
 }

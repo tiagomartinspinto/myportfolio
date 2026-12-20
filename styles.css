@@ -136,6 +136,7 @@ ul {
 .site-header,
 .site-intro,
 .filters,
+.site-notes,
 .site-footer {
   opacity: 1;
   transform: translateY(0);
@@ -147,6 +148,7 @@ ul {
 .is-building .site-header,
 .is-building .site-intro,
 .is-building .filters,
+.is-building .site-notes,
 .is-building .site-footer {
   opacity: 0;
   transform: translateY(6px);
@@ -195,6 +197,7 @@ ul {
 .project-meta dt,
 .tag-list,
 .footer-column h2,
+.site-notes h2,
 .footer-links a {
   font-family: var(--font-mono);
   font-size: var(--shell-text-size);
@@ -537,6 +540,58 @@ ul {
   text-underline-offset: 0.18em;
 }
 
+/* Recent and upcoming: a short, secondary list after the archive, set in the
+   same mono shell type as the footer so the work keeps the visual weight. */
+.site-notes {
+  display: grid;
+  gap: 10px;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.site-notes[hidden] {
+  display: none;
+}
+
+.site-notes h2 {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.site-notes__list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-notes__list li {
+  display: grid;
+  grid-template-columns: 11ch minmax(0, 1fr);
+  gap: 16px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--shell-text-size);
+  line-height: 1.35;
+}
+
+.site-notes__date {
+  color: var(--faint);
+}
+
+.site-notes__text a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.site-notes__text a:hover,
+.site-notes__text a:focus-visible {
+  color: var(--text);
+}
+
 .site-footer {
   position: relative;
   border-top: 1px solid var(--border);
@@ -725,6 +780,11 @@ ul {
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1.4;
+}
+
+.project-detail__credit {
+  display: block;
+  color: var(--faint);
 }
 
 .project-detail__gallery {
@@ -980,6 +1040,15 @@ ul {
     gap: 18px;
   }
 
+  .site-notes__list {
+    gap: 10px;
+  }
+
+  .site-notes__list li {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
   .footer-column--links,
   .footer-column--about,
   .footer-column--role {
@@ -1018,6 +1087,7 @@ ul {
   .site-header,
   .site-intro,
   .filters,
+  .site-notes,
   .site-footer,
   .project-card {
     animation: none;
